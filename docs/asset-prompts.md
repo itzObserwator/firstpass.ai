@@ -1,5 +1,7 @@
 # Generated nature assets
 
+The current blue versions and their edit prompts are documented in [blue-asset-prompts.md](./blue-asset-prompts.md). The original green artwork below is retained as a reference.
+
 Tool: built-in image generation. Reference roles: extracted video screenshots were composition and material references only, not edit targets. The UI was rebuilt in code.
 
 ## Moss-covered rocks

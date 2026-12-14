@@ -5,13 +5,15 @@ import { MotionConfig } from 'framer-motion';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useMotionPreference } from '@/hooks/use-motion-preference';
 
 gsap.registerPlugin(ScrollTrigger);
 
 /** One shared scroll loop. Native touch scrolling and reduced motion stay intact. */
 export function ScrollProvider({ children }: { children: ReactNode }) {
+  const reduced = useMotionPreference();
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (reduced || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const lenis = new Lenis({
       duration: 1.15,
       smoothWheel: true,
@@ -30,6 +32,6 @@ export function ScrollProvider({ children }: { children: ReactNode }) {
       gsap.ticker.remove(tick);
       lenis.destroy();
     };
-  }, []);
-  return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
+  }, [reduced]);
+  return <MotionConfig reducedMotion={reduced ? 'always' : 'never'}>{children}</MotionConfig>;
 }

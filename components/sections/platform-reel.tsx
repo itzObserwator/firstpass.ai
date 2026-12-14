@@ -1,19 +1,22 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
+import { Tabs } from 'radix-ui';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import { pillars } from '@/content/firstpass';
-import { SectionHeading } from '@/components/shared/section-heading';
+import { JourneySurface } from '@/components/visuals/journey-surface';
+import { pillars, site } from '@/content/firstpass';
+import { useReelHover } from '@/hooks/use-reel-hover';
 import { Icon } from '@/components/shared/icon';
+import LogoWave from '@/components/visuals/logo-wave';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-/** Desktop scroll reel; mobile and reduced motion show every panel in normal flow. */
+/** Desktop scroll reel; mobile uses accessible tabs, reduced-motion desktop stays static. */
 export function PlatformReel() {
   const root = useRef<HTMLElement>(null);
-  const [active, setActive] = useState(0);
+  useReelHover(root);
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
@@ -28,119 +31,113 @@ export function PlatformReel() {
             end: '+=2400',
             pin: true,
             scrub: 0.7,
-            onUpdate: (self) => setActive(Math.min(4, Math.round(self.progress * 4))),
           },
         });
+        timeline.fromTo(
+          '.pillar-copy, .pillar-float-card, .branch-note',
+          { autoAlpha: 0, y: 16 },
+          { autoAlpha: 1, y: 0, duration: 0.5, ease: 'power2.out' },
+          0.12,
+        );
         panels.forEach((panel, i) => {
           if (!i) return;
           timeline
             .to(panels[i - 1], { autoAlpha: 0, y: -30, duration: 0.25 }, i - 0.35)
             .to(panel, { autoAlpha: 1, y: 0, duration: 0.35 }, i - 0.1);
         });
-        timeline.to(
-          '.branch-image',
-          { xPercent: 8, rotation: -3, duration: 4, ease: 'none' },
-          0,
-        );
       });
       return () => mm.revert();
     },
     { scope: root },
   );
-  const select = (index: number) => {
-    const trigger = ScrollTrigger.getById('pillar-reel');
-    if (trigger)
-      window.scrollTo({
-        top: trigger.start + ((trigger.end - trigger.start) * index) / 4,
-        behavior: 'smooth',
-      });
-    else
-      document
-        .getElementById(`pillar-${index}`)
-        ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  };
   return (
-    <section className="platform-reel" ref={root} id="capabilities">
-      <div className="section-shell">
-        <SectionHeading
-          label="Meet the Patient Experience Operating System™"
-          title="A single platform managing every patient touchpoint before, during, and after care."
-        />
-        <div className="pillar-index" aria-label="Platform capabilities">
+    <Tabs.Root defaultValue="0" asChild>
+      <section
+        className="platform-reel"
+        ref={root}
+        id="capabilities"
+        aria-label="Platform capabilities"
+      >
+        <Tabs.List
+          className="compact-section-tabs capability-mobile-tabs"
+          aria-label="Platform capabilities"
+        >
           {pillars.map((pillar, index) => (
-            <button
-              key={pillar.title}
-              onClick={() => select(index)}
-              aria-current={active === index ? 'step' : undefined}
-            >
-              <span>{String(index + 1).padStart(2, '0')}</span>
+            <Tabs.Trigger key={pillar.title} value={String(index)}>
               {pillar.title}
-              <i />
-            </button>
+            </Tabs.Trigger>
           ))}
-        </div>
-      </div>
-      <div className="branch-scene">
-        <img
-          className="branch-image"
-          src="/images/moss-branch.webp"
-          alt=""
-          width="2172"
-          height="724"
-          loading="lazy"
-        />
-        <div className="pillar-slides">
-          {pillars.map((pillar, index) => (
-            <article className="pillar-slide" key={pillar.title} id={`pillar-${index}`}>
-              <div className="pillar-copy">
-                <small>{String(index + 1).padStart(2, '0')} / 05</small>
-                <h3>{pillar.title}</h3>
-                <p>{pillar.description}</p>
-                <div className="pillar-agents">
-                  {pillar.agents.map((agent) => (
-                    <span key={agent}>
-                      <Icon name="check" size={12} />
-                      {agent}
+        </Tabs.List>
+        <div className="branch-scene">
+          <div className="pillar-surface-anchor">
+            <JourneySurface className="pillar-surface-destination" metric />
+          </div>
+          <div className="branch-image">
+            <LogoWave />
+          </div>
+          <div className="pillar-slides">
+            {pillars.map((pillar, index) => (
+              <Tabs.Content key={pillar.title} value={String(index)} forceMount asChild>
+                <article className="pillar-slide" id={`pillar-${index}`}>
+                  <div className="pillar-copy">
+                    <small>{String(index + 1).padStart(2, '0')} / 05</small>
+                    <h3>{pillar.title}</h3>
+                    <p>{pillar.description}</p>
+                    <div className="pillar-agents">
+                      {pillar.agents.map((agent) => (
+                        <span key={agent}>
+                          <Icon name="check" size={12} />
+                          {agent}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                  <div
+                    className="pillar-float-card"
+                    role="group"
+                    aria-label={`${pillar.title} sample metric`}
+                  >
+                    <span className="pillar-card-info" aria-hidden="true">
+                      i
                     </span>
-                  ))}
-                </div>
-              </div>
-              <div className="pillar-float-card">
-                <div>
-                  <Icon
-                    name={index === 2 ? 'payment' : index === 3 ? 'heart' : 'activity'}
-                    size={17}
-                  />
-                  <span>{pillar.metricLabel}</span>
-                  <span>···</span>
-                </div>
-                <strong className={pillar.metric.length > 10 ? 'long-metric' : ''}>
-                  {pillar.metric}
-                </strong>
-                <p>{pillar.detail}</p>
-                <div className="signal-chart" aria-hidden="true">
-                  {Array.from({ length: 28 }, (_, i) => (
-                    <i key={i} style={{ height: `${20 + ((i * 17) % 49) + i * 1.5}%` }} />
-                  ))}
-                </div>
-                <span className="sample-label">Illustrative sample</span>
-              </div>
-              <div className="branch-note branch-note-top">
-                <Icon name="shield" size={15} />
-                <span>
-                  Insurance verified<strong>97%</strong>
-                </span>
-              </div>
-              <div className="branch-note branch-note-bottom">
-                <Icon name="check" size={15} />
-                <span>
-                  Intake complete<strong>92%</strong>
-                </span>
-              </div>
-            </article>
-          ))}
+                    <strong className={pillar.metric.length > 10 ? 'long-metric' : ''}>
+                      {pillar.metric.startsWith('✓') ? (
+                        <>
+                          <span className="pillar-confirmation-check">
+                            <Icon name="check" size={17} />
+                          </span>
+                          <span>{pillar.metric.replace(/^✓\s*/, '')}</span>
+                        </>
+                      ) : (
+                        pillar.metric
+                      )}
+                    </strong>
+                    <p className="pillar-metric-label">{pillar.metricLabel}</p>
+                    <a className="pillar-metric-action" href="#demo">
+                      {site.cta}
+                      <span aria-hidden="true">
+                        <Icon name="plus" size={9} />
+                      </span>
+                    </a>
+                    <span className="sample-label">Illustrative sample</span>
+                  </div>
+                  <div
+                    className="branch-note branch-note-bottom"
+                    role="note"
+                    aria-label={`${pillar.title} workflow notification`}
+                  >
+                    <div className="branch-notification-heading">
+                      <span aria-hidden="true" />
+                      {pillar.title}
+                    </div>
+                    <p>{pillar.detail}</p>
+                  </div>
+                </article>
+              </Tabs.Content>
+            ))}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </Tabs.Root>
   );
 }

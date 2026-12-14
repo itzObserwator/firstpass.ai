@@ -1,0 +1,760 @@
+/* FIRSTPASS PRODUCT PREVIEW
+ * Blue liquid glass: a pearl shell, translucent cards, inset rim highlights.
+ * All styles are scoped here; product copy and metrics live in content/firstpass.ts.
+ */
+.hero-section .dashboard-glass {
+  --glass-ink: #282843;
+  --glass-muted: #777991;
+  --glass-line: #fff;
+  display: grid;
+  grid-template-columns: 145px minmax(0, 1fr);
+  gap: 10px;
+  min-height: 510px;
+  padding: 10px;
+  position: relative;
+  isolation: isolate;
+  border: 1px solid #ffffffed;
+  border-radius: 25px;
+  background:
+    radial-gradient(ellipse at 82% 7%, #bfc5ff75, transparent 42%),
+    radial-gradient(ellipse at 2% 90%, #d3c7fa80, transparent 48%),
+    linear-gradient(125deg, #f2f3fbd9, #e9ecf8d9 45%, #f3f1fed9);
+  box-shadow:
+    inset 0 1px 1px #fff,
+    inset 0 -1px 1px #c7cbeb60,
+    0 3px 8px #43449a08,
+    0 25px 70px #363a7a18;
+  backdrop-filter: blur(24px) saturate(145%);
+  -webkit-backdrop-filter: blur(24px) saturate(145%);
+  color: var(--glass-ink);
+  font-size: 10px;
+}
+.dashboard-glass .glass-sidebar {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 21px 9px 10px;
+  border-radius: 18px;
+  border: 1px solid #ffffffb0;
+  background: linear-gradient(155deg, #ffffffa6, #f5f5ff3d 65%, #ffffff70);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 5px 20px #585a9c05;
+}
+.glass-sidebar > img {
+  width: 108px;
+  height: auto;
+  margin: 0 7px 30px;
+}
+.glass-nav {
+  display: grid;
+  gap: 8px;
+}
+.glass-nav > div {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  min-height: 37px;
+  padding: 9px 10px;
+  border: 1px solid transparent;
+  font-size: 9px;
+  font-weight: 450;
+  color: #72758e;
+  border-radius: 12px;
+}
+.glass-nav > div.is-current {
+  color: #fff;
+  border-color: #ffffff57;
+  background: linear-gradient(135deg, #6f65f7, var(--brand-blue) 70%, #4536dc);
+  box-shadow:
+    inset 0 1px 0 #ffffff63,
+    0 5px 11px #5145ed26;
+}
+.glass-nav svg {
+  flex-shrink: 0;
+}
+.glass-nav-dot {
+  margin-left: auto;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 5px #fff8;
+}
+.glass-sidebar-footer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding: 25px 3px 0;
+  color: #73748d;
+  font-size: 7px;
+}
+.glass-shield {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 28px;
+  border-radius: 9px;
+  background: #ffffff8c;
+  color: #7068bd;
+  border: 1px solid #fff;
+}
+.glass-status-dot {
+  width: 4px;
+  height: 4px;
+  background: var(--brand-blue);
+  border-radius: 50%;
+  margin-left: auto;
+}
+.dashboard-glass .glass-main {
+  min-width: 0;
+  padding: 11px 10px 2px;
+}
+.glass-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.glass-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+.glass-heading > b {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+.glass-network-icon {
+  display: grid;
+  place-items: center;
+  width: 33px;
+  height: 33px;
+  border-radius: 11px;
+  color: var(--brand-blue);
+  border: 1px solid #fff;
+  background: linear-gradient(135deg, #ffffffc9, #e2dfff94);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 3px 9px #5954970b;
+  flex-shrink: 0;
+}
+.glass-period {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-shrink: 0;
+  border: 1px solid #fffffff0;
+  padding: 8px 10px;
+  border-radius: 22px;
+  font-size: 8px;
+  color: #75768f;
+  background: #ffffff6b;
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 2px 5px #8a85be08;
+}
+.glass-metrics {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr 1.12fr 0.85fr;
+  gap: 9px;
+}
+.glass-metric {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-width: 0;
+  min-height: 129px;
+  padding: 12px 13px;
+  border: 1px solid #ffffffeb;
+  border-radius: 18px;
+  background: linear-gradient(130deg, #ffffffd9, #ffffff70 60%, #f3f0ff94);
+  box-shadow:
+    inset 0 1px 1px #fff,
+    inset 0 -1px 0 #cac6ed28,
+    0 4px 12px #6b67a408;
+  transition:
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+.glass-metric:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 1px #fff,
+    0 8px 20px #5145ed16;
+}
+.glass-metric::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse at 100% 0%, #ffffffb3, transparent 65%);
+  pointer-events: none;
+}
+.glass-metric-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.glass-metric-icon {
+  color: #8178c9;
+  display: flex;
+}
+.glass-metric-arrow {
+  color: #9996ae;
+  opacity: 0.65;
+}
+.glass-metric > small {
+  display: block;
+  font-size: 8px;
+  font-weight: 450;
+  color: #7c7c94;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.glass-metric-value {
+  display: flex;
+  align-items: baseline;
+  margin-top: 6px;
+}
+.glass-metric-value > strong {
+  display: block;
+  font-size: 30px;
+  line-height: 1;
+  letter-spacing: -0.065em;
+  font-weight: 450;
+  font-variant-numeric: tabular-nums;
+}
+.glass-change {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 6px;
+  border-radius: 20px;
+  background: #ece9ffab;
+  color: var(--brand-blue);
+  font-size: 7px;
+  line-height: 1;
+  margin-top: 10px;
+  border: 1px solid #ffffff91;
+}
+.glass-metric.is-featured {
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 90% 95%, #9692ff, transparent 70%),
+    linear-gradient(135deg, #776df8, #5145ed 65%, #5749e8);
+  border-color: #ffffff80;
+  box-shadow:
+    inset 0 1px 0 #ffffff91,
+    inset 0 -1px 1px #3426a530,
+    0 6px 18px #5145ed26;
+}
+.glass-metric.is-featured::after {
+  background: linear-gradient(130deg, #ffffff30, transparent 40%);
+}
+.glass-metric.is-featured > small,
+.is-featured .glass-metric-icon,
+.is-featured .glass-metric-arrow {
+  color: #f0efff;
+}
+.is-featured .glass-change {
+  color: #fff;
+  border-color: #ffffff40;
+  background: #ffffff24;
+}
+.glass-orbits {
+  position: absolute;
+  right: -25px;
+  bottom: -15px;
+  width: 110px;
+  height: 80px;
+  transform: rotate(-35deg);
+  pointer-events: none;
+  z-index: -1;
+}
+.glass-orbits i {
+  position: absolute;
+  inset: 0;
+  border: 1px solid #ffffff28;
+  border-radius: 50%;
+}
+.glass-orbits i:nth-child(2) {
+  inset: 8px;
+}
+.glass-orbits i:nth-child(3) {
+  inset: 16px;
+}
+.glass-analysis {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+.glass-chart-panel,
+.glass-journey-panel,
+.glass-activity {
+  min-width: 0;
+  position: relative;
+  padding: 15px;
+  border: 1px solid #ffffffd9;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #ffffffb8, #ffffff61);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 4px 15px #4b498706;
+}
+.glass-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: #595970;
+  font-size: 9px;
+  margin-bottom: 16px;
+}
+.glass-panel-heading b {
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.glass-panel-heading > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.glass-label-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--brand-blue);
+  box-shadow: 0 0 0 3px #5145ed0a;
+}
+.glass-chart-total {
+  font-size: 7px;
+  color: #8b88a2;
+}
+.glass-chart-plot {
+  position: relative;
+  height: 116px;
+  margin-top: 22px;
+}
+.glass-chart-grid {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.glass-chart-grid i {
+  border-top: 1px dashed #a9a4d22b;
+  width: 100%;
+}
+.glass-chart-bars {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+}
+.glass-chart-bars .dashboard-chart-column {
+  flex: 1;
+  min-width: 1px;
+  min-height: 2px;
+  border-radius: 3px 3px 1px 1px;
+  transform-origin: center bottom;
+  background: linear-gradient(180deg, #b6b1ed, #d7d4f685);
+}
+.glass-chart-bars .dashboard-chart-column.is-highlighted {
+  background: linear-gradient(180deg, #7166f4, #a39afaa3);
+  box-shadow: inset 0 1px 0 #ffffff87;
+}
+.glass-chart-marker {
+  position: absolute;
+  left: 71%;
+  top: 3px;
+  background: #fff;
+  border: 1px solid #ece9ff;
+  color: var(--brand-blue);
+  padding: 5px 7px;
+  border-radius: 7px;
+  font-size: 7px;
+  box-shadow: 0 3px 8px #5145ed0e;
+}
+.glass-chart-marker span {
+  width: 4px;
+  height: 4px;
+  position: absolute;
+  bottom: -3px;
+  left: calc(50% - 2px);
+  transform: rotate(45deg);
+  background: #fff;
+  border-right: 1px solid #ece9ff;
+  border-bottom: 1px solid #ece9ff;
+}
+.glass-chart-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: #9491ab;
+  font-size: 6px;
+  margin-top: 10px;
+}
+.glass-legend {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+.glass-legend i {
+  width: 4px;
+  height: 4px;
+  background: var(--brand-blue);
+  border-radius: 50%;
+}
+.glass-journey-panel {
+  padding-inline: 13px;
+}
+.glass-journey-panel .glass-panel-heading {
+  margin-bottom: 18px;
+}
+.glass-funnel-row {
+  margin-bottom: 9px;
+}
+.glass-funnel-row:last-child {
+  margin-bottom: 0;
+}
+.glass-funnel-row > div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+  font-size: 7px;
+  color: #858198;
+}
+.glass-funnel-row b {
+  font-size: 7px;
+  font-weight: 500;
+  color: #68617f;
+}
+.glass-funnel-track {
+  height: 3px;
+  border-radius: 5px;
+  background: #dcd9f54d;
+  overflow: hidden;
+}
+.glass-funnel-track i {
+  display: block;
+  height: 100%;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #bcb4ff, #7c70ef);
+  transform-origin: left;
+}
+.glass-activity {
+  margin-top: 12px;
+  padding: 13px 15px 5px;
+}
+.glass-activity .glass-panel-heading {
+  margin-bottom: 6px;
+}
+.glass-live {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 6px;
+  background: #fff8;
+  border: 1px solid #fff;
+  border-radius: 20px;
+  color: #837aa8;
+  font-size: 7px;
+}
+.glass-live i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #8677eb;
+}
+.dashboard-glass .glass-activity .activity-feed {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 17px;
+}
+.dashboard-glass .glass-activity .activity-feed > li {
+  min-width: 0;
+  padding: 8px 0;
+  gap: 6px;
+  font-size: 6.5px;
+  color: #77718a;
+  border-color: #d6d2ed40;
+}
+.dashboard-glass .glass-activity .activity-feed > li:last-child {
+  grid-column: 1 / -1;
+}
+.dashboard-glass .glass-activity .activity-feed b {
+  color: #5c547c;
+  font-size: inherit;
+  font-weight: 500;
+}
+.dashboard-glass .glass-activity .activity-feed time {
+  font-size: 6px;
+  color: #9a93ac;
+  padding-left: 0;
+}
+.dashboard-glass .glass-activity .feed-symbol {
+  background: linear-gradient(135deg, #fff, #e8e4fc);
+  color: #8c80c7;
+  border: 1px solid #fff;
+  width: 20px;
+  height: 20px;
+  border-radius: 7px;
+}
+.dashboard-glass .glass-activity .feed-symbol svg {
+  width: 11px;
+  height: 11px;
+}
+.glass-sample-label {
+  display: block;
+  text-align: right;
+  font-size: 6px;
+  color: #9992ab;
+  margin: 8px 3px 0;
+}
+@media (max-width: 1100px) {
+  .hero-section .dashboard-glass {
+    grid-template-columns: 120px minmax(0, 1fr);
+    padding: 8px;
+    gap: 5px;
+  }
+  .glass-sidebar > img {
+    width: 90px;
+    margin-inline: 3px;
+  }
+  .glass-nav > div {
+    padding-inline: 7px;
+    gap: 7px;
+    font-size: 8px;
+  }
+  .glass-metric {
+    padding: 10px;
+  }
+  .glass-metric-value > strong {
+    font-size: 25px;
+  }
+  .glass-metric > small {
+    font-size: 7px;
+  }
+  .glass-metrics {
+    gap: 6px;
+  }
+}
+@media (max-width: 800px) {
+  .hero-section .dashboard-glass {
+    grid-template-columns: 55px minmax(0, 1fr);
+    border-radius: 20px;
+    gap: 4px;
+    padding: 7px;
+  }
+  .dashboard-glass .glass-sidebar {
+    padding: 15px 4px 10px;
+    border-radius: 14px;
+    align-items: center;
+  }
+  .glass-sidebar > img {
+    width: 31px;
+    height: 28px;
+    object-fit: cover;
+    object-position: left;
+    margin: 0 0 22px;
+  }
+  .glass-nav {
+    width: 100%;
+  }
+  .glass-nav > div {
+    justify-content: center;
+    padding: 10px 6px;
+  }
+  .glass-nav > div > span,
+  .glass-sidebar-footer {
+    display: none;
+  }
+  .glass-heading > b {
+    font-size: 9px;
+  }
+  .glass-network-icon {
+    width: 28px;
+    height: 28px;
+  }
+  .glass-main {
+    padding-inline: 7px;
+  }
+  .glass-period {
+    padding: 7px;
+    font-size: 7px;
+  }
+  .glass-analysis {
+    grid-template-columns: 1.5fr 1fr;
+  }
+}
+@media (max-width: 480px) {
+  .hero-section .dashboard-glass {
+    grid-template-columns: 38px minmax(0, 1fr);
+    padding: 5px;
+    gap: 0;
+    min-height: 485px;
+    border-radius: 17px;
+  }
+  .dashboard-glass .glass-sidebar {
+    padding: 13px 2px;
+    border-radius: 12px;
+  }
+  .glass-sidebar > img {
+    width: 24px;
+    height: 22px;
+    margin-bottom: 20px;
+  }
+  .glass-nav > div {
+    min-height: 30px;
+    padding: 7px 4px;
+    border-radius: 9px;
+  }
+  .glass-nav svg {
+    width: 13px;
+    height: 13px;
+  }
+  .dashboard-glass .glass-main {
+    padding: 8px 6px 2px;
+  }
+  .glass-toolbar {
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .glass-heading {
+    gap: 5px;
+  }
+  .glass-heading > b {
+    max-width: 112px;
+    font-size: 7px;
+    line-height: 1.4;
+  }
+  .glass-network-icon {
+    display: none;
+  }
+  .glass-period {
+    padding: 6px;
+    font-size: 6px;
+    gap: 4px;
+  }
+  .glass-period svg {
+    width: 10px;
+    height: 10px;
+  }
+  .glass-metrics {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .glass-metric {
+    min-height: 105px;
+    padding: 10px;
+    border-radius: 13px;
+  }
+  .glass-metric-top {
+    margin-bottom: 7px;
+  }
+  .glass-metric > small {
+    font-size: 7px;
+  }
+  .glass-metric-value > strong {
+    font-size: 27px;
+  }
+  .glass-change {
+    font-size: 6px;
+    margin-top: 7px;
+  }
+  .glass-orbits {
+    width: 95px;
+  }
+  .glass-analysis {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 8px;
+    gap: 8px;
+  }
+  .glass-chart-panel {
+    padding: 12px;
+    border-radius: 13px;
+  }
+  .glass-chart-plot {
+    height: 75px;
+    margin-top: 16px;
+  }
+  .glass-panel-heading {
+    font-size: 8px;
+    margin-bottom: 8px;
+  }
+  .glass-chart-bars {
+    gap: 1px;
+  }
+  .glass-chart-bars .dashboard-chart-column:nth-child(2n) {
+    display: none;
+  }
+  .glass-chart-caption {
+    font-size: 5.5px;
+  }
+  .glass-journey-panel {
+    display: none;
+  }
+  .glass-activity {
+    margin-top: 8px;
+    padding: 10px;
+    border-radius: 13px;
+  }
+  .dashboard-glass .glass-activity .activity-feed {
+    grid-template-columns: 1fr;
+  }
+  .dashboard-glass .glass-activity .activity-feed > li {
+    font-size: 6px;
+    padding: 6px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glass-metric {
+    transition: none;
+  }
+  .glass-metric:hover {
+    transform: none;
+  }
+}
+/* Optical surface detail remains subtle so the data stays legible. */
+.dashboard-glass .glass-mark {
+  display: none;
+}
+.glass-metric,
+.glass-chart-panel,
+.glass-journey-panel,
+.glass-activity {
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+}
+@media (max-width: 800px) {
+  .dashboard-glass .glass-wordmark {
+    display: none;
+  }
+  .dashboard-glass .glass-mark {
+    display: block;
+    object-fit: contain;
+    width: 25px;
+    height: 29px;
+    margin: 0 0 22px;
+  }
+}
+@media (max-width: 480px) {
+  .dashboard-glass .glass-mark {
+    width: 21px;
+    height: 25px;
+    margin-bottom: 20px;
+  }
+}

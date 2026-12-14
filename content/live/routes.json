@@ -1,0 +1,128 @@
+[
+  {
+    "path": "/pricing",
+    "kind": "live",
+    "title": "Simple. Transparent. Scalable.",
+    "description": "Choose the plan that fits your organization's size and growth stage. Whether you're a single clinic, multi-location practice, or enterprise health system, firstpass ai scales with you.",
+    "eyebrow": "Pricing",
+    "image": "branch",
+    "parent": null
+  },
+  {
+    "path": "/platform-overview",
+    "kind": "live",
+    "title": "AI-Native. Real-Time. Patient-Centered.",
+    "description": "As  an  AI-orchestrated  platform,  firstpass  ai  unifies  the  entire  spectrum  of  healthcare  delivery:  from  pre-visit  engagement  through  acute  in-hospital  or  clinic  care,  to  post-discharge  follow-up,  chronic  management,  and  lifelong  wellness.  Covering  every  touchpoint,  setting,  and  provider  a  patient  encounters.  All  on  a  single  dashboard.",
+    "eyebrow": "Patient experience",
+    "image": "branch",
+    "parent": null
+  },
+  {
+    "path": "/platform-architecture/journey-intelligence",
+    "kind": "live",
+    "title": "Real-time intelligence across every patient journey",
+    "description": "A unified intelligence layer that ingests, correlates, and acts on signals from every touchpoint in your healthcare system — in real time.",
+    "eyebrow": "Journey Intelligence",
+    "image": "branch",
+    "parent": "/platform-architecture"
+  },
+  {
+    "path": "/platform-architecture",
+    "kind": "live",
+    "title": "One platform. End-to-end journey intelligence.",
+    "description": "firstpass ai is a modular, AI-native platform built for enterprise healthcare systems. Each layer feeds the next — creating a unified intelligence mesh across your organization.",
+    "eyebrow": "Platform architecture",
+    "image": "branch",
+    "parent": null
+  },
+  {
+    "path": "/platform-architecture/patient-experience",
+    "kind": "live",
+    "title": "Every touchpoint. One seamless patient experience.",
+    "description": "Continuous sentiment tracking, closed-loop feedback systems, and AI-orchestrated personalization that surfaces dissatisfaction before it escalates — and turns satisfied patients into loyal advocates.",
+    "eyebrow": "Patient Experience",
+    "image": "branch",
+    "parent": "/platform-architecture"
+  },
+  {
+    "path": "/platform-architecture/integrations",
+    "kind": "live",
+    "title": "Deep connectivity. Zero data silos.",
+    "description": "HL7 FHIR native connectors into every major EMR, HIS, QMS, and billing system — bidirectional, real-time, and secure.",
+    "eyebrow": "Deep connectivity. Zero data silos.",
+    "image": "branch",
+    "parent": "/platform-architecture"
+  },
+  {
+    "path": "/platform-architecture/engagement-workflows",
+    "kind": "live",
+    "title": "Adaptive workflows that meet patients where they are",
+    "description": "Multi-channel orchestration that adapts in real time to patient behavior, risk signals, and care context — driving engagement without manual intervention.",
+    "eyebrow": "Engagement Workflows",
+    "image": "branch",
+    "parent": "/platform-architecture"
+  },
+  {
+    "path": "/platform-architecture/analytics",
+    "kind": "live",
+    "title": "Operational dashboards built for healthcare decision-makers",
+    "description": "Live journey metrics, risk stratification alerts, and engagement KPIs — all in one executive command center.",
+    "eyebrow": "Analytics",
+    "image": "branch",
+    "parent": "/platform-architecture"
+  },
+  {
+    "path": "/resources",
+    "kind": "live",
+    "title": "Intelligence for healthcare technology leaders",
+    "description": "Get to know more about the patient experience challenges and how firstpass ai plays a part. Check out our blogs section below.",
+    "eyebrow": "Resources",
+    "image": "branch",
+    "parent": null
+  },
+  {
+    "path": "/testimonials",
+    "kind": "live",
+    "title": "Trusted by healthcare leaders worldwide",
+    "description": "The proof of our performance is always in our client feedback. See what our healthcare clients from leading hospitals and clinics have to share, while highlighting the partnership and expertise provided by firstpass to support their digital transformation.",
+    "eyebrow": "Client stories",
+    "image": "branch",
+    "parent": null
+  },
+  {
+    "path": "/platform-architecture/ai-agents",
+    "kind": "live",
+    "title": "Autonomous agents that never miss a patient signal",
+    "description": "A library of pre-built healthcare AI agents that handle triage, scheduling, care gap closure, and administrative tasks — 24/7, without fatigue.",
+    "eyebrow": "Ai Agents",
+    "image": "branch",
+    "parent": "/platform-architecture"
+  },
+  {
+    "path": "/privacy-policy",
+    "kind": "publication",
+    "title": "Privacy Policy",
+    "description": "Effective: 10 March 2026  ·  Last updated: March 2026",
+    "eyebrow": "Privacy",
+    "image": "rocks",
+    "parent": null
+  },
+  {
+    "path": "/terms-of-service",
+    "kind": "publication",
+    "title": "Terms of Service",
+    "description": "firstpass ai is a product of Vectramind",
+    "eyebrow": "Terms",
+    "image": "rocks",
+    "parent": null
+  },
+  {
+    "path": "/hipaa-compliance",
+    "kind": "publication",
+    "title": "HIPAA Compliance",
+    "description": "firstpass ai is a product of Vectramind Health",
+    "eyebrow": "HIPAA compliance",
+    "image": "branch",
+    "parent": null
+  }
+]

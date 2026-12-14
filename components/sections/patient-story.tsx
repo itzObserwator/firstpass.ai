@@ -17,9 +17,9 @@ export function PatientStory() {
       mm.add('(prefers-reduced-motion: no-preference)', () => {
         gsap.fromTo(
           '.statement-word',
-          { color: '#c7ccc5' },
+          { color: '#bab7da' },
           {
-            color: '#1c261d',
+            color: '#1d1c26',
             stagger: 0.15,
             ease: 'none',
             scrollTrigger: {

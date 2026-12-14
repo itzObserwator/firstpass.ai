@@ -1,0 +1,25 @@
+{
+  "generator": "Blender 4.5.17 LTS",
+  "version": 4,
+  "source": "assets/blender/build_hospital_detailed.py",
+  "detail_source": "assets/blender/hospital_reference_equipment.py",
+  "blend": "assets/blender/firstpass-hospital-reference.blend",
+  "glb": "public/models/firstpass-hospital-v4.glb",
+  "components": 2679,
+  "web_meshes": 33,
+  "triangles": 550544,
+  "bytes": 8364092,
+  "route": [
+    "reception",
+    "opd",
+    "diagnostics"
+  ],
+  "elapsed_seconds": 15.2,
+  "equipment": {
+    "bore_diameter_m": 0.86,
+    "gantry_diameter_m": 2.52,
+    "table_occupied": false,
+    "reference": "User-supplied CT photograph, 14 December 2026",
+    "people_meshes": []
+  }
+}

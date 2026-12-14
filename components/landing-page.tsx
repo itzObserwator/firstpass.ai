@@ -1,13 +1,8 @@
 import { ScrollProvider } from '@/components/animation/scroll-provider';
 import { SiteHeader } from '@/components/sections/site-header';
 import { Hero } from '@/components/sections/hero';
-import { Fragmentation } from '@/components/sections/fragmentation';
-import { PatientJourney } from '@/components/sections/patient-journey';
-import { PlatformReel } from '@/components/sections/platform-reel';
-import { PatientStory } from '@/components/sections/patient-story';
-import { AgentWorkforce } from '@/components/sections/agent-workforce';
+import { JourneyExperience } from '@/components/sections/journey-experience';
 import { ConnectedPlatform, Integrations } from '@/components/sections/connected-platform';
-import { CareSolutions, BusinessImpact } from '@/components/sections/care-solutions';
 import { Comparison } from '@/components/sections/comparison';
 import { SiteFooter } from '@/components/sections/site-footer';
 
@@ -22,15 +17,9 @@ export default function LandingPage() {
       <SiteHeader />
       <main id="main">
         <Hero />
-        <Fragmentation />
-        <PatientJourney />
-        <PlatformReel />
-        <PatientStory />
-        <AgentWorkforce />
+        <JourneyExperience />
         <ConnectedPlatform />
         <Integrations />
-        <CareSolutions />
-        <BusinessImpact />
         <Comparison />
         <SiteFooter />
       </main>

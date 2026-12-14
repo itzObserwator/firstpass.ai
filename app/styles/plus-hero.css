@@ -1,0 +1,176 @@
+/* Video: white foreground crosses, violet middle planes, defocused rear silhouettes.
+   Percentages refer to the hero, excluding the reference recording's grey surround. */
+.hero-plus-variant .hero-atmosphere {
+  background: radial-gradient(ellipse at 50% 15%, #fff 15%, #fafbff 64%, #f0eefb 100%);
+}
+.hero-pluses {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.plus-side {
+  position: absolute;
+  inset: 0;
+}
+.plus-element {
+  position: absolute;
+  aspect-ratio: 1;
+  transform-origin: center;
+}
+.plus-element img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.plus-side-left .plus-element img {
+  transform: scaleX(-1);
+}
+.plus-front {
+  width: 25%;
+  top: 43%;
+  z-index: 4;
+}
+.plus-middle {
+  width: 23%;
+  top: 26%;
+  z-index: 3;
+  filter: blur(1px);
+}
+.plus-rear {
+  width: 18%;
+  top: 15%;
+  z-index: 2;
+  filter: blur(7px);
+  opacity: 0.72;
+}
+.plus-far {
+  width: 16%;
+  top: 17%;
+  z-index: 1;
+  filter: blur(10px);
+  opacity: 0.85;
+}
+.plus-side-left .plus-front {
+  left: -0.5%;
+}
+.plus-side-right .plus-front {
+  right: -0.5%;
+}
+.plus-side-left .plus-middle {
+  left: 1%;
+}
+.plus-side-right .plus-middle {
+  right: 1%;
+}
+.plus-side-left .plus-rear {
+  left: 6%;
+}
+.plus-side-right .plus-rear {
+  right: 6%;
+}
+.plus-side-left .plus-far {
+  left: -7%;
+}
+.plus-side-right .plus-far {
+  right: -7%;
+}
+.hero-plus-variant .hero-copy p {
+  color: #77798c;
+}
+.hero-plus-variant .hero-copy .eyebrow {
+  color: #7d7a94;
+}
+.hero-plus-variant .hero-product-scroll {
+  transform-origin: center 42%;
+}
+.hero-plus-variant .scroll-cue {
+  color: #74718d;
+  background: #fafbffe6;
+  border: 1px solid #e9e6f3;
+  border-radius: 30px;
+  padding: 8px 12px;
+  bottom: 18px;
+}
+@media (max-width: 1100px) {
+  .plus-side-left .plus-front {
+    left: -3%;
+  }
+  .plus-side-right .plus-front {
+    right: -3%;
+  }
+  .plus-side-left .plus-middle {
+    left: -2%;
+  }
+  .plus-side-right .plus-middle {
+    right: -2%;
+  }
+}
+@media (max-width: 800px) {
+  .plus-front {
+    width: 30%;
+    top: 49%;
+  }
+  .plus-middle {
+    width: 29%;
+    top: 35%;
+  }
+  .plus-rear {
+    width: 23%;
+    top: 27%;
+  }
+  .plus-far {
+    top: 29%;
+  }
+  .plus-side-left .plus-front,
+  .plus-side-left .plus-middle {
+    left: -10%;
+  }
+  .plus-side-right .plus-front,
+  .plus-side-right .plus-middle {
+    right: -10%;
+  }
+  .plus-side-left .plus-rear {
+    left: -8%;
+  }
+  .plus-side-right .plus-rear {
+    right: -8%;
+  }
+  .hero-plus-variant .hero-product {
+    width: calc(100% - 30px);
+  }
+}
+@media (max-width: 480px) {
+  .plus-front {
+    width: 41%;
+    top: 58%;
+  }
+  .plus-middle {
+    width: 37%;
+    top: 44%;
+  }
+  .plus-rear {
+    top: 37%;
+  }
+  .plus-far {
+    top: 40%;
+  }
+  .plus-side-left .plus-front,
+  .plus-side-left .plus-middle {
+    left: -19%;
+  }
+  .plus-side-right .plus-front,
+  .plus-side-right .plus-middle {
+    right: -19%;
+  }
+  .hero-plus-variant .hero-product {
+    width: calc(100% - 24px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-pluses,
+  .plus-element {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

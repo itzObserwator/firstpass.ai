@@ -1,0 +1,215 @@
+'use client';
+
+import { useRef, useEffect } from 'react';
+import { gsap } from 'gsap';
+import { trust, site, closing } from '@/content/firstpass';
+import { useMotionPreference } from '@/hooks/use-motion-preference';
+
+const marks = ['Epic', 'O', 'athena', 'eCW', 'NextGen', 'MEDITECH', 'Veradigm', 'ModMed'];
+const orbitItems = [
+  ...trust.integrations.slice(0, 4),
+  site.name,
+  ...trust.integrations.slice(4),
+];
+
+/** Each badge expands into the photographic brand capsule as it crosses the center. */
+export function Integrations() {
+  const root = useRef<HTMLElement>(null);
+  const reduced = useMotionPreference();
+  const [titleLead, titleTail] = trust.title.split(' you ');
+  useEffect(() => {
+    const section = root.current;
+    if (!section) return;
+    const arc = section.querySelector<HTMLElement>('.ecosystem-arc')!;
+    const items = [...section.querySelectorAll<HTMLElement>('.ecosystem-orbit-item')];
+    const eyebrow = section.querySelector<HTMLElement>('.ecosystem-eyebrow')!;
+    const titleLines = section.querySelectorAll<HTMLElement>('.ecosystem-title-line > span');
+    const copy = section.querySelector<HTMLElement>('.ecosystem-copy')!;
+    let width = arc.clientWidth;
+    let visible = false;
+    let elapsed = 0;
+    let last = performance.now();
+    let previousProgress = -1;
+    const ctx = gsap.context(() => {
+      const entrance = gsap
+        .timeline({ paused: true, defaults: { ease: 'power2.out' } })
+        .fromTo(eyebrow, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.45 }, 0)
+        .fromTo(
+          titleLines,
+          { yPercent: 110, opacity: 0, filter: 'blur(5px)' },
+          { yPercent: 0, opacity: 1, filter: 'blur(0px)', duration: 0.8, stagger: 0.12 },
+          0.08,
+        )
+        .fromTo(
+          arc,
+          { opacity: 0, scale: 0.88, y: 38 },
+          { opacity: 1, scale: 1, y: 0, duration: 1 },
+          0.25,
+        )
+        .fromTo(
+          copy.children,
+          { opacity: 0, y: 12, filter: 'blur(3px)' },
+          { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.65, stagger: 0.12 },
+          0.65,
+        );
+      const seek = gsap.quickTo(entrance, 'progress', { duration: 0.75, ease: 'power2.out' });
+      const position = () => {
+        const mobile = window.matchMedia('(max-width: 760px)').matches;
+        const cycle = 3.2,
+          travel = 0.55;
+        const turn = Math.floor(elapsed / cycle);
+        const fraction = gsap.utils.clamp(
+          0,
+          1,
+          ((elapsed % cycle) - (cycle - travel)) / travel,
+        );
+        const step = turn + gsap.parseEase('power3.inOut')(fraction);
+        const spacing = mobile ? width * 0.08 : width * 0.082;
+        const expansion = mobile ? 67 : 170;
+        const capsuleWidth = mobile ? 170 : 340;
+        const capsuleHeight = mobile ? 58 : 90;
+        items.forEach((item, index) => {
+          const slot = ((index - 4 - step + items.length * 100 + 4.5) % items.length) - 4.5;
+          const distance = Math.abs(slot);
+          const active = distance < 1 ? Math.pow(Math.cos((distance * Math.PI) / 2), 2) : 0;
+          const x = slot * spacing + Math.sign(slot) * expansion * (1 - active);
+          const y = capsuleHeight / 2 + Math.pow(x / (width * 0.5), 2) * (mobile ? 95 : 130);
+          const diameter = (mobile ? 39 : 72) - Math.min(4, distance) * (mobile ? 3 : 8);
+          const opacity = gsap.utils.clamp(0, 1, (4.5 - distance) / 0.45);
+          item.style.transform = `translate3d(${x}px,${y}px,0) translate(-50%,-50%)`;
+          item.style.width = `${diameter + (capsuleWidth - diameter) * active}px`;
+          item.style.height = `${diameter + (capsuleHeight - diameter) * active}px`;
+          item.style.opacity = `${opacity}`;
+          item.style.zIndex = `${Math.round(active * 10) + 1}`;
+          item.style.setProperty('--active', `${active}`);
+          item.dataset.slot = slot.toFixed(3);
+          item.dataset.active = active.toFixed(3);
+        });
+        section.dataset.orbitTime = elapsed.toFixed(2);
+        section.dataset.carouselStep = step.toFixed(3);
+        section.dataset.capsuleSplit = Math.sin(fraction * Math.PI).toFixed(3);
+      };
+
+      const syncEntrance = () => {
+        const progress = gsap.utils.clamp(
+          0,
+          1,
+          (innerHeight * 0.8 - section.getBoundingClientRect().top) / (innerHeight * 0.6),
+        );
+        if (Math.abs(progress - previousProgress) > 0.001) {
+          previousProgress = progress;
+          section.dataset.entryProgress = progress.toFixed(3);
+          reduced ? entrance.progress(1) : seek(progress);
+        }
+      };
+      const resize = new ResizeObserver(() => {
+        width = arc.clientWidth;
+        position();
+        syncEntrance();
+      });
+      resize.observe(arc);
+      const observer = new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        syncEntrance();
+      });
+      observer.observe(section);
+      const tick = () => {
+        const now = performance.now(),
+          dt = Math.min((now - last) / 1000, 0.05);
+        last = now;
+        if (visible && !reduced && !section.matches(':focus-within')) {
+          elapsed += dt;
+          position();
+        }
+      };
+      window.addEventListener('scroll', syncEntrance, { passive: true });
+      gsap.ticker.add(tick);
+      position();
+      syncEntrance();
+      return () => {
+        resize.disconnect();
+        observer.disconnect();
+        gsap.ticker.remove(tick);
+        window.removeEventListener('scroll', syncEntrance);
+      };
+    }, section);
+    return () => ctx.revert();
+  }, [reduced]);
+
+  return (
+    <section
+      className="section ecosystem-section"
+      id="integrations"
+      ref={root}
+      aria-labelledby="ecosystem-title"
+    >
+      <div className="section-shell">
+        <div className="ecosystem-intro">
+          <span className="ecosystem-eyebrow">{trust.groups[1].title}</span>
+          <h2 id="ecosystem-title">
+            <span className="ecosystem-title-line">
+              <span>{titleLead}</span>
+            </span>
+            <span className="ecosystem-title-line">
+              <span>you {titleTail}</span>
+            </span>
+          </h2>
+        </div>
+        <div className="ecosystem-arc">
+          <svg
+            className="ecosystem-curve"
+            viewBox="0 0 1100 210"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path d="M0 190Q550 -95 1100 190" />
+          </svg>
+          <ul className="ecosystem-providers" aria-label={trust.integrationsLabel}>
+            {orbitItems.map((name, index) => {
+              const providerIndex = trust.integrations.indexOf(name);
+              return (
+                <li
+                  className={`ecosystem-orbit-item ${providerIndex >= 0 ? `ecosystem-provider ecosystem-provider-${providerIndex}` : 'ecosystem-brand-item'}`}
+                  key={name}
+                  title={name}
+                  aria-label={name}
+                >
+                  <div className="ecosystem-orbit-visual" aria-hidden="true">
+                    <img
+                      className="ecosystem-orbit-photo"
+                      src="/images/integration-landscape-v1.webp"
+                      alt=""
+                      width="1024"
+                      height="341"
+                      loading="lazy"
+                    />
+                    <span className="ecosystem-orbit-mark">
+                      {providerIndex >= 0 ? (
+                        marks[providerIndex]
+                      ) : (
+                        <img src="/images/firstpass-mark.svg" alt="" width="22" height="27" />
+                      )}
+                    </span>
+                    <span className="ecosystem-orbit-brand">
+                      <img src="/images/firstpass-mark.svg" alt="" width="19" height="22" />
+                      {site.name}
+                    </span>
+                  </div>
+                  <span className="ecosystem-provider-name">{name}</span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+        <div className="ecosystem-copy">
+          <p className="ecosystem-caption">{trust.integrationsLabel}</p>
+          <p className="ecosystem-description">{trust.description}</p>
+        </div>
+        <a className="integration-contact-link" href="#contact">
+          {closing.secondary}
+          <span aria-hidden="true"> ↗</span>
+        </a>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,14 @@
+{
+  "source": "assets/models/dna-upload-2-original.glb",
+  "author": "ABSoln",
+  "license": "CC BY-NC 4.0",
+  "source_url": "https://sketchfab.com/3d-models/dna-6d7adbbe634441e7b0bbda26848e4e67",
+  "modifications": [
+    "recolored pearl white with violet hover material",
+    "centered, rotated and uniformly scaled",
+    "meshes joined and Draco compressed; source geometry retained"
+  ],
+  "vertices": 51383,
+  "triangles": 79872,
+  "bytes": 365400
+}

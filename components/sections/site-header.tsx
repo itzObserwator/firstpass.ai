@@ -2,10 +2,13 @@
 
 import { useEffect, useState } from 'react';
 import { site } from '@/content/firstpass';
+import { pageNavigation } from '@/content/navigation';
+import { usePathname } from 'next/navigation';
 import { Icon } from '@/components/shared/icon';
 import { Button } from '@/components/ui/button';
 
 export function SiteHeader() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
@@ -24,7 +27,7 @@ export function SiteHeader() {
   return (
     <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="nav-shell">
-        <a href="#top" className="site-logo" aria-label="firstpass ai home">
+        <a href="/" className="site-logo" aria-label="firstpass ai home">
           <img src="/images/firstpass-logo.svg" alt="firstpass ai" width="150" height="34" />
           <span>ai</span>
         </a>
@@ -33,18 +36,22 @@ export function SiteHeader() {
           aria-label="Main navigation"
           id="main-navigation"
         >
-          {site.nav.map(([label, href]) => (
-            <a href={href} key={label} onClick={() => setOpen(false)}>
+          {pageNavigation.map(([label, href]) => (
+            <a
+              href={href}
+              key={label}
+              aria-current={
+                pathname === href || pathname.startsWith(`${href}/`) ? 'page' : undefined
+              }
+              onClick={() => setOpen(false)}
+            >
               {label}
             </a>
           ))}
         </nav>
         <div className="nav-actions">
-          <a href="#product" className="nav-secondary">
-            See the platform
-          </a>
           <Button asChild size="sm">
-            <a href="#demo">
+            <a href="/demo">
               {site.cta}
               <span className="button-disc">
                 <Icon name="plus" size={11} />

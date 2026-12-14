@@ -1,0 +1,16 @@
+{
+  "generator": "Blender 4.5.17 LTS",
+  "source": "assets/blender/build_hospital_detailed.py",
+  "blend": "assets/blender/firstpass-hospital-detailed.blend",
+  "glb": "public/models/firstpass-hospital-v2.glb",
+  "components": 1623,
+  "web_meshes": 28,
+  "triangles": 332832,
+  "bytes": 5862192,
+  "route": [
+    "reception",
+    "opd",
+    "diagnostics"
+  ],
+  "elapsed_seconds": 10.2
+}

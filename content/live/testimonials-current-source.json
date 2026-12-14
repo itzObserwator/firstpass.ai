@@ -1,0 +1,235 @@
+{
+  "id": "testimonials",
+  "blocks": [
+    {
+      "tag": "H1",
+      "text": "Trusted by healthcare leaders worldwide"
+    },
+    {
+      "tag": "P",
+      "text": "The proof of our performance is always in our client feedback. See what our healthcare clients from leading hospitals and clinics have to share, while highlighting the partnership and expertise provided by firstpass to support their digital transformation."
+    },
+    {
+      "tag": "P",
+      "text": "200+"
+    },
+    {
+      "tag": "P",
+      "text": "Healthcare organisations"
+    },
+    {
+      "tag": "P",
+      "text": "4M+"
+    },
+    {
+      "tag": "P",
+      "text": "Patients served annually"
+    },
+    {
+      "tag": "P",
+      "text": "97%"
+    },
+    {
+      "tag": "P",
+      "text": "Client retention rate"
+    },
+    {
+      "tag": "P",
+      "text": "4.9 / 5"
+    },
+    {
+      "tag": "P",
+      "text": "Average satisfaction score"
+    },
+    {
+      "tag": "H2",
+      "text": "Real outcomes. Real impact."
+    },
+    {
+      "tag": "P",
+      "text": "Dr. Murali Krishna Vakalapudi, MBBS"
+    },
+    {
+      "tag": "P",
+      "text": "Founder & CEO"
+    },
+    {
+      "tag": "P",
+      "text": "Vectramind Groups"
+    },
+    {
+      "tag": "P",
+      "text": "Dr. Murali Krishna Vakalapudi, MBBS"
+    },
+    {
+      "tag": "P",
+      "text": "Founder & CEO"
+    },
+    {
+      "tag": "P",
+      "text": "Vectramind Groups"
+    },
+    {
+      "tag": "P",
+      "text": ""
+    },
+    {
+      "tag": "P",
+      "text": "Manager"
+    },
+    {
+      "tag": "P",
+      "text": "Interviewed by KLAS Research"
+    },
+    {
+      "tag": "P",
+      "text": ""
+    },
+    {
+      "tag": "P",
+      "text": "Director"
+    },
+    {
+      "tag": "P",
+      "text": "Interviewed by KLAS Research"
+    },
+    {
+      "tag": "P",
+      "text": ""
+    },
+    {
+      "tag": "P",
+      "text": "Manager"
+    },
+    {
+      "tag": "P",
+      "text": "Interviewed by KLAS Research"
+    },
+    {
+      "tag": "P",
+      "text": ""
+    },
+    {
+      "tag": "P",
+      "text": "Director"
+    },
+    {
+      "tag": "P",
+      "text": "Interviewed by KLAS Research"
+    },
+    {
+      "tag": "H2",
+      "text": "See what firstpass ai can do for your patients"
+    },
+    {
+      "tag": "P",
+      "text": "Book a personalised demo and discover how leading health systems are using firstpass ai to reduce no-shows, close care gaps, and improve patient satisfaction at scale."
+    }
+  ],
+  "links": [
+    {
+      "text": "The Patient Experience Platform.",
+      "url": "https://firstpass.ai/#/"
+    },
+    {
+      "text": "Resources",
+      "url": "https://firstpass.ai/#/resources"
+    },
+    {
+      "text": "Testimonials",
+      "url": "https://firstpass.ai/#/testimonials"
+    },
+    {
+      "text": "Request Demo",
+      "url": "https://firstpass.ai/#/request-demo"
+    },
+    {
+      "text": "Request a Demo",
+      "url": "https://firstpass.ai/#/request-demo"
+    },
+    {
+      "text": "Explore the Platform",
+      "url": "https://firstpass.ai/#/platform-architecture"
+    },
+    {
+      "text": "",
+      "url": "https://firstpass.ai/#/"
+    },
+    {
+      "text": "Request Demo",
+      "url": "https://firstpass.ai/#/request-demo"
+    },
+    {
+      "text": "",
+      "url": "https://vectramind.com/KLAS_Research_FirstLook_Report_2026/"
+    },
+    {
+      "text": "Platform",
+      "url": "https://firstpass.ai/#/platform"
+    },
+    {
+      "text": "Blog",
+      "url": "https://firstpass.ai/#/resources"
+    },
+    {
+      "text": "Testimonials",
+      "url": "https://firstpass.ai/#/testimonials"
+    },
+    {
+      "text": "Privacy Policy",
+      "url": "https://firstpass.ai/#/privacy-policy"
+    },
+    {
+      "text": "Terms of Service",
+      "url": "https://firstpass.ai/#/terms-of-service"
+    },
+    {
+      "text": "HIPAA Compliance",
+      "url": "https://firstpass.ai/#/hipaa-compliance"
+    }
+  ],
+  "url": "https://firstpass.ai/#/testimonials",
+  "capturedAt": "2026-12-14T06:32:08.745Z",
+  "variants": [
+    {
+      "quote": "\"The feedback reflected in the KLAS Research Report is especially relevant because it comes directly from healthcare leaders using Firstpass to transform patient engagement and operational workflows. Our mission at Vectramind Health is to help providers eliminate fragmented care journeys and make person-centered care operationally sustainable at scale. It's the ultimate recognition of trust from KLAS Research that reflects the success rate of Firstpass as a powerful patient experience platform. We're honored that our healthcare clients trust Firstpass to support their digital transformation.\"",
+      "after": [
+        "Dr. Murali Krishna Vakalapudi, MBBS",
+        "Founder & CEO",
+        "Vectramind Groups"
+      ]
+    },
+    {
+      "quote": "\"Vectramind has been very responsive. I have worked with them for a few years, and that has always been a consistent thing with them. Whatever we expected from them, they have delivered. They have been very accommodating of requests and changes as long as they are within the service level agreements of the contract. Vectramind has been very open about their integration and other capabilities.\"",
+      "after": [
+        "",
+        "Manager",
+        "Interviewed by KLAS Research"
+      ]
+    },
+    {
+      "quote": "\"In terms of patient engagement, we have been able to improve our no-show rate without even integrating the system with our EHR. In terms of patients engaging with clinics and not just the call center, we have also seen an increase without EHR integration. Those were desired outcomes that we have been able to realize.\"",
+      "after": [
+        "",
+        "Director",
+        "Interviewed by KLAS Research"
+      ]
+    },
+    {
+      "quote": "\"What sets Vectramind apart is the capabilities of the company when it comes to integration. They have very experienced people who have done some integrations. Vectramind is very experienced in doing multiple integrations for our EMR. They have a capable team, and we are having a good experience.\"",
+      "after": [
+        "",
+        "Manager",
+        "Interviewed by KLAS Research"
+      ]
+    },
+    {
+      "quote": "\"One reason we selected the vendor was the price. Vectramind's cost was less than that of the competition. They were recommended by our EHR vendor. We also checked with another facility that had rolled out Firstpass, and they spoke highly of Vectramind. Those factors contributed to our selection of the vendor.\"",
+      "after": [
+        "",
+        "Director",
+        "Interviewed by KLAS Research"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,996 @@
+/* Reference sequence: background plates → floating glass UI → shared middle plate.
+ * The bridge is coordinated in journey-experience.tsx without adding a scroll pin. */
+.journey-experience {
+  position: relative;
+  isolation: isolate;
+  background: #fcfcfe;
+}
+.journey-reference.journey-section {
+  position: relative;
+  padding: 72px 0 105px;
+  z-index: 2;
+  background: transparent;
+}
+.journey-reference .section-shell {
+  max-width: 1240px;
+}
+.journey-reference .section-heading {
+  margin-bottom: 42px;
+}
+.journey-reference .section-heading .eyebrow {
+  color: #9790a7;
+  font-size: 9px;
+  margin-bottom: 17px;
+}
+.journey-reference .heading-row h2 {
+  max-width: 820px;
+  font-size: clamp(38px, 4.1vw, 58px);
+  letter-spacing: -0.065em;
+  font-weight: 400;
+  line-height: 1.04;
+}
+.journey-reference .journey-grid {
+  gap: 22px;
+}
+.journey-reference .journey-column {
+  min-width: 0;
+}
+.journey-reference .journey-column-heading {
+  padding: 0 2px 24px;
+}
+.journey-stage-index {
+  display: inline-block;
+  font-size: 9px;
+  color: #aca4be;
+  margin-bottom: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.journey-reference .journey-column-heading h3 {
+  font-size: 17px;
+  font-weight: 500;
+  color: #3d374c;
+  letter-spacing: -0.035em;
+}
+.journey-reference .journey-column-heading p {
+  margin-top: 7px;
+  color: #9a90aa;
+  font-size: 10px;
+}
+.journey-reference .journey-art {
+  height: 436px;
+  perspective: 1100px;
+}
+.journey-reference .journey-art-background {
+  inset: 0 0 67px;
+  border: 1px solid #ffffffb0;
+  border-radius: 23px;
+}
+.journey-surface-material {
+  background:
+    radial-gradient(ellipse at 15% 2%, #f5f4ffcf, transparent 43%),
+    radial-gradient(ellipse at 90% 96%, #8d7fe5c9, transparent 75%),
+    linear-gradient(135deg, #b8c6ef, #a7a0ef 45%, #7466d6);
+  border: 1px solid #ffffff9c;
+  box-shadow: inset 0 1px 1px #ffffff91;
+  overflow: hidden;
+}
+.journey-surface-material::before {
+  content: '';
+  position: absolute;
+  inset: -30%;
+  background: repeating-linear-gradient(
+    125deg,
+    transparent 0 45px,
+    #ffffff31 65px,
+    #ffffff6b 88px,
+    transparent 130px 180px
+  );
+  filter: blur(19px);
+  transform: rotate(-9deg);
+  opacity: 0.75;
+  pointer-events: none;
+}
+.journey-surface-material::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 25% 0%, #ffffff5c, transparent 50%),
+    linear-gradient(0deg, #6253a926, transparent 60%);
+  pointer-events: none;
+}
+.journey-reference .journey-art-background::before {
+  background: repeating-linear-gradient(
+    125deg,
+    transparent 0 45px,
+    #ffffff31 65px,
+    #ffffff6b 88px,
+    transparent 130px 180px
+  );
+  filter: blur(19px);
+  opacity: 0.75;
+}
+.journey-reference .journey-tone-0 .journey-art-background {
+  background:
+    radial-gradient(ellipse at 15% 0%, #e7f5ffbb, transparent 70%),
+    linear-gradient(145deg, #b2c8ec, #8faddd 60%, #7887c3);
+}
+.journey-reference .journey-tone-1 .journey-art-background {
+  background:
+    radial-gradient(ellipse at 15% 2%, #f5f4ffcf, transparent 43%),
+    radial-gradient(ellipse at 90% 96%, #8d7fe5c9, transparent 75%),
+    linear-gradient(135deg, #b8c6ef, #a7a0ef 45%, #7466d6);
+}
+.journey-reference .journey-tone-2 .journey-art-background {
+  background:
+    radial-gradient(ellipse at 20% 0%, #f1edffb8, transparent 65%),
+    linear-gradient(145deg, #c5bce8, #a69ccd 65%, #9e91cd);
+}
+.journey-reference .journey-glass {
+  top: 49px;
+  left: 8%;
+  right: 8%;
+  padding: 21px 19px 15px;
+  border: 1px solid #ffffffeb;
+  border-radius: 24px;
+  background: linear-gradient(140deg, #ffffffbd, #f7f5ffe0 80%);
+  backdrop-filter: blur(22px) saturate(135%);
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
+  box-shadow:
+    inset 0 1px 1px #fff,
+    0 3px 6px #51417205,
+    0 18px 40px #4e3b7e12;
+  transition: none;
+  transform-origin: center bottom;
+}
+.journey-reference .journey-column:hover .journey-glass {
+  transform: none;
+}
+.journey-reference .glass-card-heading {
+  font-size: 9px;
+  gap: 7px;
+  color: #797089;
+}
+.journey-reference .glass-card-heading > svg {
+  width: 15px;
+  height: 15px;
+  color: #8c7cb4;
+}
+.journey-reference .ellipsis {
+  display: flex;
+  opacity: 0.6;
+}
+.journey-reference .journey-visual-metric {
+  font-size: 51px;
+  padding: 25px 0 0;
+  font-weight: 400;
+  color: #393046;
+  letter-spacing: -0.07em;
+}
+.journey-reference .journey-visual-metric small {
+  font-size: 9px;
+  margin-top: 8px;
+  color: #9a8fa9;
+  letter-spacing: -0.01em;
+}
+.journey-card-signal {
+  display: flex;
+  gap: 3px;
+  align-items: flex-end;
+  height: 39px;
+  margin: 13px 0 15px;
+  mask-image: linear-gradient(90deg, #000, #000 65%, transparent);
+}
+.journey-card-signal i {
+  flex: 1;
+  max-width: 6px;
+  border-radius: 3px 3px 1px 1px;
+  background: linear-gradient(180deg, #a99bdc91, #cbc0e821);
+}
+.journey-reference .journey-tasks > div {
+  gap: 6px;
+  padding: 10px 0;
+  font-size: 9px;
+  border-color: #9e8cbb1a;
+  color: #675873;
+}
+.journey-task-check {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 17px;
+  height: 17px;
+  border-radius: 6px;
+  border: 1px solid #fff;
+  background: #ffffff87;
+  color: #9a86bc;
+}
+.journey-reference .journey-tasks small {
+  font-size: 7px;
+  color: #a598b1;
+  margin-top: 3px;
+}
+.journey-reference .journey-tasks em {
+  color: #9381af;
+  font-size: 6px;
+  padding: 4px 6px;
+  background: #e5ddf451;
+  border: 1px solid #ffffff85;
+}
+.journey-reference .journey-glass .sample-label {
+  font-size: 6px;
+  color: #b6a8c0;
+  margin-top: 9px;
+}
+.journey-shared-surface {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  pointer-events: none;
+  visibility: hidden;
+  border-radius: 23px;
+}
+.journey-experience.is-connected .journey-surface-origin {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+/* The resting copy takes over at the exact destination rectangle. It remains
+ * inside the existing pinned reel, so it stays attached throughout that scene. */
+.journey-experience .platform-reel {
+  z-index: 0;
+  background: transparent;
+}
+.journey-experience .branch-scene {
+  isolation: isolate;
+}
+.pillar-surface-destination {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  width: 330px;
+  height: 440px;
+  margin-left: -165px;
+  border-radius: 28px;
+  z-index: 1;
+  pointer-events: none;
+}
+.journey-experience .branch-image {
+  z-index: 0;
+}
+.journey-experience .pillar-slides {
+  z-index: 2;
+}
+.journey-experience .pillar-float-card {
+  width: 286px;
+  min-height: 320px;
+  border-radius: 25px;
+  background: linear-gradient(135deg, #ffffffdd, #ece6ffd9);
+  border-color: #ffffffe6;
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 20px 55px #3524561c;
+  transform: rotate(-2deg);
+}
+.journey-experience .branch-note {
+  z-index: 3;
+}
+@media (max-width: 1100px) {
+  .journey-reference .journey-grid {
+    gap: 16px;
+  }
+  .journey-reference .journey-glass {
+    left: 6%;
+    right: 6%;
+    padding: 18px 14px 13px;
+  }
+  .journey-reference .journey-tasks > div {
+    font-size: 8px;
+  }
+  .journey-reference .journey-tasks small {
+    font-size: 6.5px;
+  }
+  .journey-reference .journey-tasks em {
+    font-size: 5.5px;
+    padding: 4px;
+  }
+}
+@media (max-width: 800px) {
+  .journey-reference.journey-section {
+    padding: 52px 0 65px;
+  }
+  .journey-reference .heading-row h2 {
+    font-size: 40px;
+  }
+  .journey-reference .section-heading {
+    margin-bottom: 34px;
+  }
+  .journey-reference .journey-grid {
+    grid-template-columns: 1fr;
+    gap: 45px;
+    max-width: 420px;
+  }
+  .journey-reference .journey-column-heading {
+    padding-bottom: 19px;
+  }
+  .journey-reference .journey-art {
+    height: 446px;
+  }
+  .journey-reference .journey-glass {
+    padding: 24px 23px 17px;
+    left: 8%;
+    right: 8%;
+  }
+  .journey-reference .journey-tasks > div {
+    font-size: 10px;
+  }
+  .journey-reference .journey-tasks small {
+    font-size: 8px;
+  }
+  .journey-reference .journey-tasks em {
+    font-size: 7px;
+    padding: 4px 7px;
+  }
+  .journey-experience .pillar-surface-destination {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .journey-shared-surface {
+    display: none;
+  }
+  .journey-reference .journey-glass,
+  .journey-reference .journey-art-background,
+  .journey-reference .journey-column-heading {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
+/* The reference presents the travelling surface and branch before the next
+ * chapter's copy. Preserve a clear centre for that continuous visual handoff. */
+@media (min-width: 801px) and (prefers-reduced-motion: no-preference) {
+  .journey-experience .platform-reel {
+    height: 850px;
+    padding-top: 0;
+  }
+  .journey-experience .branch-scene {
+    height: 100%;
+  }
+  .journey-experience .branch-image {
+    top: 270px;
+    height: 450px;
+  }
+  .pillar-surface-destination {
+    top: 220px;
+  }
+  .journey-experience .pillar-copy {
+    top: 405px;
+    max-width: 285px;
+  }
+  .journey-experience .pillar-copy h3 {
+    font-size: 24px;
+  }
+  .journey-experience .pillar-copy p {
+    font-size: 11px;
+  }
+  .journey-experience .pillar-float-card {
+    position: absolute;
+    left: calc(50% - 240px);
+    top: 240px;
+    margin: 0;
+    width: 165px;
+    min-height: 130px;
+    padding: 15px;
+    border-radius: 17px;
+  }
+  .journey-experience .pillar-float-card > div:first-child {
+    font-size: 8px;
+    gap: 5px;
+  }
+  .journey-experience .pillar-float-card > div:first-child svg {
+    width: 12px;
+    height: 12px;
+  }
+  .journey-experience .pillar-float-card strong {
+    font-size: 32px;
+    margin-top: 17px;
+  }
+  .journey-experience .pillar-float-card strong.long-metric {
+    font-size: 17px;
+  }
+  .journey-experience .pillar-float-card p {
+    font-size: 8px;
+    min-height: 0;
+    margin-top: 8px;
+  }
+  .journey-experience .pillar-float-card .signal-chart {
+    display: none;
+  }
+  .journey-experience .pillar-float-card .sample-label {
+    font-size: 5px;
+    margin-top: 9px;
+  }
+  .journey-experience .branch-note-top {
+    left: calc(50% + 95px);
+    top: 485px;
+  }
+  .journey-experience .branch-note-bottom {
+    left: calc(50% + 100px);
+    bottom: 130px;
+  }
+}
+.journey-experience:not(.is-connected) .journey-shared-surface {
+  display: none;
+}
+.journey-surface-orbits {
+  position: absolute;
+  width: 85%;
+  height: 75%;
+  left: 7.5%;
+  top: 12.5%;
+  color: #ffffff63;
+  z-index: 1;
+  pointer-events: none;
+}
+.journey-surface-material::before,
+.journey-reference .journey-art-background::before {
+  background:
+    radial-gradient(ellipse at 22% 10%, #f4efff 0 8%, transparent 22%),
+    radial-gradient(ellipse at 72% 28%, #f3f0ff70 0 6%, transparent 22%),
+    radial-gradient(ellipse at 22% 65%, #c9baff90 0 8%, transparent 25%),
+    repeating-linear-gradient(
+      134deg,
+      #42359a40 0 25px,
+      #b5a6fa85 45px,
+      #ffffff90 65px,
+      #6d61b340 90px,
+      transparent 120px 165px
+    );
+  filter: blur(17px);
+}
+/* Firstpass signal ribbon — the existing 92% intake metric and journey funnel. */
+.journey-surface-metric {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  padding: 25px 19px 17px;
+  transform: translateY(-25%);
+  color: #fff;
+  background: radial-gradient(ellipse at 40% 50%, #5544a83d, transparent 75%);
+}
+.surface-metric-heading {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+  font-weight: 450;
+  letter-spacing: -0.025em;
+  color: #ffffffe3;
+}
+.surface-metric-heading > span:first-child {
+  width: 5px;
+  height: 5px;
+  background: #e3deff;
+  border-radius: 50%;
+  box-shadow: 0 0 9px #fff6;
+}
+.surface-metric-info {
+  display: grid;
+  place-items: center;
+  width: 12px;
+  height: 12px;
+  border: 1px solid #ffffff6b;
+  border-radius: 50%;
+  font-size: 8px;
+  font-style: normal;
+  margin-left: auto;
+  color: #ffffffa6;
+}
+.surface-metric-ribbon {
+  display: block;
+  overflow: visible;
+  width: 100%;
+  height: auto;
+  margin-top: 22px;
+  color: #fff;
+}
+.surface-metric-axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 6px;
+  color: #ffffff8c;
+  margin-top: -8px;
+  padding-inline: 7px;
+}
+.surface-metric-sample {
+  display: block;
+  color: #ffffff6e;
+  font-size: 5.5px;
+  margin: 16px 7px 0;
+}
+/* Signal surface: soft daylight and blue shadows, sampled from the supplied
+ * reference's dappled composition. Shared by all three handoff copies. */
+.journey-surface-material.is-signal-surface,
+.journey-reference .journey-tone-1 .journey-art-background.is-signal-surface {
+  background: linear-gradient(145deg, #9293da, #5964a8 40%, #3d4a8a 78%, #5961ad);
+  border-color: #b8b5ef91;
+  box-shadow:
+    inset 0 1px 1px #eeebffa1,
+    inset 0 -1px 1px #28285e26;
+}
+.journey-surface-material.is-signal-surface::before,
+.journey-reference .journey-art-background.is-signal-surface::before {
+  display: none;
+}
+.journey-surface-material.is-signal-surface::after {
+  background: linear-gradient(180deg, #262e6200 20%, #242b5d25 85%);
+}
+.is-signal-surface .journey-surface-metric {
+  top: 48%;
+  transform: translateY(-10%);
+  padding: 17px 17px 14px;
+  background: none;
+}
+.is-signal-surface .surface-metric-heading {
+  font-size: 10px;
+  letter-spacing: -0.035em;
+  color: #ffffffe0;
+}
+.is-signal-surface .surface-metric-heading > span:first-child {
+  background: #d9d5ff;
+  width: 5px;
+  height: 5px;
+  box-shadow: 0 0 9px #d9d5ff85;
+}
+.is-signal-surface .surface-metric-ribbon {
+  margin-top: 15px;
+  opacity: 0.95;
+}
+.is-signal-surface .surface-metric-axis {
+  opacity: 0.65;
+  margin-top: -16px;
+}
+.is-signal-surface .surface-metric-sample {
+  color: #ffffff50;
+  margin-top: 13px;
+}
+/* Floating action cards — pearl glass, a raised icon and a clear status. */
+.journey-experience .pillar-float-card {
+  border-radius: 23px;
+  border: 1px solid #ffffffeb;
+  background:
+    radial-gradient(ellipse at 0% 0%, #fffffff5, transparent 75%),
+    linear-gradient(135deg, #fbfaffed, #ede9fbdc);
+  backdrop-filter: blur(24px) saturate(125%);
+  -webkit-backdrop-filter: blur(24px) saturate(125%);
+  box-shadow:
+    inset 0 1px 1px #fff,
+    inset 0 -1px 0 #d7d0ed63,
+    0 5px 10px #40305905,
+    0 18px 45px #40305912;
+}
+.journey-experience .pillar-float-card > div:first-child {
+  color: #9a90ad;
+  font-weight: 450;
+}
+.pillar-card-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 27px;
+  height: 27px;
+  border-radius: 9px;
+  background: linear-gradient(145deg, #fff, #e5def7);
+  border: 1px solid #fff;
+  color: #9380bc;
+  box-shadow: 0 3px 7px #81669f09;
+}
+.journey-experience .pillar-float-card strong {
+  color: #49405e;
+  font-weight: 450;
+  letter-spacing: -0.055em;
+}
+.journey-experience .pillar-float-card strong.long-metric {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.pillar-confirmation-check {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 25px;
+  height: 25px;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f5f1ff, #e1d9f5);
+  color: #8f79bd;
+  margin-top: 1px;
+}
+.journey-experience .pillar-float-card p {
+  color: #a297b1;
+  line-height: 1.65;
+}
+.journey-experience .pillar-float-card .sample-label {
+  color: #bfb3c9;
+}
+.journey-experience .branch-note {
+  border: 1px solid #fff;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #fffffff5, #f1edfcde);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 9px 27px #4030590d;
+  padding: 12px 15px;
+  gap: 9px;
+}
+.journey-experience .branch-note > svg {
+  box-sizing: content-box;
+  width: 16px;
+  height: 16px;
+  padding: 8px;
+  border-radius: 12px;
+  border: 1px solid #fff;
+  background: linear-gradient(145deg, #fff, #e8e0f7);
+  color: #9a86bd;
+}
+.journey-experience .branch-note > span {
+  font-size: 8px;
+  color: #a093b1;
+}
+.journey-experience .branch-note strong {
+  color: #514260;
+  font-size: 25px;
+  letter-spacing: -0.06em;
+  line-height: 1.25;
+  margin-top: 3px;
+}
+.journey-experience .pillar-copy {
+  padding: 19px 20px;
+  border: 1px solid #ffffffcc;
+  border-radius: 24px;
+  background: linear-gradient(130deg, #ffffffe8, #f6f3ff96);
+  backdrop-filter: blur(20px) saturate(115%);
+  -webkit-backdrop-filter: blur(20px) saturate(115%);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 10px 30px #40305907;
+}
+.journey-experience .pillar-copy > small {
+  display: inline-flex;
+  font-size: 8px;
+  padding: 5px 8px;
+  border: 1px solid #fff;
+  border-radius: 20px;
+  background: #ffffff8a;
+  color: #a196b0;
+}
+.journey-experience .pillar-copy h3 {
+  font-weight: 450;
+  color: #45394f;
+  letter-spacing: -0.055em;
+}
+.journey-experience .pillar-copy p {
+  color: #93869f;
+}
+.journey-experience .pillar-agents > span {
+  border-radius: 20px;
+  padding: 7px 9px;
+  background: #ffffffb3;
+  border: 1px solid #fff;
+  color: #a08eb5;
+  font-size: 8px;
+}
+@media (min-width: 801px) and (prefers-reduced-motion: no-preference) {
+  .journey-experience .pillar-float-card {
+    width: 190px;
+    padding: 17px;
+    min-height: 135px;
+    border-radius: 23px;
+    left: calc(50% - 252px);
+    top: 230px;
+  }
+  .journey-experience .pillar-float-card > div:first-child {
+    font-size: 8px;
+    gap: 7px;
+  }
+  .journey-experience .pillar-float-card strong {
+    margin-top: 17px;
+    font-size: 32px;
+  }
+  .journey-experience .pillar-float-card strong.long-metric {
+    font-size: 18px;
+    line-height: 1.25;
+  }
+  .journey-experience .pillar-float-card p {
+    font-size: 8px;
+    margin-top: 11px;
+  }
+  .journey-experience .pillar-float-card .sample-label {
+    font-size: 5px;
+    margin-top: 12px;
+  }
+}
+/* The reference's foliage artwork is still; only the chart marker responds. */
+.journey-surface-metric {
+  pointer-events: auto;
+  cursor: crosshair;
+}
+.surface-metric-badge {
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 2px 4px #25204b1a);
+}
+.is-signal-surface .surface-metric-axis {
+  display: none;
+}
+.is-signal-surface .surface-metric-sample {
+  position: absolute;
+  bottom: 0;
+  left: 17px;
+  margin: 0;
+  opacity: 0.65;
+}
+.journey-experience .pillar-slides {
+  pointer-events: none;
+}
+.journey-experience .pillar-copy,
+.journey-experience .pillar-float-card,
+.journey-experience .branch-note {
+  pointer-events: auto;
+}
+.branch-terrain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.branch-terrain-fallback {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: fill;
+}
+.branch-terrain canvas {
+  position: relative;
+  z-index: 1;
+}
+.branch-terrain.is-ready .branch-terrain-fallback {
+  opacity: 0;
+}
+.branch-terrain.is-animated:not(.is-ready) .branch-terrain-fallback {
+  filter: saturate(0.2);
+}
+@media (prefers-reduced-motion: reduce) {
+  .surface-metric-badge {
+    transition: none;
+  }
+}
+/* Keep the original blue artwork through the journey and travelling surface. */
+.journey-surface-material.is-signal-surface,
+.journey-reference .journey-tone-1 .journey-art-background.is-signal-surface {
+  background:
+    linear-gradient(180deg, #29345d00 20%, #29345d12),
+    url('/images/blue-foliage-signal.webp') center / cover;
+}
+/* Reveal the portrait only after the surface arrives in the capabilities reel. */
+.journey-surface-material.pillar-surface-destination::before {
+  display: block;
+  inset: 0;
+  background:
+    linear-gradient(180deg, #29345d00 38%, #111b3940 70%, #101a38a6),
+    url('/images/patient-signal-portrait-v2.webp') center / cover;
+  filter: none;
+  transform: none;
+  opacity: 1;
+  transition: opacity 0.5s ease;
+}
+.journey-experience.is-connected .pillar-surface-destination::before {
+  opacity: 0;
+}
+.journey-experience.is-connected.is-surface-settled .pillar-surface-destination::before {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .journey-surface-material.pillar-surface-destination::before {
+    transition: none;
+  }
+}
+.is-signal-surface .surface-metric-sample {
+  display: none;
+}
+.is-signal-surface .surface-metric-ribbon {
+  margin-top: 17px;
+}
+@media (min-width: 801px) and (prefers-reduced-motion: no-preference) {
+  /* Keep the signal's right-hand hover targets clear of the floating notes. */
+  .journey-experience .branch-note-top,
+  .journey-experience .branch-note-bottom {
+    left: calc(50% + 155px);
+  }
+}
+/* Signal legibility directly over the photograph, without a backing panel. */
+.is-signal-surface .journey-surface-metric {
+  left: 10px;
+  top: 61%;
+  width: calc(100% - 20px);
+  padding: 16px 12px 10px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+.is-signal-surface .surface-metric-heading {
+  font-size: 14px;
+  font-weight: 600;
+  gap: 8px;
+  letter-spacing: -0.02em;
+  color: #fff;
+  text-shadow:
+    0 1px 2px #0b143ef2,
+    0 2px 7px #0b143eb3;
+}
+.is-signal-surface .surface-metric-heading > span:first-child {
+  width: 6px;
+  height: 6px;
+  background: #ddd8ff;
+  box-shadow: 0 0 6px #ddd8ff75;
+}
+.is-signal-surface .surface-metric-info {
+  width: 14px;
+  height: 14px;
+  font-size: 10px;
+  color: #ffffffdf;
+  border-color: #ffffffad;
+}
+.is-signal-surface .surface-metric-ribbon {
+  margin-top: 18px;
+  opacity: 1;
+  filter: drop-shadow(0 1px 1px #081329e6) drop-shadow(0 0 2px #08132999);
+}
+.is-signal-surface .surface-metric-badge {
+  filter: drop-shadow(0 2px 5px #060c1e70);
+}
+/* The signal is revealed only once the background has reached the branch. */
+.journey-surface-origin .journey-surface-metric,
+.journey-shared-surface .journey-surface-metric {
+  display: none;
+}
+.journey-experience.is-connected .pillar-surface-destination .journey-surface-metric {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+.journey-experience.is-connected.is-surface-settled
+  .pillar-surface-destination
+  .journey-surface-metric {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pillar-surface-destination .journey-surface-metric {
+    transition: none;
+  }
+}
+/* A fixed measurement anchor keeps hover depth independent of the handoff. */
+.pillar-surface-anchor {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  width: 330px;
+  height: 440px;
+  margin-left: -165px;
+  z-index: 1;
+  pointer-events: none;
+  perspective: 1100px;
+}
+.pillar-surface-anchor > .pillar-surface-destination {
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: auto;
+}
+@media (min-width: 801px) and (prefers-reduced-motion: no-preference) {
+  .pillar-surface-anchor {
+    top: 220px;
+  }
+}
+@media (max-width: 800px) {
+  .pillar-surface-anchor {
+    display: none;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 801px) and (prefers-reduced-motion: no-preference) {
+  .journey-experience .pillar-slides {
+    perspective: 1100px;
+  }
+  .pillar-surface-destination,
+  .journey-experience .pillar-float-card,
+  .journey-experience .branch-note,
+  .journey-experience .pillar-copy {
+    rotate: var(--reel-turn, 0deg);
+    translate: var(--reel-x, 0px) var(--reel-y, 0px);
+    transform-style: preserve-3d;
+    will-change: rotate, translate;
+  }
+  .journey-experience .pillar-float-card::after,
+  .journey-experience .branch-note::after,
+  .journey-experience .pillar-copy::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse at var(--reel-light-x, 50%) var(--reel-light-y, 50%),
+      #ffffff63,
+      transparent 68%
+    );
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  .journey-experience .pillar-float-card[data-pointer-active='true']::after,
+  .journey-experience .branch-note[data-pointer-active='true']::after,
+  .journey-experience .pillar-copy[data-pointer-active='true']::after {
+    opacity: 0.55;
+  }
+  .journey-experience .pillar-float-card[data-pointer-active='true'],
+  .journey-experience .branch-note[data-pointer-active='true'] {
+    box-shadow:
+      inset 0 1px 1px #fff,
+      0 10px 20px #4430640b,
+      0 24px 50px #44306419;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 801px) and (prefers-reduced-motion: no-preference) {
+  .pillar-surface-destination,
+  .journey-experience .pillar-float-card,
+  .journey-experience .branch-note,
+  .journey-experience .pillar-copy {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 801px) and (prefers-reduced-motion: no-preference) {
+  .journey-experience .pillar-float-card::after,
+  .journey-experience .branch-note::after,
+  .journey-experience .pillar-copy::after {
+    transition-duration: 0.18s;
+  }
+}
+/* Perspective must be on the cards' immediate parent. The scroll-animated
+ * slide flattens perspective inherited from the outer slides container. */
+@media (hover: hover) and (pointer: fine) and (min-width: 801px) and (prefers-reduced-motion: no-preference) {
+  .journey-experience .pillar-slide {
+    perspective: 800px;
+    transform-style: preserve-3d;
+  }
+  .journey-experience .pillar-surface-anchor {
+    perspective: 900px;
+  }
+}
+
+/* DNA replaces the branch within the existing depth layer and scroll reel. */
+.dna-helix { position: absolute; inset: 0; pointer-events: none; }
+.dna-fallback { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: fill; }
+.dna-helix canvas { position: relative; z-index: 1; }
+.dna-helix.is-ready .dna-fallback { opacity: 0; }
+
+
+/* Paired sculptural ribbons derived from the Firstpass mark. */
+.logo-wave { position: absolute; inset: 0; pointer-events: none; }
+.logo-wave-fallback { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: fill; }
+.logo-wave canvas { position: relative; z-index: 1; }
+.logo-wave.is-ready .logo-wave-fallback { opacity: 0; }
+
+/* Give the rising diagonal field room without moving the foreground cards. */
+@media (min-width: 801px) and (prefers-reduced-motion: no-preference) {
+  .journey-experience .branch-image { top: 195px; height: 600px; }
+}

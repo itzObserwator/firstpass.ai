@@ -1,0 +1,437 @@
+/* Closing reference, 31–35s: two text tones, expanding nature capsules, quiet feed. */
+.closing-reference {
+  background: linear-gradient(180deg, #f7f8f9, #ededf1 42%, #fcfcfe 81%);
+  padding-top: 65px;
+  overflow: clip;
+}
+.closing-reference > .section-shell {
+  max-width: 1360px;
+  width: calc(100% - 80px);
+}
+.closing-showcase {
+  --closing-capsule-width: 142px;
+}
+.closing-reference-heading {
+  text-align: center;
+  padding: 0 0 105px;
+}
+.closing-reference-label {
+  display: inline-block;
+  color: #85838c;
+  text-transform: uppercase;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.closing-reference-title {
+  font-size: clamp(35px, 3.65vw, 56px);
+  letter-spacing: -0.057em;
+  line-height: 1.25;
+  font-weight: 400;
+  margin: 26px auto 0;
+  max-width: 1240px;
+}
+.closing-line {
+  display: block;
+}
+.closing-line-first {
+  color: #a1a0a6;
+}
+.closing-line-second {
+  color: #1b1b21;
+}
+.closing-word {
+  display: inline-block;
+  white-space: pre;
+}
+.closing-nature {
+  display: inline-block;
+  vertical-align: -0.11em;
+  position: relative;
+  width: var(--closing-capsule-width);
+  height: 1em;
+  max-height: 60px;
+  margin-inline: 0.15em 0.2em;
+  overflow: hidden;
+  border-radius: 100px;
+  background: #c2cacc;
+}
+.closing-nature > img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+  transition: transform 0.55s ease;
+}
+.closing-nature:hover > img {
+  transform: scale(1.12);
+}
+.closing-nature-first > img {
+  object-position: 50% 52%;
+}
+.closing-nature-second {
+  background: #253a48;
+  margin-right: 0;
+}
+.closing-nature-second > img {
+  object-position: 50% 45%;
+}
+.closing-reference-description {
+  max-width: 570px;
+  margin: 25px auto 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #a09ca9;
+  letter-spacing: -0.025em;
+}
+.closing-reference-ending {
+  margin: 9px auto 0;
+  color: #85818e;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.closing-reference-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 28px;
+}
+.closing-reference-actions .button {
+  min-height: 40px;
+  padding: 10px 16px;
+  font-size: 11px;
+  border-radius: 40px;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+.closing-reference-actions .button-secondary {
+  background: #ffffffa1;
+  border: 1px solid #fff9;
+  color: #403d48;
+  box-shadow: none;
+}
+.closing-reference-actions .button-primary {
+  background: #5145ed;
+  gap: 8px;
+}
+.closing-button-icon {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffffffef;
+  color: #5145ed;
+}
+.closing-reference-activity {
+  margin-bottom: 80px;
+}
+.closing-reference-activity-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 22px;
+  border-bottom: 1px dotted #cfcbd7;
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 500;
+  color: #514b5d;
+}
+.closing-reference-activity-header .sample-label {
+  font-size: 9px;
+  text-transform: none;
+  font-weight: 400;
+  color: #aaa4b4;
+}
+.closing-reference-feed {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 38px;
+  padding: 30px 20px 36px;
+}
+.closing-feed-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.closing-feed-icon {
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  color: #8170b4;
+  background: #e6e0f3;
+  border-radius: 5px;
+}
+.closing-feed-top time {
+  font-size: 9px;
+  color: #b0a8bc;
+  font-variant-numeric: tabular-nums;
+}
+.closing-reference-feed h3 {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  margin-top: 14px;
+  color: #3a3346;
+}
+.closing-reference-feed p {
+  font-size: 11px;
+  color: #aaa3b4;
+  line-height: 1.5;
+  margin-top: 7px;
+  max-width: 240px;
+}
+.closing-reference .site-footer {
+  border-color: #e5e1eb;
+  padding-top: 32px;
+}
+@media (max-width: 1100px) {
+  .closing-showcase {
+    --closing-capsule-width: 100px;
+  }
+  .closing-reference-title {
+    font-size: 40px;
+  }
+}
+@media (max-width: 760px) {
+  .closing-reference {
+    padding-top: 65px;
+  }
+  .closing-reference > .section-shell {
+    width: calc(100% - 36px);
+  }
+  .closing-showcase {
+    --closing-capsule-width: 80px;
+  }
+  .closing-reference-label {
+    font-size: 9px;
+  }
+  .closing-reference-title {
+    font-size: 34px;
+    line-height: 1.28;
+    margin-top: 24px;
+  }
+  .closing-nature {
+    vertical-align: -0.11em;
+    margin-inline: 0.08em 0.13em;
+  }
+  .closing-reference-description {
+    font-size: 13px;
+    line-height: 1.55;
+    margin-top: 24px;
+    max-width: 340px;
+  }
+  .closing-reference-ending {
+    font-size: 11px;
+    max-width: 290px;
+  }
+  .closing-reference-heading {
+    padding-bottom: 72px;
+  }
+  .closing-reference-actions {
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+  }
+  .closing-reference-actions .button {
+    font-size: 10px;
+    padding: 11px 12px;
+  }
+  .closing-reference-feed {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px 24px;
+    padding: 25px 0;
+  }
+  .closing-reference-activity {
+    margin-bottom: 40px;
+  }
+  .closing-reference-activity-header {
+    font-size: 11px;
+  }
+  .closing-reference-feed p {
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .closing-nature > img {
+    transition: none;
+  }
+  .closing-nature:hover > img {
+    transform: none;
+  }
+}
+
+/* Final reference scene, 35–37s: open contact columns, mossy waterline below. */
+.contact-reference {
+  position: relative;
+  scroll-margin-top: 110px;
+  isolation: isolate;
+}
+.contact-reference-rule {
+  height: 1px;
+  background: #dedee1;
+  transform-origin: left;
+}
+.contact-reference-grid {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr 0.75fr;
+  gap: 35px;
+  padding: 38px 0 60px;
+}
+.contact-reference-intro h2 {
+  max-width: 320px;
+  font-size: clamp(30px, 3vw, 42px);
+  line-height: 1.03;
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  color: #202126;
+}
+.contact-reference-grid p {
+  color: #777980;
+  font-size: 13px;
+  line-height: 1.4;
+  max-width: 260px;
+  margin-top: 24px;
+}
+.contact-reference-column {
+  border-left: 1px solid #e4e4e7;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.contact-reference-column h3 {
+  color: #24252b;
+  font-size: 15px;
+  font-weight: 450;
+  letter-spacing: -0.035em;
+}
+.contact-reference-column p {
+  margin-top: 12px;
+}
+.contact-reference-column a {
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+  color: #24252b;
+  font-size: 14px;
+  margin-top: auto;
+  padding-top: 40px;
+}
+.contact-reference-column a span {
+  display: grid;
+  place-items: center;
+  background: #5145ed;
+  color: #fff;
+  width: 17px;
+  height: 17px;
+  border-radius: 4px;
+  transition: transform 0.2s;
+}
+.contact-reference-column a:hover span {
+  transform: translate(2px, -2px);
+}
+.contact-reference-column a:focus-visible {
+  outline: 2px solid #5145ed;
+  outline-offset: 6px;
+}
+.contact-reference-landscape {
+  width: 100vw;
+  margin-left: calc((100% - 100vw) / 2);
+  height: clamp(190px, 22vw, 340px);
+  overflow: hidden;
+  pointer-events: none;
+}
+.contact-reference-waves {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+.closing-reference .site-footer {
+  padding-bottom: 22px;
+}
+@media (max-width: 760px) {
+  .contact-reference-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px 18px;
+    padding-top: 30px;
+    padding-bottom: 35px;
+  }
+  .contact-reference-intro {
+    grid-column: 1 / -1;
+  }
+  .contact-reference-intro h2 {
+    max-width: 250px;
+    font-size: 34px;
+  }
+  .contact-reference-intro p {
+    margin-top: 16px;
+  }
+  .contact-reference-column {
+    padding-left: 12px;
+  }
+  .contact-reference-column p {
+    font-size: 11px;
+  }
+  .contact-reference-column a {
+    font-size: 12px;
+    padding-top: 25px;
+  }
+  .contact-reference-landscape {
+    height: 170px;
+    width: 160vw;
+    margin-left: calc((100% - 160vw) / 2);
+  }
+}
+
+/* Keep the abstract wave artwork at the physical end of the document. */
+.contact-reference-title-line {
+  display: block;
+  will-change: transform, opacity, filter;
+}
+.contact-reference-intro h2 {
+  max-width: 370px;
+}
+.contact-reference .site-footer {
+  border-top: 0;
+  padding: 10px 0 28px;
+}
+.contact-reference .site-footer > p {
+  margin-top: 20px;
+}
+.contact-reference-landscape {
+  height: clamp(190px, 22vw, 340px);
+  line-height: 0;
+}
+.contact-reference-waves {
+  display: block;
+  opacity: 1;
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+@media (max-width: 760px) {
+  .contact-reference-intro h2 {
+    max-width: 300px;
+  }
+  .contact-reference .site-footer {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  .contact-reference-landscape {
+    height: 170px;
+  }
+}
+
+/* Animated foreground must not become a browser scroll anchor or expand the
+   document's scrollable area while it rises inside the clipped frame. */
+.contact-reference {
+  overflow-anchor: none;
+}
+.contact-reference-landscape {
+  contain: layout paint;
+  overflow: clip;
+  overflow-anchor: none;
+}

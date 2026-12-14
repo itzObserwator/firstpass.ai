@@ -1,86 +1,211 @@
 'use client';
-
-import { useRef } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import dynamic from 'next/dynamic';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
+import { useMotionPreference } from '@/hooks/use-motion-preference';
 import { site } from '@/content/firstpass';
-import { Dashboard } from '@/components/visuals/dashboard';
-import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/shared/icon';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
-
+const HospitalWalkModel = dynamic(() => import('@/components/visuals/hospital-walk-model'), {
+  ssr: false,
+});
+const stops = [
+  {
+    name: 'Reception',
+    title: 'A connected welcome.',
+    action: 'Reception connected',
+    progress: 0.12,
+    image: 'reception',
+  },
+  {
+    name: 'OPD consultation',
+    title: 'Every next step, connected.',
+    action: 'Patient journey connected',
+    progress: 0.51,
+    image: 'opd',
+  },
+  {
+    name: 'Diagnostics',
+    title: 'Every next step, connected.',
+    action: 'Patient journey connected',
+    progress: 0.94,
+    image: 'diagnostics',
+  },
+] as const;
+/** A patient-height reception → OPD → diagnostics walkthrough, followed directly by the existing journey section. */
 export function Hero() {
   const root = useRef<HTMLElement>(null);
-  const reduced = useReducedMotion();
+  const [stage, setStage] = useState(0),
+    [enabled, setEnabled] = useState(false);
+  const stageRef = useRef(0);
+  const reduced = useMotionPreference();
+  const publish = useCallback((progress: number) => {
+    const el = root.current;
+    if (!el) return;
+    el.dataset.walkProgress = progress.toFixed(4);
+    el.dispatchEvent(new Event('patient-walk'));
+    const next = progress < 0.34 ? 0 : progress < 0.69 ? 1 : 2;
+    el.dataset.room = ['reception', 'opd', 'diagnostics'][next];
+    if (stageRef.current !== next) {
+      stageRef.current = next;
+      setStage(next);
+    }
+  }, []);
+  useEffect(() => {
+    const media = window.matchMedia('(min-width:801px) and (hover:hover) and (pointer:fine)');
+    const update = () => {
+      let supported = false;
+      if (media.matches && !reduced) {
+        try {
+          const c = document.createElement('canvas'),
+            context = c.getContext('webgl2');
+          supported = Boolean(context);
+          context?.getExtension('WEBGL_lose_context')?.loseContext();
+        } catch {
+          supported = false;
+        }
+      }
+      setEnabled(supported);
+    };
+    update();
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, [reduced]);
   useGSAP(
     () => {
-      if (reduced) return;
-      const timeline = gsap.timeline({
-        scrollTrigger: {
-          trigger: root.current,
+      const el = root.current!;
+      el.dataset.heroState = reduced ? 'static' : 'ready';
+      const media = gsap.matchMedia();
+      media.add('(min-width:801px) and (prefers-reduced-motion:no-preference)', () => {
+        gsap.to('.hospital-opening', {
+          opacity: 0,
+          ease: 'none',
+          scrollTrigger: { trigger: el, start: 'top top', end: 'top -220px', scrub: 0.4 },
+        });
+        gsap.fromTo(
+          '.hospital-caption',
+          { autoAlpha: 0 },
+          {
+            autoAlpha: 1,
+            ease: 'none',
+            scrollTrigger: { trigger: el, start: 'top -240px', end: 'top -420px', scrub: 0.4 },
+          },
+        );
+        const trigger = ScrollTrigger.create({
+          trigger: el,
           start: 'top top',
-          end: 'bottom top',
-          scrub: 1,
-        },
+          end: 'bottom bottom',
+          onUpdate: (self) => publish(self.progress),
+          onRefresh: (self) => publish(self.progress),
+        });
+        return () => trigger.kill();
       });
-      timeline
-        .to('.hero-copy', { y: -65, opacity: 0.15, ease: 'none' }, 0)
-        .to('.hero-rocks', { y: 130, scale: 1.17, ease: 'none' }, 0)
-        .to('.hero-product', { y: -30, scale: 0.95, ease: 'none' }, 0);
+      return () => media.revert();
     },
-    { scope: root, dependencies: [reduced], revertOnUpdate: true },
+    { scope: root, dependencies: [reduced, publish], revertOnUpdate: true },
   );
+  const choose = (index: number) => {
+    if (window.matchMedia('(min-width:801px)').matches && !reduced) {
+      const el = root.current!;
+      window.scrollTo({
+        top:
+          window.scrollY +
+          el.getBoundingClientRect().top +
+          (el.offsetHeight - window.innerHeight) * stops[index].progress,
+        behavior: 'smooth',
+      });
+    } else publish(stops[index].progress);
+  };
+  const onKeys = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    let next = index;
+    if (event.key === 'ArrowRight') next = (index + 1) % stops.length;
+    else if (event.key === 'ArrowLeft') next = (index + stops.length - 1) % stops.length;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = stops.length - 1;
+    else return;
+    event.preventDefault();
+    choose(next);
+    root.current?.querySelectorAll<HTMLButtonElement>('[role=tab]')[next].focus();
+  };
+  const current = stops[stage];
   return (
-    <section className="hero-section" ref={root} aria-labelledby="hero-title">
-      <div className="hero-atmosphere" aria-hidden="true" />
-      <div className="hero-copy">
-        <motion.div
-          initial={reduced ? false : { opacity: 0, y: 22, filter: 'blur(7px)' }}
-          animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-          transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <span className="eyebrow">{site.name}</span>
-          <h1 id="hero-title">
-            <span>{site.hero.lines[0]}</span>
-            <br />
-            {site.hero.lines[1]}
-            <sup>™</sup>
+    <section
+      className="hero-section hospital-hero"
+      ref={root}
+      aria-labelledby="hero-title"
+      data-walk-progress="0"
+      data-stop={current.image}
+    >
+      <noscript>
+        <style>{`.hospital-hero.hero-section { height:840px; min-height:840px; } .hospital-stage { position:relative; height:100%; } .hospital-caption { top:auto; bottom:150px; opacity:1; visibility:visible; } .hospital-stops { display:none; }`}</style>
+      </noscript>
+      <div className="hospital-stage">
+        <div className="hospital-visual" aria-hidden="true">
+          <img
+            className="hospital-fallback"
+            src={`/images/patient-${current.image}.webp`}
+            alt=""
+            width={1440}
+            height={960}
+            fetchPriority="high"
+          />
+          {enabled && <HospitalWalkModel />}
+        </div>
+        <div className="hospital-opening">
+          <h1 id="hero-title" aria-label={site.hero.title}>
+            <span>The Patient Experience</span>
+            <span>
+              Operating System<sup>™</sup>
+            </span>
           </h1>
-          <p>{site.hero.description}</p>
-          <div className="hero-buttons">
-            <Button asChild>
-              <a href="#demo">
-                {site.cta}
-                <span className="button-disc">
-                  <Icon name="plus" size={12} />
-                </span>
-              </a>
-            </Button>
-            <Button variant="secondary" asChild>
-              <a href="#product">See the platform</a>
-            </Button>
+        </div>
+        <div
+          className="hospital-caption"
+          id="patient-stage-panel"
+          role="tabpanel"
+          aria-labelledby={`patient-stop-${stage}`}
+        >
+          <h2>{current.title}</h2>
+        </div>
+        <div className="hospital-bottom">
+          <div
+            className="hospital-stops"
+            role="tablist"
+            aria-label="Explore the patient journey"
+          >
+            {stops.map((stop, index) => (
+              <button
+                key={stop.name}
+                id={`patient-stop-${index}`}
+                type="button"
+                role="tab"
+                aria-selected={stage === index}
+                aria-controls="patient-stage-panel"
+                tabIndex={stage === index ? 0 : -1}
+                onKeyDown={(event) => onKeys(event, index)}
+                onClick={() => choose(index)}
+              >
+                <span>0{index + 1}</span>
+                <span className="hospital-stop-name">{stop.name}</span>
+                <i />
+              </button>
+            ))}
           </div>
-        </motion.div>
+          <aside className="hospital-activity" aria-label="Illustrative Firstpass activity">
+            <p>
+              <Icon name="check" size={14} />
+              {current.action}
+            </p>
+            <small>Illustrative patient journey</small>
+          </aside>
+          <span className="hospital-scroll" aria-hidden="true">
+            Scroll to explore <Icon name="down" size={14} />
+          </span>
+        </div>
       </div>
-      <div className="hero-product" id="product">
-        <Dashboard />
-      </div>
-      <img
-        src="/images/moss-rocks.webp"
-        alt=""
-        className="hero-rocks"
-        fetchPriority="high"
-        aria-hidden="true"
-        width="2172"
-        height="724"
-      />
-      <a href="#platform" className="scroll-cue">
-        <Icon name="down" size={14} />
-        <span>Scroll</span>
-      </a>
     </section>
   );
 }

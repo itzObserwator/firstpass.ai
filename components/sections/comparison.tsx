@@ -3,76 +3,179 @@
 import { useRef } from 'react';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { comparison } from '@/content/firstpass';
-import { SectionHeading } from '@/components/shared/section-heading';
+import { comparison, site, story } from '@/content/firstpass';
 import { Icon } from '@/components/shared/icon';
+import { useMotionPreference } from '@/hooks/use-motion-preference';
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+gsap.registerPlugin(useGSAP);
 
+/** The raised brand column arrives first; the legacy column emerges behind it. */
 export function Comparison() {
   const root = useRef<HTMLElement>(null);
+  const reduced = useMotionPreference();
+  const [lead, ending] = comparison.title.split('. ');
   useGSAP(
     () => {
-      const mm = gsap.matchMedia();
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.fromTo(
-          '.comparison-rocks',
-          { yPercent: 18 },
-          {
-            yPercent: 0,
-            scrollTrigger: {
-              trigger: root.current,
-              start: 'top bottom',
-              end: 'bottom bottom',
-              scrub: true,
-            },
-          },
+      const section = root.current;
+      if (!section || reduced) return;
+      const timeline = gsap.timeline({ paused: true, defaults: { ease: 'power2.out' } });
+      timeline
+        .fromTo(
+          '.comparison-reference-eyebrow',
+          { opacity: 0, y: 12 },
+          { opacity: 1, y: 0, duration: 0.4 },
+          0,
+        )
+        .fromTo(
+          '.comparison-title-line > span',
+          { opacity: 0, y: 28, filter: 'blur(8px)' },
+          { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.75, stagger: 0.12 },
+          0.08,
+        )
+        .fromTo(
+          '.comparison-reference-description',
+          { opacity: 0, y: 10, filter: 'blur(5px)' },
+          { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.7 },
+          0.2,
+        )
+        .fromTo(
+          '.comparison-waves',
+          { yPercent: 16, scale: 1.04 },
+          { yPercent: 0, scale: 1, duration: 1.5 },
+          0,
+        )
+        .fromTo(
+          '.comparison-assembly',
+          { y: 110, x: 55, opacity: 0, filter: 'blur(14px)' },
+          { y: 0, opacity: 1, filter: 'blur(0px)', duration: 0.9 },
+          0.25,
+        )
+        .fromTo(
+          '.comparison-highlight',
+          { scaleY: 0.84, y: 35, opacity: 0 },
+          { scaleY: 1, y: 0, opacity: 1, duration: 0.75, transformOrigin: 'center bottom' },
+          0.35,
+        )
+        .fromTo(
+          '.comparison-feature, .comparison-check svg',
+          { opacity: 0, y: 8 },
+          { opacity: 1, y: 0, duration: 0.45, stagger: 0.025 },
+          0.65,
+        )
+        .fromTo(
+          '.comparison-sheet',
+          { clipPath: 'inset(0 19% 0 0 round 17px)' },
+          { clipPath: 'inset(0 0% 0 0 round 17px)', duration: 0.7 },
+          1,
+        )
+        .fromTo(
+          '.comparison-legacy',
+          { x: -75, opacity: 0, filter: 'blur(5px)' },
+          { x: 0, opacity: 1, filter: 'blur(0px)', duration: 0.7, stagger: 0.025 },
+          1,
+        )
+        .to('.comparison-assembly', { x: 0, duration: 0.7 }, 1);
+      const seek = gsap.quickTo(timeline, 'progress', { duration: 0.6, ease: 'power2.out' });
+      const sync = () => {
+        const progress = gsap.utils.clamp(
+          0,
+          1,
+          (innerHeight * 0.82 - section.getBoundingClientRect().top) / (innerHeight * 0.76),
         );
-      });
-      return () => mm.revert();
+        section.dataset.revealProgress = progress.toFixed(3);
+        seek(progress);
+      };
+      const resize = new ResizeObserver(sync);
+      resize.observe(section);
+      window.addEventListener('scroll', sync, { passive: true });
+      window.addEventListener('resize', sync);
+      sync();
+      return () => {
+        resize.disconnect();
+        window.removeEventListener('scroll', sync);
+        window.removeEventListener('resize', sync);
+      };
     },
-    { scope: root },
+    { scope: root, dependencies: [reduced], revertOnUpdate: true },
   );
+
   return (
-    <section className="comparison-section" id="why" ref={root}>
+    <section
+      className="comparison-section comparison-reference"
+      id="why"
+      ref={root}
+      aria-labelledby="comparison-title"
+    >
       <div className="section-shell">
-        <SectionHeading centered label={comparison.label} title={comparison.title} />
-        <div className="comparison-table-wrap">
-          <table className="comparison-table">
-            <thead>
-              <tr>
-                <th scope="col">Dimension</th>
-                <th scope="col">Traditional approach</th>
-                <th scope="col">
-                  <span>
-                    <img src="/images/firstpass-mark.svg" width="10" height="18" alt="" />
-                    firstpass ai
-                  </span>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {comparison.rows.map(([dimension, traditional, firstpass]) => (
-                <tr key={dimension}>
-                  <th scope="row">{dimension}</th>
-                  <td>{traditional}</td>
-                  <td>
-                    <Icon name="check" size={16} />
-                    <span>{firstpass}</span>
-                  </td>
+        <div className="comparison-reference-heading">
+          <span className="comparison-reference-eyebrow">{comparison.label}</span>
+          <h2 id="comparison-title">
+            <span className="comparison-title-line">
+              <span>{lead}.</span>
+            </span>
+            <span className="comparison-title-line">
+              <span>{ending}</span>
+            </span>
+          </h2>
+          <p className="comparison-reference-description">{story.statement}</p>
+        </div>
+        <div className="comparison-assembly">
+          <div className="comparison-sheet" aria-hidden="true" />
+          <div className="comparison-highlight" aria-hidden="true" />
+          <div className="comparison-table-wrap">
+            <table className="comparison-table">
+              <caption className="sr-only">Illustrative sample</caption>
+              <colgroup>
+                <col className="comparison-col-feature" />
+                <col className="comparison-col-brand" />
+                <col className="comparison-col-legacy" />
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col" className="comparison-feature-heading">
+                    Dimension
+                  </th>
+                  <th scope="col" className="comparison-brand-heading">
+                    <span>
+                      <img src="/images/firstpass-mark.svg" alt="" width="15" height="21" />
+                      {site.name}
+                    </span>
+                  </th>
+                  <th scope="col" className="comparison-legacy">
+                    Traditional approach
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {comparison.rows.map(([dimension, traditional, firstpass]) => (
+                  <tr key={dimension}>
+                    <th scope="row" className="comparison-feature">
+                      <span className="sr-only">{dimension}: </span>
+                      {firstpass}
+                    </th>
+                    <td className="comparison-check">
+                      <Icon name="check" size={19} />
+                      <span className="sr-only">{firstpass}</span>
+                    </td>
+                    <td
+                      className="comparison-legacy comparison-availability"
+                      title={traditional}
+                    >
+                      <span>Absent</span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
       <img
-        className="comparison-rocks"
-        src="/images/moss-rocks.webp"
+        className="comparison-waves"
+        src="/images/comparison-abstract-waves.svg"
         alt=""
-        width="2172"
-        height="724"
+        width="1920"
+        height="700"
         loading="lazy"
       />
     </section>

@@ -1,0 +1,280 @@
+/* Synex reference, 23–26s: compact heading, moving marks, fixed nature capsule. */
+.ecosystem-section {
+  padding: 112px 0 180px;
+  background: #fcfcfc;
+  overflow: clip;
+}
+.ecosystem-intro {
+  text-align: center;
+}
+.ecosystem-eyebrow {
+  display: inline-block;
+  font-size: 10px;
+  line-height: 1;
+  font-weight: 400;
+  text-transform: uppercase;
+  color: #8d8a90;
+  border: 1px solid #dedde0;
+  border-radius: 4px;
+  padding: 7px 10px;
+}
+.ecosystem-intro h2 {
+  font-size: clamp(34px, 3.55vw, 50px);
+  font-weight: 400;
+  letter-spacing: -0.062em;
+  line-height: 1.04;
+  margin: 23px auto 0;
+  max-width: 680px;
+  color: #1b1b21;
+}
+.ecosystem-arc {
+  position: relative;
+  max-width: 1100px;
+  height: 180px;
+  margin: 72px auto 0;
+  isolation: isolate;
+}
+.ecosystem-curve {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 180px;
+  mask-image: linear-gradient(90deg, transparent, black 15%, black 85%, transparent);
+}
+.ecosystem-curve path {
+  fill: none;
+  stroke: #dedde0;
+  stroke-width: 0.7;
+}
+.ecosystem-providers {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  position: absolute;
+  inset: 0;
+}
+.ecosystem-provider {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #f1f1ef;
+  color: #707078;
+  border: 1px solid #f8f8f6;
+  will-change: transform;
+  cursor: default;
+}
+.ecosystem-provider > span:first-child {
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: -0.06em;
+}
+.ecosystem-provider-name {
+  position: absolute;
+  top: calc(100% + 8px);
+  white-space: nowrap;
+  color: #777080;
+  font-size: 9px;
+  background: #fff;
+  padding: 5px 8px;
+  border-radius: 5px;
+  box-shadow: 0 3px 12px #2c253b0a;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+.ecosystem-provider:hover .ecosystem-provider-name {
+  opacity: 1;
+}
+.ecosystem-copy {
+  text-align: center;
+  max-width: 550px;
+  margin: -2px auto 0;
+  position: relative;
+  z-index: 4;
+}
+.ecosystem-caption {
+  font-size: 14px;
+  font-weight: 450;
+  line-height: 1.4;
+  letter-spacing: -0.025em;
+  color: #28252d;
+}
+.ecosystem-description {
+  font-size: 14px;
+  line-height: 1.35;
+  color: #b7b3bc;
+  max-width: 420px;
+  margin: 21px auto 0;
+  letter-spacing: -0.02em;
+}
+@media (max-width: 760px) {
+  .ecosystem-section {
+    padding: 75px 0 100px;
+  }
+  .ecosystem-intro h2 {
+    font-size: 34px;
+    max-width: 390px;
+  }
+  .ecosystem-eyebrow {
+    font-size: 8px;
+    padding: 6px 8px;
+  }
+  .ecosystem-arc {
+    width: 150%;
+    max-width: none;
+    margin-left: -25%;
+    height: 160px;
+    margin-top: 48px;
+  }
+  .ecosystem-curve {
+    height: 145px;
+  }
+  .ecosystem-provider > span:first-child {
+    font-size: 9px;
+  }
+  .ecosystem-copy {
+    margin-top: 0;
+    max-width: 320px;
+  }
+  .ecosystem-caption {
+    font-size: 12px;
+  }
+  .ecosystem-description {
+    font-size: 12px;
+    margin-top: 17px;
+    max-width: 290px;
+  }
+}
+.ecosystem-title-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+.ecosystem-title-line > span {
+  display: block;
+  will-change: transform, opacity;
+}
+/* Reference handoff: the incoming badge grows; the outgoing capsule becomes a mark. */
+.ecosystem-orbit-item {
+  --active: 0;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 60px;
+  height: 60px;
+  border-radius: 60px;
+  will-change: transform, width, height;
+}
+.ecosystem-orbit-visual {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  background: #f1f1ef;
+}
+.ecosystem-orbit-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+  opacity: var(--active);
+}
+.ecosystem-orbit-mark {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #707078;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: -0.06em;
+  opacity: calc(1 - var(--active));
+}
+.ecosystem-orbit-brand {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  font-size: 25px;
+  letter-spacing: -0.045em;
+  color: #fff;
+  white-space: nowrap;
+  text-shadow: 0 1px 7px #18291d80;
+  opacity: var(--active);
+}
+.ecosystem-orbit-brand img {
+  filter: brightness(0) invert(1);
+  width: 19px;
+  height: 23px;
+}
+.ecosystem-provider-0 .ecosystem-orbit-mark {
+  font-size: 19px;
+  font-style: italic;
+  color: #bd3854;
+}
+.ecosystem-provider-1 .ecosystem-orbit-mark {
+  font-size: 26px;
+  color: #bc4842;
+  font-weight: 400;
+}
+.ecosystem-provider-2 .ecosystem-orbit-mark {
+  color: #8e6893;
+}
+.ecosystem-provider-3 .ecosystem-orbit-mark {
+  font-size: 19px;
+  color: #51886c;
+}
+.ecosystem-provider-4 .ecosystem-orbit-mark {
+  font-size: 11px;
+  color: #4d70a0;
+}
+.ecosystem-provider-5 .ecosystem-orbit-mark {
+  font-size: 8px;
+  letter-spacing: -0.025em;
+  color: #677ba1;
+}
+.ecosystem-provider-6 .ecosystem-orbit-mark {
+  font-size: 10px;
+  color: #376fab;
+}
+.ecosystem-provider-7 .ecosystem-orbit-mark {
+  color: #65618f;
+}
+@media (max-width: 760px) {
+  .ecosystem-orbit-brand {
+    font-size: 18px;
+    gap: 6px;
+  }
+  .ecosystem-orbit-brand img {
+    width: 13px;
+    height: 18px;
+  }
+  .ecosystem-orbit-mark {
+    font-size: 9px;
+  }
+  .ecosystem-provider-0 .ecosystem-orbit-mark {
+    font-size: 13px;
+  }
+  .ecosystem-provider-1 .ecosystem-orbit-mark {
+    font-size: 21px;
+  }
+  .ecosystem-provider-3 .ecosystem-orbit-mark {
+    font-size: 14px;
+  }
+  .ecosystem-provider-4 .ecosystem-orbit-mark {
+    font-size: 9px;
+  }
+  .ecosystem-provider-5 .ecosystem-orbit-mark {
+    font-size: 6px;
+  }
+}

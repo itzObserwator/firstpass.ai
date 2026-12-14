@@ -1,0 +1,194 @@
+'use client';
+
+import { useRef, type ReactNode } from 'react';
+import { useGSAP } from '@gsap/react';
+import gsap from 'gsap';
+import { closing, future, site } from '@/content/firstpass';
+import { useMotionPreference } from '@/hooks/use-motion-preference';
+
+gsap.registerPlugin(useGSAP);
+
+/** Final contact scene from the reference; links and copy remain Firstpass's. */
+export function ContactFooter({ children }: { children?: ReactNode }) {
+  const root = useRef<HTMLElement>(null);
+  const reduced = useMotionPreference();
+  const about = ['Platform', '/platform'];
+  useGSAP(
+    () => {
+      const scope = root.current;
+      if (!scope || reduced) return;
+      const timeline = gsap.timeline({
+        paused: true,
+        onComplete: () => {
+          scope.dataset.revealState = 'ready';
+        },
+      });
+      // The reference resolves each heading line before the smaller contact
+      // details. The landscape has its own scroll reveal below this text sequence.
+      timeline
+        .fromTo('.contact-reference-rule', { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0)
+        .fromTo(
+          '.contact-reference-title-line',
+          { opacity: 0, y: 14, filter: 'blur(12px)' },
+          {
+            opacity: 1,
+            y: 0,
+            filter: 'blur(0px)',
+            duration: 0.85,
+            stagger: 0.12,
+            ease: 'power2.out',
+          },
+          0,
+        )
+        .fromTo(
+          '.contact-reference-intro > p',
+          { opacity: 0, y: 9, filter: 'blur(5px)' },
+          { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.65, ease: 'power2.out' },
+          0.25,
+        );
+      scope.querySelectorAll('.contact-reference-column').forEach((column, index) => {
+        const at = 0.16 + index * 0.18;
+        timeline
+          .fromTo(
+            column.querySelector('h3'),
+            { opacity: 0, y: 9, filter: 'blur(5px)' },
+            { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.6, ease: 'power2.out' },
+            at,
+          )
+          .fromTo(
+            column.querySelector('p'),
+            { opacity: 0, y: 7, filter: 'blur(4px)' },
+            { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.65, ease: 'power2.out' },
+            at + 0.12,
+          )
+          .fromTo(
+            column.querySelector('a'),
+            { opacity: 0, y: 7, filter: 'blur(3px)' },
+            { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.55, ease: 'power2.out' },
+            at + 0.3,
+          );
+      });
+      timeline.fromTo('.site-footer', { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0.65);
+      const landscape = scope.querySelector<HTMLElement>('.contact-reference-landscape')!;
+      const terrain = scope.querySelector<HTMLImageElement>('.contact-reference-waves')!;
+      let wavesStarted = false;
+      // The foreground settles on its own clock after entering view. Seeking
+      // it directly from scroll progress made a jump to the page bottom skip
+      // the entire entrance, which is the most common way to reach this scene.
+      const waveReveal = gsap
+        .timeline({
+          paused: true,
+          onUpdate: () => {
+            landscape.dataset.revealProgress = waveReveal.progress().toFixed(3);
+          },
+          onComplete: () => {
+            landscape.dataset.revealState = 'ready';
+          },
+        })
+        .fromTo(
+          terrain,
+          { yPercent: 80, scale: 1.06, transformOrigin: '50% 100%' },
+          { yPercent: 0, scale: 1, duration: 1.65, ease: 'power3.out' },
+        );
+      landscape.dataset.revealState = 'waiting';
+      landscape.dataset.revealProgress = '0.000';
+      const syncWaves = () => {
+        const rect = landscape.getBoundingClientRect();
+        if (
+          !wavesStarted &&
+          terrain.complete &&
+          terrain.naturalWidth > 0 &&
+          rect.top < innerHeight - 20 &&
+          rect.bottom > 0
+        ) {
+          wavesStarted = true;
+          landscape.dataset.revealState = 'revealing';
+          waveReveal.play(0);
+        } else if (wavesStarted && rect.top > innerHeight + 80) {
+          wavesStarted = false;
+          waveReveal.pause(0);
+          landscape.dataset.revealState = 'waiting';
+          landscape.dataset.revealProgress = '0.000';
+        }
+      };
+      scope.dataset.revealState = 'waiting';
+      let playing = false;
+      const sync = () => {
+        syncWaves();
+        const rect = scope.getBoundingClientRect();
+        if (!playing && rect.top < innerHeight * 0.96 && rect.bottom > 0) {
+          playing = true;
+          scope.dataset.revealState = 'revealing';
+          timeline.play();
+        } else if (playing && rect.top > innerHeight) {
+          playing = false;
+          timeline.pause(0);
+          scope.dataset.revealState = 'waiting';
+        }
+      };
+      const observer = new IntersectionObserver(sync, { threshold: [0, 0.15, 0.4] });
+      observer.observe(scope);
+      observer.observe(landscape);
+      const resize = new ResizeObserver(sync);
+      resize.observe(scope);
+      terrain.addEventListener('load', sync);
+      window.addEventListener('resize', sync);
+      window.addEventListener('scroll', sync, { passive: true });
+      sync();
+      return () => {
+        observer.disconnect();
+        resize.disconnect();
+        terrain.removeEventListener('load', sync);
+        window.removeEventListener('resize', sync);
+        window.removeEventListener('scroll', sync);
+      };
+    },
+    { scope: root, dependencies: [reduced], revertOnUpdate: true },
+  );
+
+  return (
+    <section ref={root} id="contact" className="contact-reference" aria-label="Contact">
+      <div className="contact-reference-rule" />
+      <div className="contact-reference-grid">
+        <div className="contact-reference-intro contact-reference-copy">
+          <h2 aria-label={closing.secondary}>
+            <span className="contact-reference-title-line" aria-hidden="true">
+              Talk to
+            </span>{' '}
+            <span className="contact-reference-title-line" aria-hidden="true">
+              a solutions expert
+            </span>
+          </h2>
+          <p>{future.ending}</p>
+        </div>
+        <div className="contact-reference-column contact-reference-copy">
+          <h3>{site.cta}</h3>
+          <p>{closing.primary}</p>
+          <a href="/demo">
+            {site.cta}
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <div className="contact-reference-column contact-reference-copy">
+          <h3>{about[0]}</h3>
+          <p>{site.hero.title}</p>
+          <a href={about[1]}>
+            {site.name}
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+      {children}
+      <div className="contact-reference-landscape" aria-hidden="true">
+        <img
+          className="contact-reference-waves"
+          src="/images/footer-abstract-waves.svg"
+          alt=""
+          width="1920"
+          height="700"
+          loading="lazy"
+        />
+      </div>
+    </section>
+  );
+}

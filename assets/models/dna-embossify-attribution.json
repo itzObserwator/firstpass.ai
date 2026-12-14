@@ -1,0 +1,14 @@
+{
+  "source": "assets/models/dna-embossify-original.glb",
+  "author": "Embossify",
+  "license": "CC0 1.0",
+  "source_url": "https://www.embossify.com/models/dna-helix",
+  "modifications": [
+    "recolored Firstpass logo blue #3E32C7 with #5145ED hover material",
+    "centered, rotated and uniformly scaled",
+    "coincident vertices welded for smooth normals; source surface retained; Draco compressed"
+  ],
+  "vertices": 4598,
+  "triangles": 9144,
+  "bytes": 39096
+}

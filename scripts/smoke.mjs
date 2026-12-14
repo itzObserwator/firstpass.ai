@@ -14,59 +14,64 @@ try {
   await page.screenshot({ path: '/tmp/firstpass-redesign-hero.png' });
   assert.equal(
     await page.locator('.pin-spacer').count(),
-    2,
-    'Desktop scroll scenes initialized',
+    1,
+    'Only the reference branch scene pins',
   );
+
+  // The remaining sequence matches the uploaded video. Removed sections must
+  // not mount hidden animation triggers or leave navigation pointing nowhere.
+  await expect(
+    page.locator('.fragment-section, .patient-story, #agents, #solutions, .impact-section'),
+  ).toHaveCount(0);
+  const sequence = await page
+    .locator('main section')
+    .evaluateAll((nodes) =>
+      nodes.map(
+        (el) =>
+          el.id || (el.classList.contains('hero-section') ? 'hero-section' : el.className),
+      ),
+    );
+  assert.deepEqual(sequence, [
+    'hero-section',
+    'journey',
+    'capabilities',
+    'trust',
+    'integrations',
+    'why',
+    'demo',
+    'contact',
+  ]);
+  const brokenLinks = await page
+    .locator('a[href^="#"]')
+    .evaluateAll((links) =>
+      links
+        .map((a) => a.getAttribute('href'))
+        .filter((href) => href.length > 1 && !document.getElementById(href.slice(1))),
+    );
+  assert.deepEqual(brokenLinks, [], 'Every remaining local navigation link has a destination');
 
   // Verify the branch reel follows scroll, then capture a mid-transition view.
   const reelStart = await page
     .locator('#capabilities')
-    .evaluate((el) => el.parentElement.offsetTop);
+    .evaluate((el) => el.parentElement.getBoundingClientRect().top + window.scrollY);
   await page.evaluate((top) => window.scrollTo(0, top + 1800), reelStart);
   await page.waitForTimeout(1400);
-  assert.ok(await page.locator('.pillar-index button[aria-current=step]').count());
+  await expect(page.locator('.pillar-index, .reel-heading')).toHaveCount(0);
+  await expect
+    .poll(async () =>
+      page
+        .locator('.pillar-slide')
+        .evaluateAll(
+          (panels) =>
+            panels.filter((panel) => Number(getComputedStyle(panel).opacity) > 0.9).length,
+        ),
+    )
+    .toBe(1);
   await page.screenshot({ path: '/tmp/firstpass-redesign-branch.png' });
 
-  const agentTabs = page.getByRole('tablist', { name: 'AI agents' });
-  await agentTabs.scrollIntoViewIfNeeded();
-  for (const name of [
-    'Patient Access Agent',
-    'Insurance & Eligibility Agent',
-    'Digital Intake Agent',
-    'Patient Communication Agent',
-    'Revenue Agent',
-    'Experience Agent',
-    'Reputation Agent',
-    'Growth Agent',
-  ]) {
-    const tab = page.getByRole('tab', { name: new RegExp(name.replace('&', '\\&')) });
-    await tab.click();
-    await page.getByRole('tabpanel').getByRole('heading', { name, exact: true }).waitFor();
-  }
-  await page.getByRole('tab', { name: /Growth Agent/ }).press('ArrowUp');
-  await expect(page.getByRole('tab', { name: /Reputation Agent/ })).toHaveAttribute(
-    'data-state',
-    'active',
-  );
-  await page
-    .getByRole('tabpanel')
-    .getByRole('heading', { name: 'Reputation Agent', exact: true })
-    .waitFor();
-  await page.waitForTimeout(500);
-  await page.locator('#agents').screenshot({ path: '/tmp/firstpass-redesign-agents.png' });
   await page.locator('#trust').scrollIntoViewIfNeeded();
   await page.waitForTimeout(1000);
   await page.screenshot({ path: '/tmp/firstpass-redesign-network.png' });
-
-  const solution = page.getByRole('button', { name: /Dental & oral health networks/ });
-  await solution.click();
-  assert.equal(await solution.getAttribute('aria-expanded'), 'true');
-  await page
-    .getByText(
-      'Manage scheduling, communication, payments, and reputation from a single platform.',
-      { exact: true },
-    )
-    .waitFor();
 
   await page.locator('#why').scrollIntoViewIfNeeded();
   await page.waitForTimeout(1000);
@@ -76,22 +81,25 @@ try {
     await page
       .getByRole('link', { name: /Schedule a personalized demo/ })
       .getAttribute('href'),
-    'https://firstpass.ai/beta/#demo',
+    '/demo',
   );
   for (const width of [1440, 1024, 768, 390, 320]) {
     await page.setViewportSize({ width, height: 900 });
-    await page.waitForTimeout(250);
-    assert.equal(
-      await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
-      true,
-      `No horizontal overflow at ${width}px`,
-    );
+    // ScrollTrigger refreshes pinned widths after a debounced resize. Wait for
+    // that layout pass rather than sampling the previous viewport's pin spacer.
+    await expect
+      .poll(
+        async () =>
+          page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+        { message: `No horizontal overflow at ${width}px` },
+      )
+      .toBe(true);
   }
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.getByRole('button', { name: 'Open navigation' }).click();
   await page
     .getByRole('navigation', { name: 'Main navigation' })
-    .getByRole('link', { name: 'Solutions', exact: true })
+    .getByRole('link', { name: 'AI Agents', exact: true })
     .click();
   assert.equal(
     await page.getByRole('button', { name: 'Open navigation' }).getAttribute('aria-expanded'),
@@ -120,11 +128,11 @@ try {
     'Reduced motion disables pinning',
   );
   await fallback.locator('#trust').scrollIntoViewIfNeeded();
-  assert.equal(await fallback.locator('.network-fallback').isVisible(), true);
+  await expect(fallback.locator('.intelligence-connections')).toBeVisible();
   assert.equal(await fallback.locator('.intelligence-network canvas').count(), 0);
   assert.deepEqual(errors, [], 'No browser runtime errors');
   console.log(
-    'Passed: production rendering, scroll pinning, all 8 agent panels, keyboard navigation, care-model accordion, comparison, source CTA links, 5 responsive widths, mobile navigation, reduced motion, and WebGL fallback.',
+    'Passed: reference section order, no extra sections or broken anchor links, branch pinning, comparison, source CTA links, 5 responsive widths, mobile navigation, reduced motion, and WebGL fallback.',
   );
 } finally {
   await browser.close();

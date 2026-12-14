@@ -1,6 +1,8 @@
 'use client';
 
-import { motion, useReducedMotion } from 'framer-motion';
+import { useMotionPreference } from '@/hooks/use-motion-preference';
+
+import { motion } from 'framer-motion';
 import type { ReactNode } from 'react';
 
 /** Synex's soft upward reveal, shared by every non-pinned section. */
@@ -13,7 +15,7 @@ export function Reveal({
   className?: string;
   delay?: number;
 }) {
-  const reduced = useReducedMotion();
+  const reduced = useMotionPreference();
   return (
     <motion.div
       className={className}

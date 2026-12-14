@@ -7,15 +7,15 @@ export const site = {
   name: 'firstpass ai',
   hero: {
     title: 'The Patient Experience Operating System™',
-    lines: ['The Patient Experience', 'Operating System'],
+    lines: ['The Patient', 'Experience Operating System'],
     description:
       'Transform every patient interaction with AI-powered automation across access, engagement, communications, payments, reputation, and retention.',
   },
   nav: [
     ['Platform', '#platform'],
-    ['AI Agents', '#agents'],
-    ['Solutions', '#solutions'],
+    ['AI Agents', '#capabilities'],
     ['Why FirstPass', '#why'],
+    ['Security', '#trust'],
     ['About', 'https://firstpass.ai/beta/about.html'],
   ],
   cta: 'Request a demo',

@@ -1,0 +1,173 @@
+'use client';
+import { useEffect, useMemo, useRef } from 'react';
+import { useFrame, useThree } from '@react-three/fiber';
+import { Environment, Lightformer } from '@react-three/drei';
+import * as THREE from 'three';
+import { HospitalBlenderAsset } from './hospital-blender-asset';
+
+type V3 = [number, number, number];
+const poses: { p: number; at: V3; look: V3 }[] = [
+  { p: 0, at: [0, 1.65, 6], look: [-1.1, 1.35, -2.8] },
+  { p: 0.23, at: [0.2, 1.65, 0.8], look: [-1.8, 1.3, -2.8] },
+  { p: 0.36, at: [0.2, 1.65, -5], look: [4, 1.35, -10.7] },
+  { p: 0.53, at: [3.1, 1.65, -8.7], look: [4.7, 1.3, -11.7] },
+  { p: 0.58, at: [3, 1.65, -8.1], look: [0.2, 1.4, -13] },
+  { p: 0.62, at: [0.2, 1.65, -8.2], look: [-2.9, 1.4, -19] },
+  { p: 0.7, at: [0.2, 1.65, -12.3], look: [-2.9, 1.4, -19] },
+  { p: 0.85, at: [-2.5, 1.65, -17.4], look: [-4.3, 1.4, -21.8] },
+  { p: 1, at: [-3.7, 1.65, -18.5], look: [-4.3, 1.4, -21.8] },
+];
+/** Broad window light casts local shadows inside the roofed rooms. */
+function WindowDaylight() {
+  const bays = useMemo(
+    () =>
+      (
+        [
+          { at: [6.5, 3.0, 1.8], toward: [-3, 0.5, -2.8] },
+          { at: [6.5, 3.0, -9.0], toward: [3.9, 0.5, -12.0] },
+          { at: [-0.8, 3.1, -19.0], toward: [-4.3, 0.6, -22.2] },
+        ] as { at: V3; toward: V3 }[]
+      ).map(({ at, toward }) => {
+        const target = new THREE.Object3D();
+        target.position.set(...toward);
+        return { at, target };
+      }),
+    [],
+  );
+  return bays.map(({ at, target }, index) => (
+    <group key={index}>
+      <primitive object={target} />
+      <spotLight
+        position={at}
+        target={target}
+        color="#fff4e3"
+        intensity={index === 0 ? 48 : 24}
+        angle={0.95}
+        penumbra={0.8}
+        distance={18}
+        decay={2}
+        castShadow
+        shadow-mapSize={[1024, 1024]}
+        shadow-bias={-0.0002}
+        shadow-normalBias={0.018}
+        shadow-radius={3}
+      />
+    </group>
+  ));
+}
+export default function HospitalWalkScene({
+  onReady,
+  onFailure,
+}: {
+  onReady: () => void;
+  onFailure: () => void;
+}) {
+  const { camera, invalidate, gl } = useThree();
+  const target = useRef(0),
+    current = useRef(0),
+    first = useRef(true);
+  useEffect(() => {
+    const root = gl.domElement.closest('.hero-section') as HTMLElement;
+    const update = () => {
+      target.current = Number(root.dataset.walkProgress || 0);
+      invalidate();
+    };
+    const lost = (e: Event) => {
+      e.preventDefault();
+      onFailure();
+    };
+    root.addEventListener('patient-walk', update);
+    gl.domElement.addEventListener('webglcontextlost', lost);
+    update();
+    return () => {
+      root.removeEventListener('patient-walk', update);
+      gl.domElement.removeEventListener('webglcontextlost', lost);
+    };
+  }, [gl, invalidate, onFailure]);
+  useFrame((_, delta) => {
+    current.current = THREE.MathUtils.damp(
+      current.current,
+      target.current,
+      8,
+      Math.min(delta, 0.05),
+    );
+    const p = current.current;
+    let i = poses.findIndex(
+      (pose, index) => index < poses.length - 1 && p <= poses[index + 1].p,
+    );
+    if (i < 0) i = poses.length - 2;
+    const a = poses[i],
+      b = poses[i + 1];
+    let t = THREE.MathUtils.clamp((p - a.p) / (b.p - a.p), 0, 1);
+    t = t * t * (3 - 2 * t);
+    camera.position.set(...a.at).lerp(new THREE.Vector3(...b.at), t);
+    camera.lookAt(new THREE.Vector3(...a.look).lerp(new THREE.Vector3(...b.look), t));
+    const host = gl.domElement.closest('.hospital-model') as HTMLElement;
+    host.dataset.cameraZ = camera.position.z.toFixed(3);
+    host.dataset.cameraX = camera.position.x.toFixed(3);
+    host.dataset.cameraY = camera.position.y.toFixed(3);
+    host.dataset.progress = p.toFixed(3);
+    host.dataset.roofOpen = '0.000';
+    if (first.current) {
+      first.current = false;
+      onReady();
+    }
+    if (Math.abs(p - target.current) > 0.0001) invalidate();
+  });
+  return (
+    <>
+      <color attach="background" args={['#f1f1ed']} />
+      <fog attach="fog" args={['#eeefeb', 55, 110]} />
+      <ambientLight intensity={0.22} />
+      <hemisphereLight args={['#edf4ff', '#b8b9ae', 0.85]} />
+      <directionalLight
+        position={[9, 12, 3]}
+        intensity={2.1}
+        color="#fff6ea"
+        castShadow
+        shadow-mapSize={[2048, 2048]}
+        shadow-normalBias={0.025}
+      >
+        <orthographicCamera attach="shadow-camera" args={[-22, 22, 20, -20, 0.1, 80]} />
+      </directionalLight>
+      <WindowDaylight />
+      {[2, -6, -14, -22].map((z) => (
+        <pointLight
+          key={z}
+          position={[2.5, 3.1, z]}
+          intensity={13}
+          distance={12}
+          color="#faf5e9"
+          decay={2}
+        />
+      ))}
+      {(
+        [
+          [-4.5, 2.6, -2.8],
+          [4.8, 2.7, -11.5],
+          [-4.2, 2.8, -21],
+        ] as V3[]
+      ).map((position, i) => (
+        <pointLight
+          key={`room-${i}`}
+          position={position}
+          intensity={8}
+          distance={7}
+          color="#f4f1ff"
+          decay={2}
+        />
+      ))}
+      <Environment resolution={128} environmentIntensity={0.65}>
+        <Lightformer
+          form="rect"
+          intensity={1.6}
+          position={[8, 3, -9]}
+          rotation={[0, -Math.PI / 2, 0]}
+          scale={[32, 5, 1]}
+        />
+        <Lightformer form="rect" intensity={0.8} position={[-5, 4, 3]} scale={[7, 8, 1]} />
+      </Environment>
+      <HospitalBlenderAsset />
+    </>
+  );
+}

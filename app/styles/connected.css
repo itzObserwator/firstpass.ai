@@ -1,0 +1,295 @@
+/* Reference: 18–22s. Open canvas, a four-spoke architecture, then capabilities. */
+.connected-section {
+  padding: 105px 0 80px;
+  border: 0;
+  padding-top: 42px;
+  background: radial-gradient(ellipse at 22% 28%, #eeecff80, transparent 56%), #fff;
+}
+.architecture-heading {
+  position: relative;
+  z-index: 2;
+}
+.architecture-eyebrow {
+  display: block;
+  font-size: 10px;
+  color: #858197;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 22px;
+}
+.architecture-heading h2 {
+  font-weight: 400;
+  margin: 0;
+  font-size: clamp(34px, 3.5vw, 50px);
+  line-height: 1.03;
+  letter-spacing: -0.057em;
+}
+.architecture-heading h2 > span {
+  color: #9a96a7;
+}
+.intelligence-architecture {
+  position: relative;
+  height: auto;
+  margin-top: -45px;
+  aspect-ratio: 1000 / 420;
+}
+.intelligence-diagram {
+  position: absolute;
+  inset: 0;
+}
+.intelligence-connections {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.intelligence-spoke {
+  fill: none;
+  stroke: #87828d;
+  stroke-width: 0.7;
+  opacity: 0.57;
+}
+.intelligence-brackets {
+  fill: none;
+  stroke: #aaa3b6;
+  stroke-width: 1.6;
+  opacity: 0.65;
+}
+.intelligence-core-label {
+  position: absolute;
+  left: 53%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  top: 50%;
+  width: 150px;
+  text-align: left;
+}
+.intelligence-core-label > span {
+  position: absolute;
+  right: 0;
+  text-transform: uppercase;
+  bottom: 63px;
+  left: 20px;
+  color: #39343e;
+  font-size: 11px;
+}
+.intelligence-core-label p {
+  position: absolute;
+  margin: 0;
+  top: 65px;
+  left: 20px;
+  right: -30px;
+  color: #a9a5b0;
+  line-height: 1.25;
+  font-size: 11px;
+}
+.intelligence-label {
+  position: absolute;
+  max-width: 110px;
+  transform: none;
+  margin-left: -27px;
+  margin-top: 18px;
+}
+.intelligence-label span {
+  display: block;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  color: #9994a0;
+  max-width: 90px;
+  font-size: 11px;
+}
+.intelligence-label small {
+  font-size: 8px;
+  line-height: 1.5;
+  color: #a49eae;
+  margin-top: 5px;
+  display: none;
+}
+.intelligence-label-2 {
+  transform: none;
+  margin-left: 0;
+  margin-top: 20px;
+}
+.intelligence-label-3 {
+  transform: none;
+  margin-left: 17px;
+  margin-top: -35px;
+}
+.architecture-capabilities {
+  display: grid;
+  align-items: start;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 40px;
+  margin-top: 30px;
+}
+.architecture-caption > span {
+  color: #a29bab;
+  text-transform: uppercase;
+  display: inline-block;
+  padding: 5px 8px;
+  border: 1px solid #d8d4df;
+  border-radius: 4px;
+  font-size: 9px;
+}
+.architecture-caption h3 {
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  margin-top: 22px;
+  font-size: 32px;
+  max-width: 370px;
+}
+.connected-section .trust-groups {
+  border: 0;
+  padding: 0;
+  gap: 24px;
+}
+.connected-section .trust-groups > div > svg {
+  width: 16px;
+  height: 16px;
+  color: #302a40;
+  margin-bottom: 19px;
+}
+.connected-section .trust-groups h3 {
+  letter-spacing: -0.035em;
+  font-weight: 500;
+  font-size: 16px;
+}
+.connected-section .trust-groups ul {
+  gap: 2px;
+  color: #aaa5b3;
+  margin-top: 12px;
+  line-height: 1.35;
+  font-size: 12px;
+}
+@media (min-width: 1600px) {
+  .intelligence-architecture {
+    height: auto;
+  }
+}
+@media (max-width: 760px) {
+  .connected-section {
+    padding: 75px 0 60px;
+    padding-top: 45px;
+  }
+  .architecture-heading h2 {
+    font-size: 34px;
+  }
+  .intelligence-architecture {
+    height: auto;
+    margin-top: 28px;
+    aspect-ratio: 1000/520;
+  }
+  .intelligence-diagram {
+    top: 9.6%;
+    bottom: 9.6%;
+  }
+  .intelligence-core-label {
+    width: 100px;
+  }
+  .intelligence-core-label > span {
+    left: 15px;
+    bottom: 26px;
+    font-size: 7px;
+  }
+  .intelligence-core-label p {
+    left: 15px;
+    top: 28px;
+    width: 92px;
+    font-size: 7px;
+  }
+  .intelligence-label {
+    max-width: 70px;
+    text-align: left;
+    transform: none;
+    margin-left: -12px;
+    margin-top: 12px;
+  }
+  .intelligence-label span {
+    font-size: 7px;
+  }
+  .intelligence-label small {
+    display: none;
+  }
+  .intelligence-label-2,
+  .intelligence-label-3 {
+    transform: translate(-55px, 10px);
+    text-align: right;
+  }
+  .architecture-capabilities {
+    gap: 35px;
+    grid-template-columns: 1fr;
+    margin-top: 35px;
+  }
+  .architecture-caption h3 {
+    max-width: none;
+    margin-top: 10px;
+    font-size: 25px;
+  }
+  .connected-section .trust-groups {
+    gap: 16px;
+  }
+  .connected-section .trust-groups h3 {
+    font-size: 14px;
+  }
+  .connected-section .trust-groups ul {
+    font-size: 12px;
+  }
+  .intelligence-label-2 {
+    transform: none;
+    margin-left: -5px;
+    margin-top: -27px;
+  }
+  .intelligence-label-3 {
+    transform: none;
+    margin-left: -27px;
+    margin-top: 15px;
+  }
+  .intelligence-label span,
+  .intelligence-core-label > span,
+  .intelligence-core-label p {
+    font-size: 7px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intelligence-diagram {
+    transform: none !important;
+  }
+}
+/* Measured from the full-size 19.8s reference frame. */
+.intelligence-grid {
+  position: absolute;
+  inset: 3% -2% -5% 6%;
+  background-image:
+    linear-gradient(#b9b3cf13 1px, transparent 1px),
+    linear-gradient(90deg, #b9b3cf13 1px, transparent 1px);
+  background-size: 23px 23px;
+  mask-image: radial-gradient(ellipse at 55% 55%, #000 5%, transparent 69%);
+  pointer-events: none;
+}
+.intelligence-spoke-dotted {
+  stroke-dasharray: 0.002 0.002;
+}
+.intelligence-frame {
+  stroke: #c8c4d3;
+  stroke-width: 0.7;
+  opacity: 0.32;
+  fill: none;
+}
+.intelligence-depth-link {
+  stroke: #9e97aa;
+  stroke-width: 0.7;
+  stroke-dasharray: 1.4 1.8;
+  opacity: 0.65;
+  fill: none;
+}
+.intelligence-label-1 {
+  transform: none;
+  margin-left: -30px;
+  margin-top: 25px;
+}
+/* Position annotations independently of GSAP's reveal transforms. */
+.intelligence-label-0 span {
+  max-width: 50px;
+}

@@ -1,0 +1,304 @@
+/* Complete-journey panels follow the reference's three different metric layouts. */
+.journey-reference .journey-art {
+  height: 480px;
+}
+.journey-reference .journey-art-background {
+  inset: 0 0 95px;
+}
+.journey-reference .journey-metric-card {
+  top: 96px;
+  left: 5%;
+  right: 5%;
+  bottom: 0;
+  padding: 23px 22px 16px;
+  display: flex;
+  flex-direction: column;
+  border-color: #ffffff52;
+  color: #fff;
+  background: linear-gradient(150deg, #4f6885db, #34517dbd 70%, #42618ac9);
+  box-shadow:
+    inset 0 1px 0 #ffffff40,
+    0 22px 50px #2433571a;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+.journey-reference .journey-metric-card-1 {
+  background: linear-gradient(155deg, #6f64a387, #211e3be8 58%, #10121bf5);
+}
+.journey-reference .journey-metric-card-2 {
+  background: linear-gradient(150deg, #67596ee8, #7b7184c7 65%, #665d72d4);
+}
+.journey-reference .journey-metric-card .glass-card-heading {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  gap: 8px;
+}
+.journey-reference .journey-metric-card .glass-card-heading > svg {
+  color: #ffffffbf;
+}
+.journey-reference .journey-metric-card .ellipsis {
+  font-size: 20px;
+  opacity: 0.8;
+  line-height: 0.6;
+}
+.journey-metrics {
+  padding-top: 30px;
+  flex: 1;
+}
+.journey-metric-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.journey-small-metric {
+  min-width: 0;
+}
+.journey-small-metric + .journey-small-metric {
+  border-left: 1px solid #ffffff1f;
+  padding-left: 10px;
+}
+.journey-small-metric > span {
+  display: block;
+  font-size: 9px;
+  line-height: 1.35;
+  color: #ffffffc9;
+  min-height: 25px;
+}
+.journey-small-metric > strong {
+  display: block;
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  margin-top: 4px;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.journey-preparation-chart {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  padding: 27px 0 17px;
+}
+.journey-preparation-track {
+  height: 76px;
+  position: relative;
+  margin-top: 5px;
+}
+.journey-preparation-track > div {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: linear-gradient(180deg, #ffffffb8, #ffffff24);
+  border-top: 1px solid #ffffffe6;
+}
+.journey-preparation-step:nth-child(2) .journey-preparation-track > div {
+  opacity: 0.68;
+}
+.journey-preparation-step:nth-child(3) .journey-preparation-track > div {
+  opacity: 0.42;
+}
+.journey-chart-dot {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  left: 0;
+  background: #fff;
+  border-radius: 50%;
+  transform: translateY(50%);
+  box-shadow: 0 0 9px #ffffff73;
+}
+.journey-preparation-step > strong {
+  display: block;
+  margin-top: 10px;
+  font-size: 11px;
+  font-weight: 500;
+}
+.journey-preparation-step > span {
+  display: block;
+  color: #ffffffbf;
+  font-size: 8px;
+  line-height: 1.3;
+  margin-top: 4px;
+  max-width: 62px;
+}
+.journey-completion-value {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.journey-completion-value > strong {
+  font-size: clamp(52px, 5vw, 72px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.075em;
+  font-variant-numeric: tabular-nums;
+}
+.journey-completion-value > strong > span {
+  font-size: 0.8em;
+}
+.journey-completion-value > svg {
+  color: #c7bcff;
+}
+.journey-completion p {
+  color: #ffffffbf;
+  font-size: 10px;
+  margin-top: 18px;
+}
+.journey-completion-rail {
+  height: 3px;
+  border-radius: 8px;
+  background: #ffffff21;
+  margin: 26px 0 30px;
+  overflow: hidden;
+}
+.journey-completion-rail > span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #7b69d4, #ded6ff);
+  border-radius: inherit;
+}
+.journey-completion .journey-small-metric > span {
+  min-height: 12px;
+  font-size: 8px;
+}
+.journey-completion .journey-small-metric > strong {
+  font-size: 17px;
+}
+.journey-feedback-value > strong {
+  display: block;
+  font-size: 54px;
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: -0.075em;
+}
+.journey-feedback-value > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 9px;
+  color: #ffffffe0;
+  margin-top: 10px;
+}
+.journey-feedback-value > span::before {
+  content: '';
+  height: 5px;
+  width: 5px;
+  border-radius: 50%;
+  background: #e1c1fa;
+}
+.journey-feedback-network {
+  position: relative;
+  height: 130px;
+  margin-top: 5px;
+  color: #ffffffb8;
+}
+.journey-feedback-network > svg {
+  width: 100%;
+  height: 100%;
+}
+.journey-feedback-network > span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid #ffffff91;
+  background: #ffffff1c;
+  color: #fff;
+  box-shadow: 0 0 24px #ffffff24;
+}
+.journey-feedback .journey-metric-strip {
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 10px;
+}
+.journey-feedback .journey-small-metric > span {
+  min-height: 0;
+}
+.journey-feedback .journey-small-metric > strong {
+  font-size: 19px;
+}
+.journey-reference .journey-metric-card .sample-label {
+  color: #ffffffb0;
+  font-size: 7px;
+  margin-top: 7px;
+}
+@media (min-width: 801px) and (max-width: 1100px) {
+  .journey-reference .journey-metric-card {
+    padding: 21px 15px 15px;
+    left: 3%;
+    right: 3%;
+  }
+  .journey-reference .journey-metric-card .glass-card-heading {
+    font-size: 11px;
+  }
+  .journey-small-metric > span {
+    font-size: 8px;
+  }
+  .journey-small-metric > strong {
+    font-size: 17px;
+  }
+  .journey-metric-strip {
+    gap: 6px;
+  }
+  .journey-small-metric + .journey-small-metric {
+    padding-left: 6px;
+  }
+}
+@media (max-width: 800px) {
+  .journey-reference .journey-art {
+    height: 480px;
+  }
+  .journey-reference .journey-metric-card {
+    left: 5%;
+    right: 5%;
+    padding: 24px 22px 17px;
+  }
+}
+@media (max-width: 360px) {
+  .journey-reference .journey-metric-card {
+    padding-inline: 15px;
+  }
+  .journey-reference .journey-metric-card .glass-card-heading {
+    font-size: 12px;
+  }
+  .journey-small-metric > span {
+    font-size: 8px;
+  }
+  .journey-small-metric > strong {
+    font-size: 17px;
+  }
+  .journey-metric-strip {
+    gap: 7px;
+  }
+  .journey-small-metric + .journey-small-metric {
+    padding-left: 7px;
+  }
+}
+
+/* Metric panels supply their own data graphics; keep the backing plates quiet. */
+.journey-reference .journey-surface-orbits {
+  display: none;
+}
+
+.journey-completion .journey-metric-strip {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.journey-completion-value {
+  margin-top: 10px;
+}
+.journey-overview .journey-preparation-chart {
+  padding-top: 35px;
+}
+.journey-preparation-track {
+  height: 90px;
+}
+.journey-feedback .journey-metric-strip {
+  padding-top: 12px;
+  border-top: 1px solid #ffffff26;
+}

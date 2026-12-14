@@ -1,6 +1,23 @@
 import type { Metadata } from 'next';
 import '@fontsource-variable/inter';
 import './globals.css';
+import './styles/hero.css';
+import './styles/hospital-walkthrough.css';
+import './styles/dashboard.css';
+import './styles/fragmentation.css';
+import './styles/journey.css';
+import './styles/journey-cards.css';
+import './styles/connected.css';
+import './styles/workforce.css';
+import './styles/integrations.css';
+import './styles/comparison.css';
+import './styles/closing.css';
+import './styles/audit-improvements.css';
+import './styles/branch-cards.css';
+import './styles/site-pages.css';
+import './styles/live-content.css';
+import './styles/essential-pages.css';
+import './styles/page-experiences.css';
 
 export const metadata: Metadata = {
   title: 'firstpass ai — The Patient Experience Operating System™',
@@ -12,7 +29,21 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <noscript>
+          <style>{`
+            [style*="opacity:0"], [style*="opacity: 0"] {
+              opacity: 1 !important; filter: none !important; transform: none !important;
+            }
+            .directory-filters, .preview-switcher, .demo-selectors, .page-story-mobile-tabs, .live-plan-tabs, .scene-care-tabs { display: none !important; }
+            .page-story-step[data-state='inactive'], .live-plan-panel[data-state='inactive'], .scene-care-panel[data-state='inactive'] { display: block !important; }
+            .compact-section-tabs { display: none !important; }
+            .journey-reference .journey-column[data-state='inactive'] { display: block !important; }
+            .journey-experience .pillar-slide[data-state='inactive'] { display: flex !important; }
+          `}</style>
+        </noscript>
+        {children}
+      </body>
     </html>
   );
 }

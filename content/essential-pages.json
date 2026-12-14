@@ -1,0 +1,1288 @@
+[
+  {
+    "path": "/platform",
+    "kind": "platform",
+    "title": "One operating system.",
+    "description": "Healthcare organizations deserve more than a collection of disconnected tools. They deserve an intelligent operating system designed around the patient.",
+    "eyebrow": "Platform",
+    "source": "beta-home",
+    "sourceUrl": "https://firstpass.ai/beta/#top",
+    "titleIndex": 45,
+    "descriptionIndex": 135,
+    "image": "signal",
+    "sections": [
+      {
+        "id": "capabilities",
+        "heading": {
+          "text": "A single platform managing every patient touchpoint before, during, and after care.",
+          "source": "beta-home",
+          "index": 76,
+          "tag": "H2"
+        },
+        "description": null,
+        "cards": [
+          {
+            "title": {
+              "text": "Access",
+              "source": "beta-home",
+              "index": 83,
+              "tag": "H3"
+            },
+            "description": {
+              "text": "Acquire, schedule, verify, and onboard patients effortlessly.",
+              "source": "beta-home",
+              "index": 84,
+              "tag": "P"
+            },
+            "items": []
+          },
+          {
+            "title": {
+              "text": "Engagement",
+              "source": "beta-home",
+              "index": 89,
+              "tag": "H3"
+            },
+            "description": {
+              "text": "Drive continuous communication and personalized interactions.",
+              "source": "beta-home",
+              "index": 90,
+              "tag": "P"
+            },
+            "items": []
+          },
+          {
+            "title": {
+              "text": "Financial experience",
+              "source": "beta-home",
+              "index": 98,
+              "tag": "H3"
+            },
+            "description": {
+              "text": "Improve collections, reduce friction, and streamline payments.",
+              "source": "beta-home",
+              "index": 99,
+              "tag": "P"
+            },
+            "items": []
+          },
+          {
+            "title": {
+              "text": "Experience management",
+              "source": "beta-home",
+              "index": 106,
+              "tag": "H3"
+            },
+            "description": {
+              "text": "Measure satisfaction and strengthen patient loyalty.",
+              "source": "beta-home",
+              "index": 107,
+              "tag": "P"
+            },
+            "items": []
+          },
+          {
+            "title": {
+              "text": "Growth",
+              "source": "beta-home",
+              "index": 112,
+              "tag": "H3"
+            },
+            "description": {
+              "text": "Attract new patients, improve reputation, and maximize retention.",
+              "source": "beta-home",
+              "index": 113,
+              "tag": "P"
+            },
+            "items": []
+          }
+        ]
+      },
+      {
+        "id": "journey",
+        "heading": {
+          "text": "Before, during and after care. Every step connected.",
+          "source": "beta-home",
+          "index": 118,
+          "tag": "H2"
+        },
+        "description": null,
+        "collapsible": true,
+        "detailLabel": "Patient journey",
+        "cards": [
+          {
+            "title": {
+              "text": "Before care",
+              "source": "beta-home",
+              "index": 303,
+              "tag": "H3"
+            },
+            "description": null,
+            "items": [],
+            "features": [
+              {
+                "title": {
+                  "text": "Online scheduling",
+                  "source": "beta-home",
+                  "index": 304,
+                  "tag": "TEXT"
+                },
+                "description": {
+                  "text": "Booked 24/7, any channel",
+                  "source": "beta-home",
+                  "index": 305,
+                  "tag": "P"
+                }
+              },
+              {
+                "title": {
+                  "text": "Insurance verification",
+                  "source": "beta-home",
+                  "index": 306,
+                  "tag": "TEXT"
+                },
+                "description": {
+                  "text": "Real-time eligibility",
+                  "source": "beta-home",
+                  "index": 307,
+                  "tag": "P"
+                }
+              },
+              {
+                "title": {
+                  "text": "Patient registration",
+                  "source": "beta-home",
+                  "index": 308,
+                  "tag": "TEXT"
+                },
+                "description": {
+                  "text": "Prefilled from history",
+                  "source": "beta-home",
+                  "index": 309,
+                  "tag": "P"
+                }
+              }
+            ]
+          },
+          {
+            "title": {
+              "text": "During care",
+              "source": "beta-home",
+              "index": 310,
+              "tag": "H3"
+            },
+            "description": null,
+            "items": [],
+            "features": [
+              {
+                "title": {
+                  "text": "Mobile check-in",
+                  "source": "beta-home",
+                  "index": 311,
+                  "tag": "TEXT"
+                },
+                "description": {
+                  "text": "No clipboard, no line",
+                  "source": "beta-home",
+                  "index": 312,
+                  "tag": "P"
+                }
+              },
+              {
+                "title": {
+                  "text": "Wait-time updates",
+                  "source": "beta-home",
+                  "index": 313,
+                  "tag": "TEXT"
+                },
+                "description": {
+                  "text": "Sent by text",
+                  "source": "beta-home",
+                  "index": 314,
+                  "tag": "P"
+                }
+              },
+              {
+                "title": {
+                  "text": "Payment collection",
+                  "source": "beta-home",
+                  "index": 315,
+                  "tag": "TEXT"
+                },
+                "description": {
+                  "text": "Copay before the visit",
+                  "source": "beta-home",
+                  "index": 316,
+                  "tag": "P"
+                }
+              }
+            ]
+          },
+          {
+            "title": {
+              "text": "After care",
+              "source": "beta-home",
+              "index": 317,
+              "tag": "H3"
+            },
+            "description": null,
+            "items": [],
+            "features": [
+              {
+                "title": {
+                  "text": "Feedback collection",
+                  "source": "beta-home",
+                  "index": 318,
+                  "tag": "TEXT"
+                },
+                "description": {
+                  "text": "NPS after every visit",
+                  "source": "beta-home",
+                  "index": 319,
+                  "tag": "P"
+                }
+              },
+              {
+                "title": {
+                  "text": "Reputation management",
+                  "source": "beta-home",
+                  "index": 320,
+                  "tag": "TEXT"
+                },
+                "description": {
+                  "text": "Reviews from happy patients",
+                  "source": "beta-home",
+                  "index": 321,
+                  "tag": "P"
+                }
+              },
+              {
+                "title": {
+                  "text": "Recall & reactivation",
+                  "source": "beta-home",
+                  "index": 322,
+                  "tag": "TEXT"
+                },
+                "description": {
+                  "text": "Preventive care outreach",
+                  "source": "beta-home",
+                  "index": 323,
+                  "tag": "P"
+                }
+              }
+            ]
+          }
+        ],
+        "blocks": [
+          {
+            "text": "Seven systems. One patient.",
+            "source": "beta-home",
+            "index": 1,
+            "tag": "H2"
+          },
+          {
+            "text": "Less waiting. More care.",
+            "source": "beta-home",
+            "index": 137,
+            "tag": "H2"
+          },
+          {
+            "text": "When intake, check-in and payments are done before arrival, front desks get quieter and staff get time back for patients.",
+            "source": "beta-home",
+            "index": 138,
+            "tag": "P"
+          }
+        ]
+      },
+      {
+        "id": "agents",
+        "heading": {
+          "text": "A digital workforce across the patient lifecycle.",
+          "source": "beta-home",
+          "index": 140,
+          "tag": "H2"
+        },
+        "description": null,
+        "collapsible": true,
+        "detailLabel": "AI Agents",
+        "cards": [
+          {
+            "title": {
+              "text": "Patient Access Agent",
+              "source": "beta-home",
+              "index": 279,
+              "tag": "H3"
+            },
+            "description": {
+              "text": "Scheduling, smart rescheduling, waitlists and referrals.",
+              "source": "beta-home",
+              "index": 281,
+              "tag": "P"
+            },
+            "items": []
+          },
+          {
+            "title": {
+              "text": "Insurance & Eligibility Agent",
+              "source": "beta-home",
+              "index": 282,
+              "tag": "H3"
+            },
+            "description": {
+              "text": "Real-time eligibility, benefits validation and authorization support.",
+              "source": "beta-home",
+              "index": 284,
+              "tag": "P"
+            },
+            "items": []
+          },
+          {
+            "title": {
+              "text": "Digital Intake Agent",
+              "source": "beta-home",
+              "index": 285,
+              "tag": "H3"
+            },
+            "description": {
+              "text": "Registration, medical history, consent and document capture.",
+              "source": "beta-home",
+              "index": 287,
+              "tag": "P"
+            },
+            "items": []
+          },
+          {
+            "title": {
+              "text": "Patient Communication Agent",
+              "source": "beta-home",
+              "index": 288,
+              "tag": "H3"
+            },
+            "description": {
+              "text": "SMS, WhatsApp, email, voice and AI chat, with reminders and alerts.",
+              "source": "beta-home",
+              "index": 290,
+              "tag": "P"
+            },
+            "items": []
+          },
+          {
+            "title": {
+              "text": "Revenue Agent",
+              "source": "beta-home",
+              "index": 291,
+              "tag": "H3"
+            },
+            "description": {
+              "text": "Copay collection, balance recovery and payment plans.",
+              "source": "beta-home",
+              "index": 293,
+              "tag": "P"
+            },
+            "items": []
+          },
+          {
+            "title": {
+              "text": "Experience Agent",
+              "source": "beta-home",
+              "index": 294,
+              "tag": "H3"
+            },
+            "description": {
+              "text": "NPS surveys, service recovery and issue escalation.",
+              "source": "beta-home",
+              "index": 296,
+              "tag": "P"
+            },
+            "items": []
+          },
+          {
+            "title": {
+              "text": "Reputation Agent",
+              "source": "beta-home",
+              "index": 297,
+              "tag": "H3"
+            },
+            "description": {
+              "text": "Review generation, monitoring and responses.",
+              "source": "beta-home",
+              "index": 299,
+              "tag": "P"
+            },
+            "items": []
+          },
+          {
+            "title": {
+              "text": "Growth Agent",
+              "source": "beta-home",
+              "index": 300,
+              "tag": "H3"
+            },
+            "description": {
+              "text": "Recall, reactivation and preventive care outreach.",
+              "source": "beta-home",
+              "index": 302,
+              "tag": "P"
+            },
+            "items": []
+          }
+        ]
+      },
+      {
+        "id": "integrations",
+        "heading": {
+          "text": "Fits into the systems you already run.",
+          "source": "beta-home",
+          "index": 169,
+          "tag": "H2"
+        },
+        "description": {
+          "text": "firstpass ai integrates seamlessly into existing healthcare ecosystems.",
+          "source": "beta-home",
+          "index": 170,
+          "tag": "P"
+        },
+        "collapsible": true,
+        "detailLabel": "Integrations & Security",
+        "cards": [
+          {
+            "title": {
+              "text": "Enterprise ready",
+              "source": "beta-home",
+              "index": 171,
+              "tag": "H3"
+            },
+            "description": null,
+            "items": [
+              {
+                "text": "Multi-site support",
+                "source": "beta-home",
+                "index": 172,
+                "tag": "LI"
+              },
+              {
+                "text": "Centralized management",
+                "source": "beta-home",
+                "index": 173,
+                "tag": "LI"
+              },
+              {
+                "text": "Enterprise security",
+                "source": "beta-home",
+                "index": 174,
+                "tag": "LI"
+              },
+              {
+                "text": "Compliance frameworks",
+                "source": "beta-home",
+                "index": 175,
+                "tag": "LI"
+              },
+              {
+                "text": "Role-based access controls",
+                "source": "beta-home",
+                "index": 176,
+                "tag": "LI"
+              }
+            ]
+          },
+          {
+            "title": {
+              "text": "Open & connected",
+              "source": "beta-home",
+              "index": 177,
+              "tag": "H3"
+            },
+            "description": null,
+            "items": [
+              {
+                "text": "EHR integration",
+                "source": "beta-home",
+                "index": 178,
+                "tag": "LI"
+              },
+              {
+                "text": "Practice management integration",
+                "source": "beta-home",
+                "index": 179,
+                "tag": "LI"
+              },
+              {
+                "text": "Communication channels",
+                "source": "beta-home",
+                "index": 180,
+                "tag": "LI"
+              },
+              {
+                "text": "Payment platforms",
+                "source": "beta-home",
+                "index": 181,
+                "tag": "LI"
+              },
+              {
+                "text": "Third-party applications",
+                "source": "beta-home",
+                "index": 182,
+                "tag": "LI"
+              }
+            ]
+          },
+          {
+            "title": {
+              "text": "AI native",
+              "source": "beta-home",
+              "index": 183,
+              "tag": "H3"
+            },
+            "description": null,
+            "items": [
+              {
+                "text": "Intelligent automation",
+                "source": "beta-home",
+                "index": 184,
+                "tag": "LI"
+              },
+              {
+                "text": "Workflow orchestration",
+                "source": "beta-home",
+                "index": 185,
+                "tag": "LI"
+              },
+              {
+                "text": "Conversational AI",
+                "source": "beta-home",
+                "index": 186,
+                "tag": "LI"
+              },
+              {
+                "text": "Agent-based operations",
+                "source": "beta-home",
+                "index": 187,
+                "tag": "LI"
+              },
+              {
+                "text": "Continuous optimization",
+                "source": "beta-home",
+                "index": 188,
+                "tag": "LI"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "care-models",
+        "heading": {
+          "text": "Built for every care delivery model.",
+          "source": "beta-home",
+          "index": 190,
+          "tag": "H2"
+        },
+        "description": null,
+        "collapsible": true,
+        "detailLabel": "Care delivery models",
+        "cards": [
+          {
+            "title": {
+              "text": "Hospitals & health systems",
+              "source": "beta-home",
+              "index": 191,
+              "tag": "TEXT",
+              "start": 2
+            },
+            "description": {
+              "text": "Create consistent patient experiences across locations while reducing administrative complexity.",
+              "source": "beta-home",
+              "index": 192,
+              "tag": "H3"
+            },
+            "items": []
+          },
+          {
+            "title": {
+              "text": "Multi-specialty medical groups",
+              "source": "beta-home",
+              "index": 198,
+              "tag": "TEXT",
+              "start": 2
+            },
+            "description": {
+              "text": "Improve patient access, streamline workflows, and optimize financial performance.",
+              "source": "beta-home",
+              "index": 199,
+              "tag": "H3"
+            },
+            "items": []
+          },
+          {
+            "title": {
+              "text": "Urgent care networks",
+              "source": "beta-home",
+              "index": 205,
+              "tag": "TEXT",
+              "start": 2
+            },
+            "description": {
+              "text": "Reduce wait times, automate registration, and increase patient satisfaction.",
+              "source": "beta-home",
+              "index": 206,
+              "tag": "H3"
+            },
+            "items": []
+          },
+          {
+            "title": {
+              "text": "Primary care organizations",
+              "source": "beta-home",
+              "index": 212,
+              "tag": "TEXT",
+              "start": 2
+            },
+            "description": {
+              "text": "Drive patient retention and improve continuity of care.",
+              "source": "beta-home",
+              "index": 213,
+              "tag": "H3"
+            },
+            "items": []
+          },
+          {
+            "title": {
+              "text": "Specialty practices",
+              "source": "beta-home",
+              "index": 219,
+              "tag": "TEXT",
+              "start": 2
+            },
+            "description": {
+              "text": "Improve operational efficiency while delivering premium patient experiences.",
+              "source": "beta-home",
+              "index": 220,
+              "tag": "H3"
+            },
+            "items": []
+          },
+          {
+            "title": {
+              "text": "Dental & oral health networks",
+              "source": "beta-home",
+              "index": 226,
+              "tag": "TEXT",
+              "start": 2
+            },
+            "description": {
+              "text": "Manage scheduling, communication, payments, and reputation from a single platform.",
+              "source": "beta-home",
+              "index": 227,
+              "tag": "H3"
+            },
+            "items": []
+          }
+        ]
+      },
+      {
+        "id": "impact",
+        "heading": {
+          "text": "Measurable business impact.",
+          "source": "beta-home",
+          "index": 234,
+          "tag": "H2"
+        },
+        "description": null,
+        "collapsible": true,
+        "detailLabel": "Business impact",
+        "cards": [
+          {
+            "title": {
+              "text": "Improve access",
+              "source": "beta-home",
+              "index": 235,
+              "tag": "H3"
+            },
+            "description": {
+              "text": "Reduce barriers between patients and care.",
+              "source": "beta-home",
+              "index": 236,
+              "tag": "P"
+            },
+            "items": []
+          },
+          {
+            "title": {
+              "text": "Increase revenue",
+              "source": "beta-home",
+              "index": 237,
+              "tag": "H3"
+            },
+            "description": {
+              "text": "Capture more appointments and accelerate collections.",
+              "source": "beta-home",
+              "index": 238,
+              "tag": "P"
+            },
+            "items": []
+          },
+          {
+            "title": {
+              "text": "Enhance experience",
+              "source": "beta-home",
+              "index": 239,
+              "tag": "H3"
+            },
+            "description": {
+              "text": "Create healthcare journeys patients actually enjoy.",
+              "source": "beta-home",
+              "index": 240,
+              "tag": "P"
+            },
+            "items": []
+          },
+          {
+            "title": {
+              "text": "Reduce costs",
+              "source": "beta-home",
+              "index": 241,
+              "tag": "H3"
+            },
+            "description": {
+              "text": "Automate repetitive administrative tasks.",
+              "source": "beta-home",
+              "index": 242,
+              "tag": "P"
+            },
+            "items": []
+          },
+          {
+            "title": {
+              "text": "Improve efficiency",
+              "source": "beta-home",
+              "index": 243,
+              "tag": "H3"
+            },
+            "description": {
+              "text": "Empower staff to focus on higher-value activities.",
+              "source": "beta-home",
+              "index": 244,
+              "tag": "P"
+            },
+            "items": []
+          },
+          {
+            "title": {
+              "text": "Scale faster",
+              "source": "beta-home",
+              "index": 245,
+              "tag": "H3"
+            },
+            "description": {
+              "text": "Support growth without proportional increases in staffing.",
+              "source": "beta-home",
+              "index": 246,
+              "tag": "P"
+            },
+            "items": []
+          }
+        ]
+      },
+      {
+        "id": "comparison",
+        "heading": {
+          "text": "Most vendors solve one problem. We solve the patient experience.",
+          "source": "beta-home",
+          "index": 248,
+          "tag": "H2"
+        },
+        "description": null,
+        "collapsible": true,
+        "detailLabel": "Why firstpass ai",
+        "blocks": [
+          {
+            "text": "Dimension",
+            "source": "beta-home",
+            "index": 249,
+            "tag": "TH"
+          },
+          {
+            "text": "Traditional approach",
+            "source": "beta-home",
+            "index": 250,
+            "tag": "TH"
+          },
+          {
+            "text": "firstpass ai",
+            "source": "beta-home",
+            "index": 251,
+            "tag": "TH"
+          },
+          {
+            "text": "Vendors",
+            "source": "beta-home",
+            "index": 252,
+            "tag": "TH"
+          },
+          {
+            "text": "Multiple vendors",
+            "source": "beta-home",
+            "index": 253,
+            "tag": "TD"
+          },
+          {
+            "text": "Unified platform",
+            "source": "beta-home",
+            "index": 254,
+            "tag": "TD"
+          },
+          {
+            "text": "Workflows",
+            "source": "beta-home",
+            "index": 255,
+            "tag": "TH"
+          },
+          {
+            "text": "Fragmented workflows",
+            "source": "beta-home",
+            "index": 256,
+            "tag": "TD"
+          },
+          {
+            "text": "End-to-end journey management",
+            "source": "beta-home",
+            "index": 257,
+            "tag": "TD"
+          },
+          {
+            "text": "Processes",
+            "source": "beta-home",
+            "index": 258,
+            "tag": "TH"
+          },
+          {
+            "text": "Manual processes",
+            "source": "beta-home",
+            "index": 259,
+            "tag": "TD"
+          },
+          {
+            "text": "AI-powered automation",
+            "source": "beta-home",
+            "index": 260,
+            "tag": "TD"
+          },
+          {
+            "text": "Data",
+            "source": "beta-home",
+            "index": 261,
+            "tag": "TH"
+          },
+          {
+            "text": "Siloed data",
+            "source": "beta-home",
+            "index": 262,
+            "tag": "TD"
+          },
+          {
+            "text": "Connected patient intelligence",
+            "source": "beta-home",
+            "index": 263,
+            "tag": "TD"
+          },
+          {
+            "text": "Operations",
+            "source": "beta-home",
+            "index": 264,
+            "tag": "TH"
+          },
+          {
+            "text": "Reactive operations",
+            "source": "beta-home",
+            "index": 265,
+            "tag": "TD"
+          },
+          {
+            "text": "Autonomous experience management",
+            "source": "beta-home",
+            "index": 266,
+            "tag": "TD"
+          },
+          {
+            "text": "Workload",
+            "source": "beta-home",
+            "index": 267,
+            "tag": "TH"
+          },
+          {
+            "text": "High administrative burden",
+            "source": "beta-home",
+            "index": 268,
+            "tag": "TD"
+          },
+          {
+            "text": "Digital workforce of AI agents",
+            "source": "beta-home",
+            "index": 269,
+            "tag": "TD"
+          }
+        ]
+      },
+      {
+        "id": "future",
+        "heading": {
+          "text": "Healthcare is evolving beyond digital transformation.",
+          "source": "beta-home",
+          "index": 271,
+          "tag": "H2"
+        },
+        "description": null,
+        "collapsible": true,
+        "detailLabel": "The future of patient experience",
+        "blocks": [
+          {
+            "text": "The next generation of healthcare organizations will be powered by intelligent systems that anticipate needs, automate actions, and continuously improve experiences.",
+            "source": "beta-home",
+            "index": 272,
+            "tag": "P"
+          },
+          {
+            "text": "firstpass ai is leading that transformation.",
+            "source": "beta-home",
+            "index": 273,
+            "tag": "P"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "path": "/client-stories",
+    "kind": "live",
+    "title": "Trusted by healthcare leaders worldwide",
+    "description": "The proof of our performance is always in our client feedback. See what our healthcare clients from leading hospitals and clinics have to share, while highlighting the partnership and expertise provided by firstpass to support their digital transformation.",
+    "eyebrow": "Client Stories",
+    "source": "testimonials",
+    "sourceUrl": "https://firstpass.ai/#/testimonials",
+    "titleIndex": 0,
+    "descriptionIndex": 1,
+    "image": "signal",
+    "sections": [
+      {
+        "id": "stories",
+        "heading": {
+          "text": "Real outcomes. Real impact.",
+          "source": "testimonials",
+          "index": 10,
+          "tag": "H2"
+        },
+        "quotes": [
+          {
+            "quote": {
+              "text": "\"The feedback reflected in the KLAS Research Report is especially relevant because it comes directly from healthcare leaders using Firstpass to transform patient engagement and operational workflows. Our mission at Vectramind Health is to help providers eliminate fragmented care journeys and make person-centered care operationally sustainable at scale. It's the ultimate recognition of trust from KLAS Research that reflects the success rate of Firstpass as a powerful patient experience platform. We're honored that our healthcare clients trust Firstpass to support their digital transformation.\"",
+              "source": "testimonials",
+              "variant": 0
+            },
+            "attribution": [
+              {
+                "text": "Dr. Murali Krishna Vakalapudi, MBBS",
+                "source": "testimonials",
+                "variant": 0,
+                "after": 0
+              },
+              {
+                "text": "Founder & CEO",
+                "source": "testimonials",
+                "variant": 0,
+                "after": 1
+              },
+              {
+                "text": "Vectramind Groups",
+                "source": "testimonials",
+                "variant": 0,
+                "after": 2
+              }
+            ]
+          },
+          {
+            "quote": {
+              "text": "\"Vectramind has been very responsive. I have worked with them for a few years, and that has always been a consistent thing with them. Whatever we expected from them, they have delivered. They have been very accommodating of requests and changes as long as they are within the service level agreements of the contract. Vectramind has been very open about their integration and other capabilities.\"",
+              "source": "testimonials",
+              "variant": 1
+            },
+            "attribution": [
+              {
+                "text": "Manager",
+                "source": "testimonials",
+                "variant": 1,
+                "after": 1
+              },
+              {
+                "text": "Interviewed by KLAS Research",
+                "source": "testimonials",
+                "variant": 1,
+                "after": 2
+              }
+            ]
+          },
+          {
+            "quote": {
+              "text": "\"In terms of patient engagement, we have been able to improve our no-show rate without even integrating the system with our EHR. In terms of patients engaging with clinics and not just the call center, we have also seen an increase without EHR integration. Those were desired outcomes that we have been able to realize.\"",
+              "source": "testimonials",
+              "variant": 2
+            },
+            "attribution": [
+              {
+                "text": "Director",
+                "source": "testimonials",
+                "variant": 2,
+                "after": 1
+              },
+              {
+                "text": "Interviewed by KLAS Research",
+                "source": "testimonials",
+                "variant": 2,
+                "after": 2
+              }
+            ]
+          },
+          {
+            "quote": {
+              "text": "\"What sets Vectramind apart is the capabilities of the company when it comes to integration. They have very experienced people who have done some integrations. Vectramind is very experienced in doing multiple integrations for our EMR. They have a capable team, and we are having a good experience.\"",
+              "source": "testimonials",
+              "variant": 3
+            },
+            "attribution": [
+              {
+                "text": "Manager",
+                "source": "testimonials",
+                "variant": 3,
+                "after": 1
+              },
+              {
+                "text": "Interviewed by KLAS Research",
+                "source": "testimonials",
+                "variant": 3,
+                "after": 2
+              }
+            ]
+          },
+          {
+            "quote": {
+              "text": "\"One reason we selected the vendor was the price. Vectramind's cost was less than that of the competition. They were recommended by our EHR vendor. We also checked with another facility that had rolled out Firstpass, and they spoke highly of Vectramind. Those factors contributed to our selection of the vendor.\"",
+              "source": "testimonials",
+              "variant": 4
+            },
+            "attribution": [
+              {
+                "text": "Director",
+                "source": "testimonials",
+                "variant": 4,
+                "after": 1
+              },
+              {
+                "text": "Interviewed by KLAS Research",
+                "source": "testimonials",
+                "variant": 4,
+                "after": 2
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "reportUrl": "https://vectramind.com/KLAS_Research_FirstLook_Report_2026/"
+  },
+  {
+    "path": "/demo",
+    "kind": "demo",
+    "title": "Replace fragmented tools with one AI-powered operating system.",
+    "description": "Transform every patient interaction with AI-powered automation across access, engagement, communications, payments, reputation, and retention.",
+    "eyebrow": "Request a Demo",
+    "source": "beta-home",
+    "sourceUrl": "https://firstpass.ai/beta/#top",
+    "titleIndex": 275,
+    "descriptionIndex": 278,
+    "image": "signal",
+    "sections": [
+      {
+        "id": "demo-details",
+        "heading": {
+          "text": "Deliver exceptional patient experiences at scale",
+          "source": "beta-home",
+          "index": 274,
+          "tag": "TEXT"
+        },
+        "description": null,
+        "items": [
+          {
+            "text": "Acquire, schedule, verify, and onboard patients effortlessly.",
+            "source": "beta-home",
+            "index": 84,
+            "tag": "P"
+          },
+          {
+            "text": "Drive continuous communication and personalized interactions.",
+            "source": "beta-home",
+            "index": 90,
+            "tag": "P"
+          },
+          {
+            "text": "Improve collections, reduce friction, and streamline payments.",
+            "source": "beta-home",
+            "index": 99,
+            "tag": "P"
+          },
+          {
+            "text": "Measure satisfaction and strengthen patient loyalty.",
+            "source": "beta-home",
+            "index": 107,
+            "tag": "P"
+          },
+          {
+            "text": "Attract new patients, improve reputation, and maximize retention.",
+            "source": "beta-home",
+            "index": 113,
+            "tag": "P"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "path": "/security",
+    "kind": "publication",
+    "title": "Fits into the systems you already run.",
+    "description": "firstpass ai integrates seamlessly into existing healthcare ecosystems.",
+    "eyebrow": "Security",
+    "source": "beta-home",
+    "sourceUrl": "https://firstpass.ai/beta/#top",
+    "titleIndex": 169,
+    "descriptionIndex": 170,
+    "image": "signal",
+    "sections": [
+      {
+        "id": "readiness",
+        "heading": {
+          "text": "Enterprise ready",
+          "source": "beta-home",
+          "index": 171,
+          "tag": "H3"
+        },
+        "description": null,
+        "blocks": [
+          {
+            "text": "Multi-site support",
+            "source": "beta-home",
+            "index": 172,
+            "tag": "LI"
+          },
+          {
+            "text": "Centralized management",
+            "source": "beta-home",
+            "index": 173,
+            "tag": "LI"
+          },
+          {
+            "text": "Enterprise security",
+            "source": "beta-home",
+            "index": 174,
+            "tag": "LI"
+          },
+          {
+            "text": "Compliance frameworks",
+            "source": "beta-home",
+            "index": 175,
+            "tag": "LI"
+          },
+          {
+            "text": "Role-based access controls",
+            "source": "beta-home",
+            "index": 176,
+            "tag": "LI"
+          }
+        ]
+      },
+      {
+        "id": "connections",
+        "heading": {
+          "text": "Open & connected",
+          "source": "beta-home",
+          "index": 177,
+          "tag": "H3"
+        },
+        "description": null,
+        "blocks": [
+          {
+            "text": "EHR integration",
+            "source": "beta-home",
+            "index": 178,
+            "tag": "LI"
+          },
+          {
+            "text": "Practice management integration",
+            "source": "beta-home",
+            "index": 179,
+            "tag": "LI"
+          },
+          {
+            "text": "Communication channels",
+            "source": "beta-home",
+            "index": 180,
+            "tag": "LI"
+          },
+          {
+            "text": "Payment platforms",
+            "source": "beta-home",
+            "index": 181,
+            "tag": "LI"
+          },
+          {
+            "text": "Third-party applications",
+            "source": "beta-home",
+            "index": 182,
+            "tag": "LI"
+          }
+        ]
+      },
+      {
+        "id": "intelligence",
+        "heading": {
+          "text": "AI native",
+          "source": "beta-home",
+          "index": 183,
+          "tag": "H3"
+        },
+        "description": null,
+        "blocks": [
+          {
+            "text": "Intelligent automation",
+            "source": "beta-home",
+            "index": 184,
+            "tag": "LI"
+          },
+          {
+            "text": "Workflow orchestration",
+            "source": "beta-home",
+            "index": 185,
+            "tag": "LI"
+          },
+          {
+            "text": "Conversational AI",
+            "source": "beta-home",
+            "index": 186,
+            "tag": "LI"
+          },
+          {
+            "text": "Agent-based operations",
+            "source": "beta-home",
+            "index": 187,
+            "tag": "LI"
+          },
+          {
+            "text": "Continuous optimization",
+            "source": "beta-home",
+            "index": 188,
+            "tag": "LI"
+          }
+        ]
+      }
+    ]
+  }
+]
