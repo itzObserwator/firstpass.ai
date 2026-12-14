@@ -1,7 +1,8 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { trust, site } from '@/content/firstpass';
+import { trust } from '@/content/firstpass';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Reveal } from '@/components/animation/reveal';
 import { Icon, type IconName } from '@/components/shared/icon';
 
@@ -24,21 +25,31 @@ export function ConnectedPlatform() {
           </h2>
         </Reveal>
         <IntelligenceNetwork />
-        <div className="architecture-capabilities">
-          <Reveal className="architecture-caption">
-            <span>{site.name}</span>
+        <div className="architecture-capabilities readiness-section">
+          <Reveal className="architecture-caption readiness-heading">
             <h3>{trust.label}</h3>
           </Reveal>
-          <div className="trust-groups">
+          <div className="trust-groups readiness-cards">
             {trust.groups.map((group, index) => (
-              <Reveal delay={index * 0.1} key={group.title}>
-                <Icon name={groupIcons[index]} size={22} />
-                <h3>{group.title}</h3>
-                <ul>
-                  {group.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
+              <Reveal className="readiness-card" delay={index * 0.1} key={group.title}>
+                <div className="readiness-card-heading">
+                  <span className="readiness-icon" aria-hidden="true">
+                    <Icon name={groupIcons[index]} size={22} />
+                  </span>
+                  <h3>{group.title}</h3>
+                </div>
+                <p className="readiness-lead">{group.items[0]}</p>
+                <details
+                  className="readiness-details"
+                  onToggle={() => requestAnimationFrame(() => ScrollTrigger.refresh())}
+                >
+                  <summary aria-label={`${group.title} details`}>View details</summary>
+                  <ul>
+                    {group.items.slice(1).map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </details>
               </Reveal>
             ))}
           </div>

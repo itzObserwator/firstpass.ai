@@ -336,6 +336,7 @@ export default function IntelligenceNetwork() {
           </div>
         ))}
       </div>
+      <p className="intelligence-mobile-description">{trust.description}</p>
     </div>
   );
 }

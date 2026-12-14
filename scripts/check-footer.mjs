@@ -5,7 +5,9 @@ try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 1050 } });
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.goto('http://127.0.0.1:3000', { waitUntil: 'networkidle' });
+  await page.goto(process.env.PREVIEW_URL || 'http://127.0.0.1:3000', {
+    waitUntil: 'networkidle',
+  });
   const footer = page.locator('#contact');
   await expect(footer).toHaveAttribute('data-reveal-state', 'waiting');
   await footer.evaluate((el) =>
@@ -49,7 +51,7 @@ try {
     await expect(landscape).toHaveAttribute('data-reveal-state', 'waiting');
     assert.ok(
       (await terrain.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m42)) >
-        100,
+        (await terrain.evaluate((el) => el.clientHeight)) * 0.7,
       'Waves wait below the clipped frame',
     );
     // Jumping to the document end must PLAY the entrance, never seek to its end.
@@ -140,7 +142,7 @@ try {
   await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
   await expect(footer).toHaveAttribute('data-reveal-state', 'waiting');
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  for (const width of [390, 320]) {
+  for (const width of [390, 320, 768]) {
     await page.setViewportSize({ width, height: 900 });
     await footer.evaluate((el) => el.scrollIntoView({ behavior: 'instant', block: 'start' }));
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
@@ -157,6 +159,19 @@ try {
         .locator('.contact-reference-column')
         .getByRole('link', { name: 'Request a demo' }),
     ).toBeVisible();
+    await expect(footer.locator('.contact-reference-column:visible')).toHaveCount(1);
+    const footerLinks = footer.locator('.site-footer nav a');
+    for (const link of await footerLinks.all()) {
+      const box = await link.boundingBox();
+      assert.ok(box.height >= 44, 'Footer links retain mobile touch targets');
+    }
+    assert.equal(
+      await footer
+        .locator('.site-footer nav')
+        .evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').length),
+      2,
+      'Footer navigation has two aligned columns',
+    );
     await page.evaluate(() =>
       scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }),
     );
@@ -174,7 +189,7 @@ try {
       ) < 1,
       'Reduced motion shows the complete image without a transform',
     );
-    await page.screenshot({ path: `/tmp/firstpass-footer-${width}.png` });
+    await footer.screenshot({ path: `/tmp/firstpass-footer-${width}.png` });
   }
   assert.deepEqual(errors, []);
   console.log(

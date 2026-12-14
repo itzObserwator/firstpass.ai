@@ -19,12 +19,18 @@ const metricTitles = [
   journey.stages[1].tasks[0][0],
   agents.find(({ name }) => name === 'Experience Agent')!.subtitle,
 ];
-export function PatientJourney() {
+export function PatientJourney({
+  activeStage,
+  onStageChange,
+}: {
+  activeStage: string;
+  onStageChange: (stage: string) => void;
+}) {
   const root = useRef<HTMLElement>(null);
   useGSAP(
     () => {
       const media = gsap.matchMedia();
-      media.add('(prefers-reduced-motion: no-preference)', () => {
+      media.add('(min-width: 801px) and (prefers-reduced-motion: no-preference)', () => {
         const timeline = gsap.timeline({
           onUpdate: () =>
             root.current?.dispatchEvent(
@@ -79,15 +85,64 @@ export function PatientJourney() {
             0.3,
           );
       });
+      media.add('(max-width: 800px) and (prefers-reduced-motion: no-preference)', () => {
+        // Only the selected panel is laid out on mobile. Replay its layered
+        // entrance on selection rather than animating all three hidden panels.
+        const panel = root.current!.querySelector<HTMLElement>(
+          `.journey-tone-${activeStage}`,
+        )!;
+        const select = gsap.utils.selector(panel);
+        const timeline = gsap.timeline({
+          scrollTrigger: {
+            trigger: panel.querySelector('.journey-glass'),
+            start: 'top 90%',
+            toggleActions: 'play none none none',
+          },
+        });
+        timeline
+          .fromTo(
+            select('.journey-art-background'),
+            { y: 28, scale: 0.97, autoAlpha: 0 },
+            { y: 0, scale: 1, autoAlpha: 1, duration: 0.65, ease: 'power3.out' },
+            0.05,
+          )
+          .fromTo(
+            select('.journey-glass'),
+            { y: 55, autoAlpha: 0 },
+            { y: 0, autoAlpha: 1, duration: 0.8, ease: 'power3.out' },
+            0.15,
+          );
+        const bars = select(
+          '.journey-preparation-track > div, .journey-completion-rail > span',
+        );
+        if (bars.length)
+          timeline.fromTo(
+            bars,
+            {
+              scaleX: activeStage === '1' ? 0 : 1,
+              scaleY: activeStage === '0' ? 0 : 1,
+              transformOrigin: activeStage === '0' ? 'center bottom' : 'left center',
+            },
+            { scaleX: 1, scaleY: 1, duration: 0.75, stagger: 0.08, ease: 'power3.out' },
+            0.4,
+          );
+        if (activeStage === '2')
+          timeline.fromTo(
+            select('.journey-feedback-network'),
+            { scale: 0.9, autoAlpha: 0 },
+            { scale: 1, autoAlpha: 1, duration: 0.7, ease: 'power3.out' },
+            0.4,
+          );
+      });
       return () => media.revert();
     },
-    { scope: root },
+    { scope: root, dependencies: [activeStage], revertOnUpdate: true },
   );
   return (
     <section className="section journey-section journey-reference" id="journey" ref={root}>
       <div className="section-shell">
         <SectionHeading label={journey.label} title={journey.title} />
-        <Tabs.Root defaultValue="0" asChild>
+        <Tabs.Root value={activeStage} onValueChange={onStageChange} asChild>
           <div className="journey-grid">
             <Tabs.List
               className="compact-section-tabs journey-mobile-tabs"
@@ -121,9 +176,6 @@ export function PatientJourney() {
                       <div className="glass-card-heading">
                         <Icon name={icons[index]} size={18} />
                         <span>{metricTitles[index]}</span>
-                        <span className="ellipsis">
-                          <span aria-hidden="true">···</span>
-                        </span>
                       </div>
                       <JourneyMetrics stage={index} />
                       <span className="sample-label">Illustrative sample</span>

@@ -6,7 +6,7 @@ import * as THREE from 'three';
 
 export const HOSPITAL_MODEL = '/models/firstpass-hospital-v4.glb';
 /** The rendered architecture is the actual Blender export, not a second JS model. */
-export function HospitalBlenderAsset() {
+export function HospitalBlenderAsset({ compact = false }: { compact?: boolean }) {
   const gltf = useGLTF(HOSPITAL_MODEL, '/models/draco/');
   const { gl, invalidate } = useThree();
   const asset = useMemo(() => {
@@ -22,7 +22,7 @@ export function HospitalBlenderAsset() {
       const mats = Array.isArray(object.material) ? object.material : [object.material];
       object.castShadow = !mats.some((mat) => mat.transparent && mat.opacity < 0.5);
       object.receiveShadow = true;
-      if (object.name === 'WEB_Floor_Stone') {
+      if (!compact && object.name === 'WEB_Floor_Stone') {
         const floorGeometry = object.geometry.clone().applyMatrix4(object.matrixWorld);
         // Reflector's local plane is XY; reuse the Blender-authored floor geometry.
         floorGeometry.rotateX(Math.PI / 2);
@@ -32,7 +32,7 @@ export function HospitalBlenderAsset() {
       }
     });
     return result;
-  }, [gltf.scene]);
+  }, [gltf.scene, compact]);
   useEffect(() => {
     const host = gl.domElement.closest('.hospital-model') as HTMLElement;
     host.dataset.assetSource = 'blender-glb';

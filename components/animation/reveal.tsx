@@ -16,6 +16,7 @@ export function Reveal({
   delay?: number;
 }) {
   const reduced = useMotionPreference();
+  if (reduced) return <div className={className}>{children}</div>;
   return (
     <motion.div
       className={className}

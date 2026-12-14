@@ -18,7 +18,7 @@ class ModelBoundary extends Component<
     return this.state.failed ? null : this.props.children;
   }
 }
-export default function HospitalWalkModel() {
+export default function HospitalWalkModel({ compact = false }: { compact?: boolean }) {
   const [ready, setReady] = useState(false),
     [failed, setFailed] = useState(false);
   const onReady = useCallback(() => setReady(true), []);
@@ -29,6 +29,7 @@ export default function HospitalWalkModel() {
   return (
     <div
       className={`hospital-model ${ready ? 'is-ready' : ''}`}
+      data-render-quality={compact ? 'compact' : 'full'}
       data-model-mode={failed ? 'static' : ready ? 'model' : 'loading'}
       aria-hidden="true"
     >
@@ -37,13 +38,17 @@ export default function HospitalWalkModel() {
           <Canvas
             frameloop="demand"
             shadows
-            dpr={[1, 1.5]}
-            camera={{ position: [0, 1.65, 6], fov: 56, near: 0.08, far: 140 }}
-            gl={{ antialias: true, powerPreference: 'low-power', preserveDrawingBuffer: true }}
+            dpr={compact ? 1.25 : [1, 1.5]}
+            camera={{ position: [0, 1.65, 6], fov: compact ? 70 : 56, near: 0.08, far: 140 }}
+            gl={{
+              antialias: true,
+              powerPreference: 'low-power',
+              preserveDrawingBuffer: !compact,
+            }}
           >
             <Suspense fallback={null}>
-              <HospitalWalkScene onReady={onReady} onFailure={onFailure} />
-              <HospitalFinish />
+              <HospitalWalkScene compact={compact} onReady={onReady} onFailure={onFailure} />
+              {!compact && <HospitalFinish />}
             </Suspense>
           </Canvas>
         </ModelBoundary>

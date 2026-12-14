@@ -6,7 +6,9 @@ try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 1050 } });
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.goto('http://127.0.0.1:3000', { waitUntil: 'networkidle' });
+  await page.goto(process.env.PREVIEW_URL || 'http://127.0.0.1:3000', {
+    waitUntil: 'networkidle',
+  });
   const start = await page
     .locator('#capabilities')
     .evaluate((el) => el.parentElement.getBoundingClientRect().top + scrollY - 80);
@@ -42,7 +44,7 @@ try {
   );
   await page.mouse.move(60, 100);
   await page.screenshot({ path: '/tmp/firstpass-branch-cards-desktop.png' });
-  for (const width of [390, 320]) {
+  for (const width of [390, 320, 768]) {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.setViewportSize({ width, height: 900 });
     const tabs = page.getByRole('tablist', { name: 'Platform capabilities' });
@@ -52,10 +54,33 @@ try {
       await expect(active.locator('.pillar-copy h3')).toHaveText(pillars[index].title);
       await expect(active.locator('.branch-note p')).toHaveText(pillars[index].detail);
       await expect(active.locator('.pillar-metric-action')).toBeVisible();
+      await expect(active.locator('.pillar-float-card')).toHaveCSS('transform', 'none');
+      await expect(active.locator('.pillar-float-card')).toHaveCSS('rotate', 'none');
       assert.ok((await active.locator('.pillar-metric-action').boundingBox()).height >= 44);
+      const copy = await active.locator('.pillar-copy').boundingBox();
+      const mobileMetric = await active.locator('.pillar-float-card').boundingBox();
+      const mobileNote = await active.locator('.branch-note').boundingBox();
+      assert.ok(
+        copy.y + copy.height <= mobileMetric.y,
+        'Mobile copy stays clear of the floating metric',
+      );
+      assert.ok(
+        mobileMetric.y + mobileMetric.height < mobileNote.y,
+        'Mobile widgets have a clear gap',
+      );
+      assert.ok(
+        mobileNote.x > mobileMetric.x,
+        'Mobile keeps the desktop staggered composition',
+      );
     }
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-    await page.screenshot({ path: `/tmp/firstpass-branch-cards-${width}.png` });
+    await tabs.getByRole('tab').first().click();
+    const rail = await tabs.boundingBox();
+    assert.ok(rail.height < 75, 'Capability navigation stays in one compact row');
+    await expect(page.locator('.branch-image')).toBeVisible();
+    await page
+      .locator('#capabilities')
+      .screenshot({ path: `/tmp/firstpass-branch-cards-${width}.png` });
   }
   assert.deepEqual(errors, []);
   console.log(

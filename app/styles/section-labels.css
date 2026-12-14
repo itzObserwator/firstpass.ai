@@ -1,0 +1,36 @@
+/* Decorative section badges are omitted throughout the site.
+   Functional tabs, source attributions and illustrative-data labels remain readable. */
+.eyebrow,
+.workforce-eyebrow,
+.architecture-eyebrow,
+.architecture-caption > span,
+.ecosystem-eyebrow,
+.comparison-reference-eyebrow,
+.closing-reference-label,
+.essential-kicker,
+.essential-topic-label,
+.subpage-kicker {
+  display: none;
+}
+
+.section-heading .heading-row h2,
+.architecture-caption h3,
+.ecosystem-intro h2,
+.comparison-reference h2,
+.closing-reference-title,
+.essential-hero h1,
+.experience-page .essential-hero h1,
+.exp-heading h2,
+.story-report h3 {
+  margin-top: 0;
+}
+.story-spine h2 {
+  margin-top: 0;
+}
+/* A published speaker's role is source content, presented without a badge. */
+.story-speaker-kind {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  padding: 0;
+}

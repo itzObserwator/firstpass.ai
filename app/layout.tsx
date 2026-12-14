@@ -18,6 +18,15 @@ import './styles/site-pages.css';
 import './styles/live-content.css';
 import './styles/essential-pages.css';
 import './styles/page-experiences.css';
+import './styles/readability.css';
+import './styles/section-labels.css';
+import './styles/readiness-cards.css';
+import './styles/mobile-hospital-scroll.css';
+import './styles/mobile-journey-cards.css';
+import './styles/mobile-journey-handoff.css';
+import './styles/mobile-intelligence-network.css';
+import './styles/mobile-capabilities.css';
+import './styles/mobile-footer.css';
 
 export const metadata: Metadata = {
   title: 'firstpass ai — The Patient Experience Operating System™',

@@ -87,7 +87,7 @@ The hover stability check captures consecutive rendered frames during continuous
 - The private Sites project is declared in `.openai/hosting.json` and deploys `out/`.
 - The page remains `noindex` for private review. Change `app/layout.tsx` when the approved site should be indexed.
 - Demo scheduling opens the published production form at `https://firstpass.ai/#/request-demo`. This redesign does not collect personal data or simulate a submitted request.
-- All dark reference treatments have light equivalents. Reduced motion and mobile layouts avoid pinned scrolling; WebGL has a static fallback.
+- All dark reference treatments have light equivalents. Reduced motion avoids pinned scrolling; WebGL has a static fallback. The mobile hospital hero uses a sticky scroll walkthrough.
 
 The reference is a short video, so its original font, assets and animation keyframes cannot be recovered exactly. The implementation reconstructs the observed compositions and motion while retaining the original Firstpass content.
 
@@ -103,6 +103,10 @@ The user’s latest source selection is `https://firstpass.ai/beta/#top`. Fresh 
 
 Run `test:pages`, `test:coverage`, `test:page-design` and `test:experiences` against the preview. The last checks actual forward/reverse scroll behavior and all mobile selectors. Also run the required landing regressions `test:audit` and `test:footer`, `check:content`, `typecheck` and `build`. `PREVIEW_URL=http://127.0.0.1:3001` targets a local production export served with `npm run start -- -l 3001`. `scripts/capture-beta-source.mjs` refreshes the browser source snapshot; review the selected block references if the live page structure changes. Source matching checks transcription, not the factual validity of published claims.
 
-The landing-page hero currently uses a [patient-perspective 3D hospital walkthrough](docs/patient-walkthrough.md): reception → OPD consultation → diagnostics, with continuous desktop scroll travel and compact selectable views on mobile.
+The landing-page hero currently uses a [patient-perspective 3D hospital walkthrough](docs/patient-walkthrough.md): reception → OPD consultation → diagnostics, with continuous desktop and mobile scroll travel. Touch devices use a lighter renderer; reduced motion retains compact selectable still views.
 
 The hospital is authored procedurally in Blender. Its editable source is `assets/blender/firstpass-hospital-reference.blend`; `assets/blender/build_hospital_detailed.py -- --equipment-reference` regenerates both that source and the compressed V4 web GLB. See the walkthrough documentation for export and validation commands, [V3 research](docs/hospital-research-v3.md) for the architecture, and [reference equipment](docs/hospital-reference-equipment.md) for the current scanner recreation without humans. The scene contains 2,679 named source components, batched into 33 meshes for the website (8.36 MB compressed).
+
+## Readable typography
+
+The shared [readability layer](docs/typography-readability.md) applies 16px main copy, larger controls and attributions, stronger contrast and comfortable line spacing throughout the homepage and supporting pages. Run `npm run test:readability` against a running preview for measured sizes, contrast and responsive checks.

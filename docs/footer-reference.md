@@ -17,3 +17,9 @@ Validation: `node scripts/check-footer.mjs` checks scroll reveal/reset, linked d
 Image motion regression: the browser check inspects the actual computed transform before entry, during the timed entrance and after settling. It jumps straight to the bottom to reproduce the previously skipped entrance, confirms progress increases while scrollY is fixed, checks replay, and repeats at 390px. Desktop/mobile bottom alignment and reduced motion are retained.
 
 Mobile stability: the closing headline reserves the maximum height of its capsule expansion phases (including the current layout on resize). Without that reservation, its inline images changed the headline by a line during the footer entrance and shifted the scroll position by about 43px at 390px width. The footer regression checks both stable headline geometry and unchanged scrollY while the rocks settle.
+
+## Compact mobile footer
+
+At up to 800px, the contact section shows one demo action with its original supporting copy. The repeated Platform promotional column is omitted on mobile; Platform remains in footer navigation. The brand and navigation are separated by a clear rule, with eight existing links in a two-column grid and at least 44px touch targets. Copyright copy remains 14px. The bottom waves retain their entrance and physical page-bottom alignment in an 88px frame, reducing decorative empty space. The shared navigation layout also applies to supporting-page footers; desktop contact columns and layout are unchanged.
+
+`test:footer` checks the mobile contact action, two-column navigation, link touch targets and wave behavior at 320/390/768px, along with the existing desktop animation checks. Screenshots are `/tmp/firstpass-footer-{320,390,768}.png`.

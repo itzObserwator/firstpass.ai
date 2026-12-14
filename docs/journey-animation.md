@@ -14,7 +14,7 @@ The implementation reconstructs this sequence using Firstpass's existing wording
 - `components/sections/platform-reel.tsx`: existing five capability panels and branch scene, with staged introduction of copy and floating callouts after the background arrives.
 - `app/styles/journey.css`: scoped card design, surfaces, layering and responsive layouts.
 
-The bridge adds no scroll pin. Mobile uses stacked cards and the existing capability flow. Reduced motion disables reveals and the travelling surface. Media-query cleanup clears transient styles when preferences or screen sizes change.
+The bridge adds no scroll pin. Mobile uses one selectable journey card and one selectable capability panel, avoiding stacked demonstrations. Reduced motion disables reveals and the travelling surface. Media-query cleanup clears transient styles when preferences or screen sizes change.
 
 `npm run test:journey` checks the reveal, intermediate handoff positions, destination takeover, reversal, live reduced motion, responsive widths and clean hydration. `npm run test:smoke` checks the existing site interactions and scroll scenes. The production build and source-content verification remain required checks.
 
@@ -55,3 +55,21 @@ Every card now has an independent hover pose based on its own pointer coordinate
 The scroll reveal's GSAP transform normalization was writing inline `rotate: none` and `translate: none` on the white cards. That overrode the stylesheet's hover properties even though the pointer variables updated. Hover painting now explicitly restores the independent inline rotation and translation layer, while leaving the reveal's `transform` untouched. The immediate `.pillar-slide` parent also provides perspective, so each small card is projected in 3D. Active cards tilt up to 14° horizontally and 9° vertically with a small forward lift.
 
 The browser check now measures rendered corner positions for every small card. It requires unequal opposite edge lengths under hover, proving actual perspective projection rather than merely changing variables or translating a flat rectangle.
+
+## Mobile card entrance and tab replay
+
+The selected journey card now has its own mobile reveal, triggered when the foreground card reaches the viewport. Its background lifts into place before the glass card rises and fades in. Selecting Before care, During care or After care replays that panel, including the preparation bars, completion rail or feedback network. Only the selected panel is animated; inactive panels retain their normal resting styles. Headlines and source values remain readable without animated counters. Reduced motion and JavaScript-disabled views retain static content. Media-query cleanup clears animation styles on resize or preference changes.
+
+`test:journey` covers mobile tab replay and chart completion at 320/390/768px, touch entry, keyboard selection, live reduced motion and desktop handoff/reversal. The required `test:audit` checks the compact mobile layout and controls.
+
+## Mobile travelling card and portrait handoff
+
+Normal-motion mobile now also supports the full background transition, rather than only the card entrance. The selected panel supplies the origin rectangle and artwork. As its foreground metrics scroll away, a fixed copy of the background travels toward a mobile resting card before the capabilities tabs. During the second half of the travel it crossfades into the same blurred human portrait used by the desktop destination. The resting copy takes over at the measured rectangle; reverse scrolling restores the travelling plate and then the original card. All three journey tabs remain available without stacking panels or adding a scroll pin.
+
+The mobile destination is progressively enhanced and is omitted from reduced-motion and JavaScript-disabled layouts. It adds at most 472px of normal-motion page space; reduced-motion page-length budgets remain unchanged. `test:journey` now checks intermediate on-screen rectangles, foreground scroll departure, portrait crossfade, destination alignment, native forward/reverse touch gestures, return to the original card and reduced-motion cleanup at 320/390/768px. Screenshots: `/tmp/firstpass-mobile-handoff-midpoint.png` and `/tmp/firstpass-mobile-handoff-arrived.png`.
+
+## Mobile card spacing
+
+The mobile metric panels now sit inside one shallow backing frame rather than protruding from a tall overlapping plate. The During care artwork is 360px tall, with a 32px reveal above its inset glass card, reduced chart spacing and a compact two-column secondary metric row. The unused ellipsis and duplicate check icon are hidden on mobile. Before/After care retain their sourced metrics in 450px/400px frames. Category text aligns beside the stage heading when space permits, and wraps on narrow phones. Desktop styling and the existing portrait handoff are retained.
+
+Local geometry inspection at 320/390/768px found all three mobile cards fit in both dimensions; the 390px screenshots are `/tmp/firstpass-mobile-clean-{0,1,2}.png`. Build, `test:journey` and `test:audit` verify the production export and interactions. The broader `test:journey-metrics` also exposed existing desktop card overflow at 1440px, outside this mobile-only stylesheet; it is not reported as passing.

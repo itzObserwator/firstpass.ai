@@ -30,11 +30,13 @@ function NatureCapsule({ second = false }: { second?: boolean }) {
     >
       <img
         src={
-          second ? '/images/blue-foliage-signal.webp' : '/images/integration-landscape-v1.webp'
+          second
+            ? '/images/closing-happy-couple-v1.webp'
+            : '/images/closing-human-blue-blur-v3.webp'
         }
         alt=""
-        width={second ? 1024 : 2172}
-        height={second ? 1024 : 724}
+        width={1200}
+        height={400}
         loading="lazy"
       />
     </span>

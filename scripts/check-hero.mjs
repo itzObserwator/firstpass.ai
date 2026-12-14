@@ -108,46 +108,159 @@ try {
   });
   mobile.on('pageerror', (e) => errors.push(e.message));
   await mobile.goto(origin, { waitUntil: 'networkidle' });
-  await expect(mobile.locator('.hospital-hero canvas')).toHaveCount(0);
+  const mobileHero = mobile.locator('.hospital-hero');
+  const mobileModel = mobile.locator('.hospital-model');
+  await expect(mobileModel).toHaveAttribute('data-model-mode', 'model', { timeout: 60000 });
+  await expect(mobileModel).toHaveAttribute('data-asset-source', 'blender-glb');
+  assert.ok(
+    mobileModels.some((url) => url.endsWith('firstpass-hospital-v4.glb')),
+    'Phones load the real model',
+  );
+  await expect(mobileHero.locator('canvas')).toHaveCount(1);
+  const mobileTravel = await mobileHero.evaluate(
+    (el) => el.offsetHeight - el.querySelector('.hospital-stage').offsetHeight,
+  );
+  assert.ok(mobileTravel >= 1200, 'Touch hero has a continuous scroll runway');
+  assert.equal(
+    await mobile.locator('.hospital-stage').evaluate((el) => getComputedStyle(el).position),
+    'sticky',
+  );
+  const mobileSeek = async (progress) => {
+    await mobile.evaluate(
+      (y) => scrollTo({ top: y, behavior: 'instant' }),
+      mobileTravel * progress,
+    );
+    await expect
+      .poll(
+        async () =>
+          Math.abs(Number(await mobileModel.getAttribute('data-progress')) - progress),
+        { timeout: 15000 },
+      )
+      .toBeLessThan(0.006);
+  };
   const tabs = mobile.getByRole('tablist', { name: 'Explore the patient journey' });
   await tabs.getByRole('tab', { name: /OPD/ }).click();
-  await expect(mobile.locator('.hospital-hero')).toHaveAttribute('data-stop', 'opd');
-  await expect(mobile.locator('.hospital-fallback')).toHaveAttribute(
+  await expect(mobileHero).toHaveAttribute('data-stop', 'opd');
+  await expect
+    .poll(async () => Number(await mobileModel.getAttribute('data-camera-z')), {
+      timeout: 15000,
+    })
+    .toBeLessThan(-7.5);
+  await mobile.getByRole('tab', { name: /OPD/ }).press('ArrowRight');
+  await expect(mobile.getByRole('tab', { name: /Diagnostics/ })).toBeFocused();
+  await expect(mobileHero).toHaveAttribute('data-stop', 'diagnostics');
+  await expect
+    .poll(async () => Number(await mobileModel.getAttribute('data-camera-z')), {
+      timeout: 15000,
+    })
+    .toBeLessThan(-18);
+  await expect(mobile.locator('.hospital-opening')).toHaveCSS('opacity', '0');
+  await expect(mobile.locator('.hospital-caption')).toHaveCSS('visibility', 'visible');
+  const clearance = await mobile.evaluate(
+    () =>
+      document.querySelector('.hospital-caption').getBoundingClientRect().bottom <
+      document.querySelector('.hospital-stops').getBoundingClientRect().top,
+  );
+  assert.ok(clearance, 'Mobile caption stays clear of touch controls');
+  await mobile.screenshot({ path: '/tmp/firstpass-patient-mobile.png' });
+  await mobileSeek(0);
+  const client = await touch.newCDPSession(mobile);
+  await client.send('Input.synthesizeScrollGesture', {
+    x: 195,
+    y: 420,
+    yDistance: -600,
+    speed: 650,
+    gestureSourceType: 'touch',
+  });
+  await expect
+    .poll(async () => Number(await mobileHero.getAttribute('data-walk-progress')), {
+      timeout: 15000,
+    })
+    .toBeGreaterThan(0.25);
+  await expect
+    .poll(async () => Number(await mobileModel.getAttribute('data-camera-z')), {
+      timeout: 15000,
+    })
+    .toBeLessThan(0);
+  await client.send('Input.synthesizeScrollGesture', {
+    x: 195,
+    y: 420,
+    yDistance: 600,
+    speed: 650,
+    gestureSourceType: 'touch',
+  });
+  await expect
+    .poll(async () => Number(await mobileModel.getAttribute('data-camera-z')), {
+      timeout: 15000,
+    })
+    .toBeGreaterThan(5.8);
+  for (const viewport of [
+    { width: 320, height: 740 },
+    { width: 768, height: 1024 },
+    { width: 844, height: 390 },
+  ]) {
+    await mobile.setViewportSize(viewport);
+    await mobile.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+    await expect(mobileModel).toHaveAttribute('data-model-mode', 'model');
+    assert.ok(
+      await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
+      'Phone/tablet/orientation fits',
+    );
+    const distance = await mobileHero.evaluate(
+      (el) => el.offsetHeight - el.querySelector('.hospital-stage').offsetHeight,
+    );
+    await mobile.evaluate((y) => scrollTo({ top: y, behavior: 'instant' }), distance * 0.94);
+    await expect
+      .poll(async () => Number(await mobileModel.getAttribute('data-camera-z')), {
+        timeout: 15000,
+      })
+      .toBeLessThan(-18);
+  }
+  await touch.close();
+  const reducedTouch = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+    isMobile: true,
+    reducedMotion: 'reduce',
+  });
+  const reducedMobile = await reducedTouch.newPage();
+  const reducedRequests = [];
+  reducedMobile.on('request', (request) => {
+    if (request.url().includes('/models/')) reducedRequests.push(request.url());
+  });
+  await reducedMobile.goto(origin, { waitUntil: 'networkidle' });
+  await expect(reducedMobile.locator('.hospital-hero canvas')).toHaveCount(0);
+  await expect(reducedMobile.locator('.hospital-hero')).toHaveAttribute(
+    'data-hero-state',
+    'static',
+  );
+  assert.deepEqual(reducedRequests, [], 'Reduced-motion touch does not download models');
+  await reducedMobile.getByRole('tab', { name: /OPD/ }).click();
+  await expect(reducedMobile.locator('.hospital-fallback')).toHaveAttribute(
     'src',
     '/images/patient-opd.webp',
   );
-  await mobile.getByRole('tab', { name: /OPD/ }).press('ArrowRight');
-  await expect(mobile.getByRole('tab', { name: /Diagnostics/ })).toBeFocused();
-  await expect(mobile.locator('.hospital-hero')).toHaveAttribute('data-stop', 'diagnostics');
-  await expect
-    .poll(() =>
-      mobile
-        .locator('.hospital-fallback')
-        .evaluate((img) => img.complete && img.naturalWidth === 1440),
-    )
-    .toBe(true);
-  const mobileText = await mobile.evaluate(() => {
-    const opening = document.querySelector('.hospital-opening').getBoundingClientRect();
-    const chapter = document.querySelector('.hospital-caption').getBoundingClientRect();
-    const controls = document.querySelector('.hospital-stops').getBoundingClientRect();
-    return {
-      openingBottom: opening.bottom,
-      chapterTop: chapter.top,
-      chapterBottom: chapter.bottom,
-      controlsTop: controls.top,
+  await reducedTouch.close();
+  const noWebgl = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+    isMobile: true,
+  });
+  await noWebgl.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type, ...args) {
+      return type === 'webgl2' || type === 'webgl' ? null : original.call(this, type, ...args);
     };
   });
-  assert.ok(
-    mobileText.openingBottom < mobileText.chapterTop,
-    'Mobile introduction and chapter never overlap',
+  const fallback = await noWebgl.newPage();
+  await fallback.goto(origin, { waitUntil: 'networkidle' });
+  await expect(fallback.locator('.hospital-hero canvas')).toHaveCount(0);
+  await fallback.getByRole('tab', { name: /Diagnostics/ }).click();
+  await expect(fallback.locator('.hospital-fallback')).toHaveAttribute(
+    'src',
+    '/images/patient-diagnostics.webp',
   );
-  assert.ok(
-    mobileText.chapterBottom < mobileText.controlsTop,
-    'Chapter remains clear of journey controls',
-  );
-  await mobile.screenshot({ path: '/tmp/firstpass-patient-mobile.png' });
-  assert.deepEqual(mobileModels, [], 'Compact mobile views do not download the 3D asset');
-  await touch.close();
+  await noWebgl.close();
   const nojs = await browser.newContext({
     javaScriptEnabled: false,
     viewport: { width: 390, height: 844 },
@@ -163,7 +276,7 @@ try {
   await nojs.close();
   assert.deepEqual(errors, []);
   console.log(
-    'Passed: detailed hospital model, reception → OPD → diagnostics camera travel, direct journey-card handoff, no extra hero stages, reverse scrolling, five widths, touch/keyboard controls, reduced motion and no-JavaScript fallback.',
+    'Passed: detailed hospital model, reception → OPD → diagnostics camera travel, direct journey-card handoff, no extra hero stages, reverse scrolling, five widths, actual forward/reverse touch gestures, responsive mobile 3D and orientation changes, room/keyboard controls, reduced-motion/no-WebGL/no-JavaScript fallbacks.',
   );
 } finally {
   await browser.close();

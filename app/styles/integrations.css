@@ -1,4 +1,4 @@
-/* Synex reference, 23–26s: compact heading, moving marks, fixed nature capsule. */
+/* Synex reference, 23–26s: compact heading, moving marks, human motion-blur brand capsule. */
 .ecosystem-section {
   padding: 112px 0 180px;
   background: #fcfcfc;
@@ -184,7 +184,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 45%;
+  object-position: 35% 35%;
   opacity: var(--active);
 }
 .ecosystem-orbit-mark {
@@ -209,7 +209,7 @@
   letter-spacing: -0.045em;
   color: #fff;
   white-space: nowrap;
-  text-shadow: 0 1px 7px #18291d80;
+  text-shadow: 0 1px 7px #22164f70;
   opacity: var(--active);
 }
 .ecosystem-orbit-brand img {
@@ -252,12 +252,12 @@
 }
 @media (max-width: 760px) {
   .ecosystem-orbit-brand {
-    font-size: 18px;
+    font-size: 20px;
     gap: 6px;
   }
   .ecosystem-orbit-brand img {
-    width: 13px;
-    height: 18px;
+    width: 15px;
+    height: 20px;
   }
   .ecosystem-orbit-mark {
     font-size: 9px;

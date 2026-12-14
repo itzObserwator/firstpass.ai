@@ -28,7 +28,8 @@
     "test:branch-cards": "node scripts/check-branch-cards.mjs",
     "test:coverage": "node scripts/check-live-coverage.mjs",
     "test:page-design": "node scripts/check-page-design.mjs",
-    "test:experiences": "node scripts/check-page-experiences.mjs"
+    "test:experiences": "node scripts/check-page-experiences.mjs",
+    "test:readability": "node scripts/check-readability.mjs"
   },
   "keywords": [],
   "author": "",

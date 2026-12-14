@@ -42,7 +42,7 @@ With the preview running, `npm run capture:hospital` refreshes the three 1440 ×
 - `components/sections/hero.tsx`: progress, captions, accessible stop controls and progressive enhancement.
 - `components/visuals/hospital-blender-asset.tsx`: GLB loading, local Draco path, shadow flags and reuse of the exported floor geometry with a live reflection material.
 - `components/visuals/hospital-walk-scene.tsx`: eye-level patient route, existing daylight rig. Coordinates stay at 1.65m height. Forward scroll enters reception, turns into OPD, returns to the corridor and enters diagnostics; reverse scroll retraces the route.
-- `components/visuals/hospital-walk-model.tsx`: desktop-only demand-rendered canvas, Suspense loading and error boundary. The still image remains available during loading or rendering failure.
+- `components/visuals/hospital-walk-model.tsx`: responsive demand-rendered canvas, Suspense loading and error boundary. The still image remains available during loading or rendering failure.
 - `components/visuals/hospital-finish.tsx`: desktop contact/crease shading (GTAO), excluding transparent glazing from its depth pass.
 - `app/styles/hospital-walkthrough.css`: CSS-sticky viewport, typography and compact responsive views.
 - `public/images/patient-{reception,opd,diagnostics}.webp`: current Blender model captures.
@@ -53,12 +53,14 @@ The earlier JavaScript architecture/material/detail files remain as unused sourc
 
 ## Mobile and static fallback
 
-At <=800px and for reduced motion, three keyboard-operable tabs switch between compact still views. Touch/mobile views do not request the GLB or its decoder. Without JavaScript, reception and readable copy remain while inactive controls are hidden. WebGL and context errors retain the matching static view. The three journey cards follow the hero directly in every mode.
+Normal-motion phones and tablets use the actual GLB with a CSS-sticky, 300svh hero. Native touch scrolling drives the same forward/reverse camera route as desktop; the room tabs scroll to their corresponding stops. Resize and orientation changes recalculate travel from the stage height. The compact renderer uses DPR 1.25, a wider camera field of view, the authored floor instead of a live reflection, a smaller directional shadow map, and no GTAO or spotlight shadow maps.
+
+Reduced motion retains the compact selectable still views and does not request the model or decoder. Without JavaScript, reception and readable copy remain while inactive controls are hidden. Missing WebGL and context errors retain the matching static view. The three journey cards follow the hero directly in every mode.
 
 ## Validation
 
 - `npm run test:hospital-asset`: editable Blender header, exporter provenance, single hospital scene, material batch budget, triangle count, embedded maps, compressed size and local decoder files.
-- `npm run test:hero`: actual GLB and self-hosted WASM load, three camera stops, reverse travel, activity state, direct diagnostics-to-journey handoff, no extra stages, five widths, touch/keyboard selection, no model downloads on mobile, reduced motion and no-JavaScript fallback.
+- `npm run test:hero`: actual GLB and self-hosted WASM load, three camera stops, reverse travel, activity state, direct diagnostics-to-journey handoff, no extra stages, five widths, actual forward/reverse touch gestures, keyboard stop selection, phone/tablet/landscape resizing, reduced-motion model-download avoidance, and missing-WebGL/no-JavaScript fallbacks.
 - `npm run test:audit`, `npm run typecheck`, `npm run build`: surrounding site guardrails and static production export.
 
 These checks do not certify performance on physical low-end devices or accessibility compliance.

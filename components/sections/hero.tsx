@@ -39,7 +39,8 @@ const stops = [
 export function Hero() {
   const root = useRef<HTMLElement>(null);
   const [stage, setStage] = useState(0),
-    [enabled, setEnabled] = useState(false);
+    [enabled, setEnabled] = useState(false),
+    [compact, setCompact] = useState(false);
   const stageRef = useRef(0);
   const reduced = useMotionPreference();
   const publish = useCallback((progress: number) => {
@@ -55,10 +56,11 @@ export function Hero() {
     }
   }, []);
   useEffect(() => {
-    const media = window.matchMedia('(min-width:801px) and (hover:hover) and (pointer:fine)');
+    const media = window.matchMedia('(max-width:800px), (pointer:coarse)');
     const update = () => {
+      setCompact(media.matches);
       let supported = false;
-      if (media.matches && !reduced) {
+      if (!reduced && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         try {
           const c = document.createElement('canvas'),
             context = c.getContext('webgl2');
@@ -79,11 +81,24 @@ export function Hero() {
       const el = root.current!;
       el.dataset.heroState = reduced ? 'static' : 'ready';
       const media = gsap.matchMedia();
-      media.add('(min-width:801px) and (prefers-reduced-motion:no-preference)', () => {
+      media.add('(prefers-reduced-motion:no-preference)', () => {
+        const distance = () =>
+          Math.max(
+            1,
+            el.offsetHeight - el.querySelector<HTMLElement>('.hospital-stage')!.offsetHeight,
+          );
+        const offset = (fraction: number, desktop: number) =>
+          `top -${compact ? distance() * fraction : desktop}px`;
         gsap.to('.hospital-opening', {
           opacity: 0,
           ease: 'none',
-          scrollTrigger: { trigger: el, start: 'top top', end: 'top -220px', scrub: 0.4 },
+          scrollTrigger: {
+            trigger: el,
+            start: 'top top',
+            end: () => offset(0.07, 220),
+            invalidateOnRefresh: true,
+            scrub: 0.4,
+          },
         });
         gsap.fromTo(
           '.hospital-caption',
@@ -91,13 +106,20 @@ export function Hero() {
           {
             autoAlpha: 1,
             ease: 'none',
-            scrollTrigger: { trigger: el, start: 'top -240px', end: 'top -420px', scrub: 0.4 },
+            scrollTrigger: {
+              trigger: el,
+              start: () => offset(0.075, 240),
+              end: () => offset(0.115, 420),
+              scrub: 0.4,
+              invalidateOnRefresh: true,
+            },
           },
         );
         const trigger = ScrollTrigger.create({
           trigger: el,
           start: 'top top',
-          end: 'bottom bottom',
+          end: () => `+=${distance()}`,
+          invalidateOnRefresh: true,
           onUpdate: (self) => publish(self.progress),
           onRefresh: (self) => publish(self.progress),
         });
@@ -105,16 +127,17 @@ export function Hero() {
       });
       return () => media.revert();
     },
-    { scope: root, dependencies: [reduced, publish], revertOnUpdate: true },
+    { scope: root, dependencies: [reduced, compact, publish], revertOnUpdate: true },
   );
   const choose = (index: number) => {
-    if (window.matchMedia('(min-width:801px)').matches && !reduced) {
+    if (!reduced) {
       const el = root.current!;
       window.scrollTo({
         top:
           window.scrollY +
           el.getBoundingClientRect().top +
-          (el.offsetHeight - window.innerHeight) * stops[index].progress,
+          (el.offsetHeight - el.querySelector<HTMLElement>('.hospital-stage')!.offsetHeight) *
+            stops[index].progress,
         behavior: 'smooth',
       });
     } else publish(stops[index].progress);
@@ -137,6 +160,8 @@ export function Hero() {
       ref={root}
       aria-labelledby="hero-title"
       data-walk-progress="0"
+      data-scroll-mode={reduced ? 'static' : 'animated'}
+      data-compact={compact}
       data-stop={current.image}
     >
       <noscript>
@@ -152,7 +177,7 @@ export function Hero() {
             height={960}
             fetchPriority="high"
           />
-          {enabled && <HospitalWalkModel />}
+          {enabled && <HospitalWalkModel compact={compact} />}
         </div>
         <div className="hospital-opening">
           <h1 id="hero-title" aria-label={site.hero.title}>

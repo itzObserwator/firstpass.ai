@@ -18,7 +18,7 @@ const poses: { p: number; at: V3; look: V3 }[] = [
   { p: 1, at: [-3.7, 1.65, -18.5], look: [-4.3, 1.4, -21.8] },
 ];
 /** Broad window light casts local shadows inside the roofed rooms. */
-function WindowDaylight() {
+function WindowDaylight({ compact }: { compact: boolean }) {
   const bays = useMemo(
     () =>
       (
@@ -46,7 +46,7 @@ function WindowDaylight() {
         penumbra={0.8}
         distance={18}
         decay={2}
-        castShadow
+        castShadow={!compact}
         shadow-mapSize={[1024, 1024]}
         shadow-bias={-0.0002}
         shadow-normalBias={0.018}
@@ -56,9 +56,11 @@ function WindowDaylight() {
   ));
 }
 export default function HospitalWalkScene({
+  compact = false,
   onReady,
   onFailure,
 }: {
+  compact?: boolean;
   onReady: () => void;
   onFailure: () => void;
 }) {
@@ -85,6 +87,11 @@ export default function HospitalWalkScene({
     };
   }, [gl, invalidate, onFailure]);
   useFrame((_, delta) => {
+    if (first.current) {
+      const root = gl.domElement.closest('.hero-section') as HTMLElement;
+      target.current = Number(root.dataset.walkProgress || 0);
+      current.current = target.current;
+    }
     current.current = THREE.MathUtils.damp(
       current.current,
       target.current,
@@ -125,12 +132,12 @@ export default function HospitalWalkScene({
         intensity={2.1}
         color="#fff6ea"
         castShadow
-        shadow-mapSize={[2048, 2048]}
+        shadow-mapSize={compact ? [1024, 1024] : [2048, 2048]}
         shadow-normalBias={0.025}
       >
         <orthographicCamera attach="shadow-camera" args={[-22, 22, 20, -20, 0.1, 80]} />
       </directionalLight>
-      <WindowDaylight />
+      <WindowDaylight compact={compact} />
       {[2, -6, -14, -22].map((z) => (
         <pointLight
           key={z}
@@ -167,7 +174,7 @@ export default function HospitalWalkScene({
         />
         <Lightformer form="rect" intensity={0.8} position={[-5, 4, 3]} scale={[7, 8, 1]} />
       </Environment>
-      <HospitalBlenderAsset />
+      <HospitalBlenderAsset compact={compact} />
     </>
   );
 }

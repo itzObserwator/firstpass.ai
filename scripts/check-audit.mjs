@@ -59,7 +59,7 @@ try {
   assert.ok(measurement.journey < 1000, 'Mobile journey is compact');
   assert.ok(measurement.capabilities < 1000, 'Capabilities do not stack five panels');
   assert.ok(measurement.documentHeight < 7500, 'Do not return to the 10,617px mobile stack');
-  assert.equal(measurement.webglCanvases, 0, 'Touch/reduced motion uses still artwork');
+  assert.equal(measurement.webglCanvases, 0, 'Reduced-motion mobile uses still artwork');
   fs.writeFileSync(
     '/tmp/firstpass-audit-mobile-after.json',
     JSON.stringify(measurement, null, 2),

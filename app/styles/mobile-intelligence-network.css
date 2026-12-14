@@ -1,0 +1,106 @@
+.intelligence-mobile-description {
+  display: none;
+}
+@media (max-width: 800px) {
+  .intelligence-architecture {
+    margin-top: 52px;
+    aspect-ratio: auto;
+  }
+  .intelligence-architecture .intelligence-diagram {
+    display: block;
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1000 / 420;
+    padding: 0;
+  }
+  .intelligence-architecture .intelligence-connections {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .intelligence-architecture .intelligence-grid {
+    display: block;
+    inset: -12px 0 35px;
+  }
+  .intelligence-architecture .intelligence-spoke {
+    stroke: #837493;
+    stroke-width: 1.1;
+    opacity: 0.85;
+    vector-effect: non-scaling-stroke;
+  }
+  .intelligence-architecture .intelligence-frame,
+  .intelligence-architecture .intelligence-depth-link {
+    stroke: #a299b7;
+    stroke-width: 0.8;
+    opacity: 0.6;
+    vector-effect: non-scaling-stroke;
+  }
+  .intelligence-architecture .intelligence-brackets {
+    stroke: #8c7caa;
+    stroke-width: 1;
+    opacity: 0.8;
+    vector-effect: non-scaling-stroke;
+  }
+  .intelligence-architecture .intelligence-core-label {
+    position: absolute;
+    left: 53%;
+    top: 50%;
+    width: 120px;
+    transform: translate(-50%, -50%);
+    margin: 0;
+  }
+  .intelligence-architecture .intelligence-core-label > span {
+    position: absolute;
+    inset: auto 0 22px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.4;
+    color: #51455f;
+  }
+  .intelligence-architecture .intelligence-core-label p,
+  .intelligence-architecture .intelligence-label small {
+    display: none;
+  }
+  .intelligence-architecture .intelligence-label {
+    position: absolute;
+    width: 104px;
+    max-width: 104px;
+    margin: 12px 0 0 -20px;
+    text-align: left;
+    transform: none;
+  }
+  .intelligence-architecture .intelligence-label span {
+    max-width: none;
+    font-size: 14px;
+    line-height: 1.4;
+    color: #51455f;
+    text-shadow: 0 1px 3px #fff;
+  }
+  .intelligence-architecture .intelligence-label-0 {
+    width: 80px;
+  }
+  .intelligence-architecture .intelligence-label-1 {
+    margin-left: -35px;
+  }
+  .intelligence-architecture .intelligence-label-2 {
+    margin-top: -44px;
+    margin-left: -100px;
+    text-align: right;
+  }
+  .intelligence-architecture .intelligence-label-3 {
+    margin-left: -100px;
+    text-align: right;
+  }
+  .intelligence-mobile-description {
+    display: block;
+    margin: 58px auto 0;
+    max-width: 440px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #51455f;
+    text-align: center;
+  }
+}

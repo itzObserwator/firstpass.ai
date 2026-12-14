@@ -12,7 +12,7 @@ const orbitItems = [
   ...trust.integrations.slice(4),
 ];
 
-/** Each badge expands into the photographic brand capsule as it crosses the center. */
+/** Each badge expands into the human motion-blur brand capsule at the center. */
 export function Integrations() {
   const root = useRef<HTMLElement>(null);
   const reduced = useMotionPreference();
@@ -65,9 +65,9 @@ export function Integrations() {
         );
         const step = turn + gsap.parseEase('power3.inOut')(fraction);
         const spacing = mobile ? width * 0.08 : width * 0.082;
-        const expansion = mobile ? 67 : 170;
-        const capsuleWidth = mobile ? 170 : 340;
-        const capsuleHeight = mobile ? 58 : 90;
+        const expansion = mobile ? 84 : 170;
+        const capsuleWidth = mobile ? 196 : 340;
+        const capsuleHeight = mobile ? 66 : 90;
         items.forEach((item, index) => {
           const slot = ((index - 4 - step + items.length * 100 + 4.5) % items.length) - 4.5;
           const distance = Math.abs(slot);
@@ -177,10 +177,10 @@ export function Integrations() {
                   <div className="ecosystem-orbit-visual" aria-hidden="true">
                     <img
                       className="ecosystem-orbit-photo"
-                      src="/images/integration-landscape-v1.webp"
+                      src="/images/integration-human-blur-v2.webp"
                       alt=""
-                      width="1024"
-                      height="341"
+                      width="1800"
+                      height="600"
                       loading="lazy"
                     />
                     <span className="ecosystem-orbit-mark">

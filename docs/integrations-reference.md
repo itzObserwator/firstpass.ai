@@ -18,3 +18,11 @@ Exact prompt:
 ## Verification
 
 `node scripts/check-integrations.mjs` checks source content, actual movement and contraction of the outgoing item, movement and expansion of the incoming item, two-item crossfade during the exchange, full incoming capsule width, resting positions, entrance reversal, reduced motion, mobile overflow, and browser errors. Mid-exchange and resting screenshots are saved under `/tmp/firstpass-integrations-exchange.png` and `/tmp/firstpass-integrations-desktop.png`.
+
+## Human motion-blur capsule
+
+The expanded Firstpass capsule now uses `public/images/integration-human-blur-v1.webp`: an anonymous walking human with photographic motion trails in Firstpass violet, lavender and periwinkle. The generated background replaces the nature photograph for this capsule only. The white mark and `firstpass ai` remain separate HTML/SVG layers, so the existing text stays crisp throughout the carousel expansion. The provider names, capsule dimensions and motion are unchanged. The image is decorative, not a customer or patient endorsement. The original landscape asset remains available for other existing compositions.
+
+The current capsule uses `integration-human-blur-v2.webp`: a front-facing anonymous white adult portrait with a horizontal eye-level blur band, violet edge lighting and lavender trails. It follows the subsequent portrait reference; the live white Firstpass mark/text remain overlaid separately. The earlier walking-human background is retained as a prior asset.
+
+The mobile center capsule is now 196 × 66px (previously 170 × 58px), with 20px brand text and a 15 × 20px mark. Adjacent badges move farther outward during expansion to keep the larger capsule clear. Desktop dimensions remain 340 × 90px.

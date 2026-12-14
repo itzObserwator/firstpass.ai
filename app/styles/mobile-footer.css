@@ -1,0 +1,105 @@
+@media (max-width: 800px) {
+  .contact-reference .contact-reference-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 28px 0 24px;
+  }
+  .contact-reference .contact-reference-intro {
+    grid-column: auto;
+    padding-bottom: 4px;
+  }
+  .contact-reference .contact-reference-intro h2 {
+    max-width: none;
+    font-size: 30px;
+    line-height: 1.12;
+  }
+  .contact-reference .contact-reference-intro p {
+    margin-top: 12px;
+    max-width: 30ch;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .contact-reference .contact-reference-column {
+    align-items: stretch;
+    padding: 14px 0 0;
+    border: 0;
+    border-top: 1px solid #e3deec;
+  }
+  .contact-reference .contact-reference-column h3 {
+    display: none;
+  }
+  .contact-reference .contact-reference-column p {
+    margin: 6px 0 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #625573;
+  }
+  .contact-reference .contact-reference-column a {
+    order: -1;
+    justify-content: space-between;
+    min-height: 44px;
+    margin: 0;
+    padding: 8px 0;
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .contact-reference .contact-reference-column:nth-child(2) {
+    padding-top: 0;
+    border: 0;
+  }
+  .contact-reference .contact-reference-column:nth-child(2) a {
+    padding: 12px 16px;
+    border-radius: 28px;
+    background: #5145ed;
+    color: #fff;
+  }
+  .contact-reference .contact-reference-column:nth-child(2) a span {
+    background: #fff;
+    color: #5145ed;
+  }
+  .contact-reference .contact-reference-column:nth-child(3) {
+    display: none;
+  }
+  .site-footer > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+  .contact-reference .site-footer,
+  .essential-footer .site-footer {
+    padding: 22px 0 18px;
+    border-top: 1px solid #e3deec;
+  }
+  .site-footer nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 0 20px;
+    justify-content: start;
+  }
+  .site-footer nav a,
+  .closing-reference .site-footer nav a {
+    justify-content: flex-start;
+    min-height: 44px;
+    padding: 9px 0;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .site-footer > p,
+  .contact-reference .site-footer > p {
+    margin-top: 14px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #625b71;
+  }
+  .contact-reference .contact-reference-landscape {
+    width: 100vw;
+    margin-left: calc((100% - 100vw) / 2);
+    height: 88px;
+  }
+  .essential-footer .essential-footer-waves {
+    height: 88px;
+    margin-top: 0;
+  }
+}
