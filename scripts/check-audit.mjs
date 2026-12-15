@@ -24,14 +24,14 @@ try {
     await expect(page.locator('.journey-column:visible')).toHaveCount(1);
     await expect(page.locator('.journey-column:visible h3')).toHaveText(stage.title);
     await expect(
-      page.locator('.journey-column:visible .journey-metric-card .sample-label'),
+      page.locator('.journey-column:visible .journey-metric-card .sample-disclosure'),
     ).toHaveText('Illustrative sample');
   }
   for (const pillar of pillars) {
     await capabilityTabs.getByRole('tab', { name: pillar.title, exact: true }).click();
     await expect(page.locator('.pillar-slide:visible')).toHaveCount(1);
     await expect(page.locator('.pillar-slide:visible h3')).toHaveText(pillar.title);
-    await expect(page.locator('.pillar-slide:visible .sample-label')).toHaveText(
+    await expect(page.locator('.pillar-slide:visible .sample-disclosure')).toHaveText(
       'Illustrative sample',
     );
   }

@@ -12,10 +12,10 @@ export function JourneySurface({
   metric?: boolean;
 }) {
   const patternId = `journey-ribbon-${useId().replace(/:/g, '')}`;
-  const [label, value] = dashboard.metrics[1];
   // The reference is a schematic signal ribbon, not a historical chart.
   // Shape coordinates are decorative; all displayed values come from Firstpass.
-  const stages = [...dashboard.journey].sort((a, b) => a[1] - b[1]);
+  // Horizontal position follows the patient journey, not the completion percentage.
+  const stages = dashboard.journey;
   const rails = [
     { x: 17, upper: 42, lower: 65 },
     { x: 67, upper: 54, lower: 84 },
@@ -34,9 +34,9 @@ export function JourneySurface({
   const activeIndex = stages.findIndex(([stage]) => stage === 'Intake complete');
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const selectedIndex = hoveredIndex ?? activeIndex;
-  const active = hoveredIndex === null ? { x: 82, y: 69 } : points[selectedIndex];
-  const selectedValue = hoveredIndex === null ? value : `${stages[selectedIndex][1]}%`;
-  const selectedLabel = hoveredIndex === null ? label : stages[selectedIndex][0];
+  const active = points[selectedIndex];
+  const selectedValue = `${stages[selectedIndex][1]}%`;
+  const selectedLabel = stages[selectedIndex][0];
   return (
     <div
       className={`journey-surface-material ${metric ? 'is-signal-surface' : ''} ${className}`}
@@ -115,7 +115,7 @@ export function JourneySurface({
             <span>{stages[0][0]}</span>
             <span>{stages.at(-1)![0]}</span>
           </div>
-          <span className="surface-metric-sample">Illustrative sample</span>
+          <span className="sample-disclosure sr-only">Illustrative sample</span>
         </div>
       ) : (
         <svg className="journey-surface-orbits" viewBox="0 0 240 260" fill="none">

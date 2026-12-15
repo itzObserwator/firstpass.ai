@@ -36,7 +36,7 @@ export function CareSolutions() {
                 <div className="solution-feed">
                   <div className="panel-title">
                     <b>Agent activity</b>
-                    <small>Illustrative sample</small>
+                    <small className="sample-disclosure sr-only">Illustrative sample</small>
                   </div>
                   <Feed items={solution.feed} />
                 </div>

@@ -235,7 +235,7 @@ export function Fragmentation() {
               </div>
             </div>
           </div>
-          <span className="sample-label">Illustrative sample</span>
+          <span className="sample-disclosure sr-only">Illustrative sample</span>
         </div>
       </div>
     </section>

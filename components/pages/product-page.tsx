@@ -1,5 +1,6 @@
 import { ContactFooter } from '@/components/sections/contact-footer';
 import { ExperienceMotion } from './experience-motion';
+import { DemoRequestPage } from './demo-request-page';
 import {
   PlatformCover,
   CapabilitySequence,
@@ -241,6 +242,7 @@ function PageSection({
 /** Source-selected editorial pages. No Three.js scenes or fabricated product previews. */
 export function ProductPage({ page: definition }: { page: PageDefinition }) {
   const page = essentialPages.find((p) => p.path === definition.path)!;
+  if (page.kind === 'demo') return <DemoRequestPage />;
   const policy = page.kind === 'publication';
   const platform = page.path === '/platform';
   const stories = page.path === '/client-stories';
@@ -272,7 +274,7 @@ export function ProductPage({ page: definition }: { page: PageDefinition }) {
                 <Title title={page.title} />
               </h1>
               <p className="essential-hero-description">{page.description}</p>
-              {!policy && page.kind !== 'demo' && (
+              {!policy && (
                 <div className="essential-hero-actions">
                   <a className="button button-primary" href="/demo">
                     Request Demo

@@ -251,7 +251,7 @@ export function Dashboard() {
           </div>
           <Feed items={dashboard.feed} />
         </div>
-        <span className="glass-sample-label">Illustrative sample</span>
+        <span className="sample-disclosure sr-only">Illustrative sample</span>
       </div>
     </div>
   );

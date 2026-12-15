@@ -113,13 +113,13 @@ export function PlatformReel() {
                       )}
                     </strong>
                     <p className="pillar-metric-label">{pillar.metricLabel}</p>
-                    <a className="pillar-metric-action" href="#demo">
+                    <a className="pillar-metric-action" href="/demo">
                       {site.cta}
                       <span aria-hidden="true">
                         <Icon name="plus" size={9} />
                       </span>
                     </a>
-                    <span className="sample-label">Illustrative sample</span>
+                    <span className="sample-disclosure sr-only">Illustrative sample</span>
                   </div>
                   <div
                     className="branch-note branch-note-bottom"

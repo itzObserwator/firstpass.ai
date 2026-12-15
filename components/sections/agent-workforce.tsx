@@ -190,7 +190,9 @@ export function AgentWorkforce() {
                           <p className="workforce-note">{agent.note}</p>
                         )}
                         <div className="workforce-panel-footer">
-                          <span className="sample-label">Illustrative sample</span>
+                          <span className="sample-disclosure sr-only">
+                            Illustrative sample
+                          </span>
                           <a
                             href={`https://firstpass.ai/beta/${agent.path}`}
                             target="_blank"

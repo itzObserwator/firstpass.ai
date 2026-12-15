@@ -207,7 +207,7 @@ export function ClosingExperience() {
       <div className="closing-reference-activity">
         <div className="closing-reference-activity-header">
           <span>Agent activity</span>
-          <span className="sample-label">Illustrative sample</span>
+          <span className="sample-disclosure sr-only">Illustrative sample</span>
         </div>
         <div className="closing-reference-feed">
           {dashboard.feed.slice(0, 4).map(([category, text, time], index) => (

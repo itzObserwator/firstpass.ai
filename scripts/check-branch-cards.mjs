@@ -1,6 +1,6 @@
 import { chromium, expect } from '@playwright/test';
 import assert from 'node:assert/strict';
-import { pillars, site } from '../content/firstpass.ts';
+import { dashboard, pillars, site } from '../content/firstpass.ts';
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 1050 } });
@@ -24,8 +24,8 @@ try {
   await expect(panel.locator('.pillar-metric-label')).toHaveText(pillars[4].metricLabel);
   await expect(panel.locator('.branch-note p')).toHaveText(pillars[4].detail);
   await expect(panel.locator('.branch-notification-heading')).toHaveText(pillars[4].title);
-  await expect(panel.getByRole('link', { name: site.cta })).toHaveAttribute('href', '#demo');
-  await expect(panel.locator('.sample-label')).toHaveText('Illustrative sample');
+  await expect(panel.getByRole('link', { name: site.cta })).toHaveAttribute('href', '/demo');
+  await expect(panel.locator('.sample-disclosure')).toHaveText('Illustrative sample');
   await expect(panel.locator('.pillar-copy')).toHaveCSS('clip-path', 'inset(50%)');
   const anchor = await page.locator('.pillar-surface-anchor').boundingBox();
   assert.ok(
@@ -35,6 +35,36 @@ try {
   await expect(
     page.locator('.pillar-surface-destination .journey-surface-metric'),
   ).toHaveAttribute('data-metric-value', '92%');
+  const signal = page.locator('.pillar-surface-destination .journey-surface-metric');
+  let previousMarkerX = 0;
+  for (const [index, [label, value]] of dashboard.journey.entries()) {
+    const ribbon = await signal.locator('svg').boundingBox();
+    const fraction = [17, 67, 121, 175, 231, 290][index] / 300;
+    await page.mouse.move(ribbon.x + ribbon.width * fraction, ribbon.y + ribbon.height * 0.5);
+    await expect(signal.locator('.surface-metric-heading > span').nth(1)).toHaveText(label);
+    await expect(signal).toHaveAttribute('data-metric-value', `${value}%`);
+    await expect
+      .poll(() =>
+        signal
+          .locator('.surface-metric-badge')
+          .evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m41),
+      )
+      .toBeCloseTo([17, 67, 121, 175, 231, 290][index], 0);
+    const markerX = await signal
+      .locator('.surface-metric-badge')
+      .evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m41);
+    assert.ok(markerX > previousMarkerX, `${label} advances left to right`);
+    previousMarkerX = markerX;
+  }
+  await page.mouse.move(60, 100);
+  await expect(signal).toHaveAttribute('data-metric-value', '92%');
+  await expect
+    .poll(() =>
+      signal
+        .locator('.surface-metric-badge')
+        .evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m41),
+    )
+    .toBeCloseTo(121, 0);
   const metric = await panel.locator('.pillar-float-card').boundingBox();
   const note = await panel.locator('.branch-note').boundingBox();
   assert.ok(metric.x < anchor.x && metric.x + metric.width > anchor.x, 'Upper-left overlap');
@@ -84,7 +114,7 @@ try {
   }
   assert.deepEqual(errors, []);
   console.log(
-    'Passed: two-widget composition, source values/action/sample labels, unchanged middle geometry/signal, five mobile panels, touch targets, no overflow or runtime errors.',
+    'Passed: two-widget composition, source values/action/sample labels, unchanged middle geometry, left-to-right journey labels/values/marker and hover reset, five mobile panels, touch targets, no overflow or runtime errors.',
   );
 } finally {
   await browser.close();

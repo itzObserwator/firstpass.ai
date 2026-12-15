@@ -52,7 +52,7 @@ export const solutionSlugs = [
   'dental-networks',
 ];
 export const capabilityAgents = [[0, 1, 2], [3], [4], [5], [6, 7]];
-export const demoDestination = 'https://firstpass.ai/#/request-demo';
+export const demoDestination = '/demo';
 
 // Active secondary routes use only the current production-site capture.
 // The old slug lists remain for unmounted historical components.

@@ -24,7 +24,9 @@ try {
     const response = await page.goto(origin + definition.path, { waitUntil: 'networkidle' });
     assert.equal(response.status(), 200, definition.path);
     await expect(page.locator('h1')).toHaveCount(1);
-    await expect(page.locator('h1')).toHaveAccessibleName(definition.title);
+    await expect(page.locator('h1')).toHaveAccessibleName(
+      definition.kind === 'demo' ? 'Request a personalized demo' : definition.title,
+    );
     await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', /noindex/);
     assert.equal(await page.locator('canvas').count(), 0, definition.path + ': no 3D canvas');
     const mainNav = page.getByRole('navigation', { name: 'Main navigation' });
@@ -120,11 +122,9 @@ try {
   await page.locator('#comparison summary').click();
   await expect(page.locator('#comparison table tbody tr')).toHaveCount(6);
   await page.goto(origin + '/demo');
-  assert.equal(await page.locator('form').count(), 0);
-  await expect(page.locator('.essential-demo a')).toHaveAttribute(
-    'href',
-    'https://firstpass.ai/#/request-demo',
-  );
+  await expect(page.getByRole('form', { name: 'Request a personalized demo' })).toBeVisible();
+  await expect(page.getByLabel('Full Name')).toBeVisible();
+  await expect(page.locator('.nav-actions a')).toHaveAttribute('href', '/demo');
   await page.setViewportSize({ width: 390, height: 844 });
   await page.getByRole('button', { name: 'Open navigation' }).click();
   await expect(
@@ -140,7 +140,7 @@ try {
   assert.deepEqual(errors, []);
   assert.deepEqual(models, []);
   console.log(
-    `Passed: ${pages.length} retained pages, ${retired.size} retired routes, valid navigation, native keyboard disclosures, real demo handoff, no 3D canvas/model requests or runtime errors.`,
+    `Passed: ${pages.length} retained pages, ${retired.size} retired routes, valid navigation, native keyboard disclosures, direct local demo form, no 3D canvas/model requests or runtime errors.`,
   );
 } finally {
   await browser.close();

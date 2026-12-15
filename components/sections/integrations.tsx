@@ -65,16 +65,16 @@ export function Integrations() {
         );
         const step = turn + gsap.parseEase('power3.inOut')(fraction);
         const spacing = mobile ? width * 0.08 : width * 0.082;
-        const expansion = mobile ? 84 : 170;
-        const capsuleWidth = mobile ? 196 : 340;
-        const capsuleHeight = mobile ? 66 : 90;
+        const capsuleWidth = mobile ? Math.min(228, window.innerWidth - 56) : 364;
+        const capsuleHeight = mobile ? 76 : 110;
+        const expansion = mobile ? capsuleWidth / 2 - 12 : 182;
         items.forEach((item, index) => {
           const slot = ((index - 4 - step + items.length * 100 + 4.5) % items.length) - 4.5;
           const distance = Math.abs(slot);
           const active = distance < 1 ? Math.pow(Math.cos((distance * Math.PI) / 2), 2) : 0;
           const x = slot * spacing + Math.sign(slot) * expansion * (1 - active);
-          const y = capsuleHeight / 2 + Math.pow(x / (width * 0.5), 2) * (mobile ? 95 : 130);
-          const diameter = (mobile ? 39 : 72) - Math.min(4, distance) * (mobile ? 3 : 8);
+          const y = capsuleHeight / 2 + Math.pow(x / (width * 0.5), 2) * (mobile ? 115 : 154);
+          const diameter = (mobile ? 54 : 88) - Math.min(4, distance) * (mobile ? 4 : 9);
           const opacity = gsap.utils.clamp(0, 1, (4.5 - distance) / 0.45);
           item.style.transform = `translate3d(${x}px,${y}px,0) translate(-50%,-50%)`;
           item.style.width = `${diameter + (capsuleWidth - diameter) * active}px`;
@@ -158,11 +158,11 @@ export function Integrations() {
         <div className="ecosystem-arc">
           <svg
             className="ecosystem-curve"
-            viewBox="0 0 1100 210"
+            viewBox="0 0 1100 260"
             preserveAspectRatio="none"
             aria-hidden="true"
           >
-            <path d="M0 190Q550 -95 1100 190" />
+            <path d="M0 220Q550 -88 1100 220" />
           </svg>
           <ul className="ecosystem-providers" aria-label={trust.integrationsLabel}>
             {orbitItems.map((name, index) => {

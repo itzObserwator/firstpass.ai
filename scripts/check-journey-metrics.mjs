@@ -44,7 +44,9 @@ try {
   }
   await expect(page.locator('#journey .journey-tasks')).toHaveCount(0);
   for (let index = 0; index < 3; index++) {
-    await expect(cards.nth(index).locator('.sample-label')).toHaveText('Illustrative sample');
+    await expect(cards.nth(index).locator('.sample-disclosure')).toHaveText(
+      'Illustrative sample',
+    );
     const words = (await cards.nth(index).innerText()).trim().split(/\s+/).length;
     assert.ok(words <= 35, `Card ${index + 1} has a concise text hierarchy (${words} words)`);
   }

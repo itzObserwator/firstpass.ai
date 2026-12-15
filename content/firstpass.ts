@@ -88,8 +88,8 @@ export const pillars = [
     description: 'Drive continuous communication and personalized interactions.',
     agents: ['Patient Communication'],
     metric: '✓ Confirmed · EHR updated',
-    metricLabel: 'Text · G. Wu',
-    detail: 'Reminder: your visit is tomorrow at 8:20 AM. Reply C to confirm.',
+    metricLabel: 'Patient Communication',
+    detail: 'SMS, WhatsApp, email, voice and AI chat',
   },
   {
     title: 'Financial experience',
@@ -97,7 +97,7 @@ export const pillars = [
     agents: ['Revenue'],
     metric: '$40.00',
     metricLabel: 'Copay · paid by text link',
-    detail: 'A. Lopez · Annual physical',
+    detail: 'Copay before the visit',
   },
   {
     title: 'Experience management',

@@ -162,7 +162,7 @@ try {
           }),
         )
         .toBeGreaterThan(0.999);
-      await expect(activeCard.locator('.sample-label')).toHaveText('Illustrative sample');
+      await expect(activeCard.locator('.sample-disclosure')).toHaveText('Illustrative sample');
       assert.ok(
         await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
       );

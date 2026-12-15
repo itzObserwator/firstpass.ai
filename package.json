@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "next dev --webpack",
     "build": "next build --webpack",
-    "start": "serve out",
+    "start": "next start",
     "typecheck": "tsc --noEmit",
     "check:content": "node scripts/check-content.mjs",
     "test:smoke": "node scripts/smoke.mjs",
@@ -30,7 +30,8 @@
     "test:page-design": "node scripts/check-page-design.mjs",
     "test:experiences": "node scripts/check-page-experiences.mjs",
     "test:readability": "node scripts/check-readability.mjs",
-    "test:performance": "node scripts/check-performance.mjs"
+    "test:performance": "node scripts/check-performance.mjs",
+    "test:demo": "node scripts/check-demo-submission.mjs && node scripts/check-demo-form.mjs"
   },
   "keywords": [],
   "author": "",

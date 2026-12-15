@@ -4,8 +4,7 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ['127.0.0.1'],
   devIndicators: false,
   turbopack: { root: process.cwd() },
-  // Development serves unknown catch-all paths as 404 without export validation.
-  output: process.env.NODE_ENV === 'development' ? undefined : 'export',
+  // Pages remain prerendered; the demo POST handler needs the Next.js server runtime.
   images: { unoptimized: true },
   transpilePackages: ['three'],
 };

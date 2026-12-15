@@ -67,7 +67,7 @@ try {
   await page.waitForTimeout(250);
   assert.equal(await provider.getAttribute('style'), held, 'Badges rest between advances');
   const centered = await incoming.boundingBox();
-  assert.ok(Math.abs(centered.width - 340) < 1, 'The incoming badge becomes the full capsule');
+  assert.ok(Math.abs(centered.width - 364) < 1, 'The incoming badge becomes the full capsule');
   await page.screenshot({ path: '/tmp/firstpass-integrations-desktop.png' });
   await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
   await page.waitForTimeout(600);

@@ -50,7 +50,7 @@ export function ProductPreview({ page }: { page: PageDefinition }) {
           <img src="/images/firstpass-mark.svg" alt="" width="15" height="21" />
           {site.name}
         </span>
-        <span className="preview-status">
+        <span className={agent?.status ? 'preview-status' : 'sample-disclosure sr-only'}>
           <i />
           {agent?.status || 'Illustrative sample'}
         </span>
@@ -143,7 +143,7 @@ export function ProductPreview({ page }: { page: PageDefinition }) {
           </div>
         </>
       )}
-      <span className="preview-sample">Illustrative sample</span>
+      <span className="sample-disclosure sr-only">Illustrative sample</span>
     </div>
   );
 }

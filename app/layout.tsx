@@ -23,6 +23,7 @@ import './styles/mobile-journey-handoff.css';
 import './styles/mobile-intelligence-network.css';
 import './styles/mobile-capabilities.css';
 import './styles/mobile-footer.css';
+import './styles/demo-form.css';
 
 export const metadata: Metadata = {
   title: 'firstpass ai — The Patient Experience Operating System™',
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" data-theme="light">
       <body>
         <noscript>
           <style>{`

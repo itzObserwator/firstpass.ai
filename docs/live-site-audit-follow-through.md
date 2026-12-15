@@ -71,3 +71,11 @@ The normal-motion mobile journey now retains the desktop background-to-human-car
 ## Performance follow-through, 15 December 2026
 
 The supplied desktop Lighthouse PDF has now been followed by comparable local desktop/mobile production audits and targeted loading regressions. See [measurements, implementation and remaining limits](performance-2026-12-15.md). Runtime hospital geometry is unchanged; textures, shader startup, below-fold wave loading, fallback images and unused styles were optimized. The mobile scene remains enabled. These lab results do not replace deployed or physical-device launch checks, and preview indexing remains disabled.
+
+## Direct demo form, 15 December 2026
+
+The user requested a local light-mode form and direct demo navigation. `/demo` now renders the form immediately, and all demo CTAs point there. A same-origin Next.js POST route forwards the verified live form's payload to its existing PHP handler, replacing the previous external dark-page handoff. The app now requires the Next.js runtime; marketing pages remain prerendered. See [design, submission contract and verification limits](demo-form-light-redesign.md). This supersedes the earlier external-demo handoff and static-export instructions.
+
+## Sample-label presentation, 15 December 2026
+
+The user explicitly requested removal of the visible “Illustrative sample” labels throughout the website. These notes now use the existing screen-reader-only utility across the journey cards, capability cards, chart, activity feed and remaining preview components. Visible label spacing is removed; the notes remain in the accessibility tree where their parent is accessible. Source snapshots remain intact. This supersedes earlier instructions to keep these notes visible; illustrative numbers remain examples, not verified customer outcomes. The distinct hero wording “Illustrative patient journey” was not part of this label request.

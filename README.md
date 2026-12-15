@@ -18,7 +18,7 @@ npm run build
 npm start
 ```
 
-The app exports static files to `out/`. No environment variables or backend services are required. Build and development use Next.js's supported Webpack mode because this workspace restricts Turbopack worker ports.
+Pages are prerendered by Next.js. The demo form uses the `/api/request-demo` Node route to forward submissions to the existing `https://firstpass.ai/send_mail.php` service; it needs the Next.js runtime (Vercel or `npm run start -- -p 3001`), not a static `out/` host. No API keys or new lead-storage service are required. Build and development use Next.js's supported Webpack mode because this workspace restricts Turbopack worker ports.
 
 ## Where to edit
 
@@ -84,7 +84,7 @@ The hover stability check captures consecutive rendered frames during continuous
 - [Blue artwork edit prompts](docs/blue-asset-prompts.md)
 - [Exact source transcript](docs/content-source.txt)
 - [Generated artwork prompts](docs/asset-prompts.md)
-- The private Sites project is declared in `.openai/hosting.json` and deploys `out/`.
+- The historical private Sites project in `.openai/hosting.json` deploys static `out/` files. That deployment does not support the new demo POST route; deploy the current app using the Next.js runtime.
 - The page remains `noindex` for private review. Change `app/layout.tsx` when the approved site should be indexed.
 - Demo scheduling opens the published production form at `https://firstpass.ai/#/request-demo`. This redesign does not collect personal data or simulate a submitted request.
 - All dark reference treatments have light equivalents. Reduced motion avoids pinned scrolling; WebGL has a static fallback. The mobile hospital hero uses a sticky scroll walkthrough.
@@ -101,7 +101,7 @@ The header has Platform, Client Stories and the demo button. There are four loca
 
 The user’s latest source selection is `https://firstpass.ai/beta/#top`. Fresh copy is captured in `content/live/beta-current-source.json` and selected by `scripts/build-essential-content.py` into `content/essential-pages.json`. Older main-site captures remain historical evidence. Platform and Client Stories now add landing-style wave covers, three-tone dark journey glass, scroll-driven workflow chapters, agent selection and editorial quote panels. Both reuse the landing page’s actual animated contact footer. Their motion and source boundaries are documented in [Page experiences](docs/page-experiences.md). The supporting pages retain Inter, paper backgrounds and abstract waves. The hospital 3D model remains exclusive to the landing page.
 
-Run `test:pages`, `test:coverage`, `test:page-design` and `test:experiences` against the preview. The last checks actual forward/reverse scroll behavior and all mobile selectors. Also run the required landing regressions `test:audit` and `test:footer`, `check:content`, `typecheck` and `build`. `PREVIEW_URL=http://127.0.0.1:3001` targets a local production export served with `npm run start -- -l 3001`. `scripts/capture-beta-source.mjs` refreshes the browser source snapshot; review the selected block references if the live page structure changes. Source matching checks transcription, not the factual validity of published claims.
+Run `test:pages`, `test:coverage`, `test:page-design` and `test:experiences` against the preview. The last checks actual forward/reverse scroll behavior and all mobile selectors. Also run the required landing regressions `test:audit` and `test:footer`, `check:content`, `typecheck` and `build`. `PREVIEW_URL=http://127.0.0.1:3001` targets a local production export served with `npm run start -- -p 3001`. `scripts/capture-beta-source.mjs` refreshes the browser source snapshot; review the selected block references if the live page structure changes. Source matching checks transcription, not the factual validity of published claims.
 
 The landing-page hero currently uses a [patient-perspective 3D hospital walkthrough](docs/patient-walkthrough.md): reception → OPD consultation → diagnostics, with continuous desktop and mobile scroll travel. Touch devices use a lighter renderer; reduced motion retains compact selectable still views.
 

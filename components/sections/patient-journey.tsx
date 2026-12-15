@@ -178,7 +178,7 @@ export function PatientJourney({
                         <span>{metricTitles[index]}</span>
                       </div>
                       <JourneyMetrics stage={index} />
-                      <span className="sample-label">Illustrative sample</span>
+                      <span className="sample-disclosure sr-only">Illustrative sample</span>
                     </div>
                   </div>
                 </article>
