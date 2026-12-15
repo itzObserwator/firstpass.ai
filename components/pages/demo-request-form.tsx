@@ -1,5 +1,5 @@
 'use client';
-import { useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { demoFields, demoForm, type DemoPayload } from '@/content/demo-form';
 import { Icon } from '@/components/shared/icon';
 
@@ -7,6 +7,9 @@ export function DemoRequestForm() {
   const [state, setState] = useState<'idle' | 'sending' | 'error' | 'success'>('idle');
   const [error, setError] = useState('');
   const result = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (state === 'success') result.current?.focus();
+  }, [state]);
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (state === 'sending') return;
@@ -28,7 +31,6 @@ export function DemoRequestForm() {
       if (!response.ok || data.success !== true)
         throw new Error(data.error || 'Your request could not be sent. Please try again.');
       setState('success');
-      requestAnimationFrame(() => result.current?.focus());
     } catch {
       setError(
         'Your request could not be sent. Your details are still here—please try again.',
@@ -156,8 +158,12 @@ export function DemoRequestForm() {
         disabled={state === 'sending'}
       >
         {state === 'sending' ? 'Sending…' : 'Request Demo'}
-        <span className="button-disc">
-          <Icon name="plus" size={16} />
+        <span className="button-disc" aria-hidden="true">
+          {state === 'sending' ? (
+            <span className="demo-submit-spinner" />
+          ) : (
+            <Icon name="plus" size={16} />
+          )}
         </span>
       </button>
       <p className="demo-form-privacy">

@@ -5,6 +5,7 @@ import { productionCopyright } from '@/content/essential-pages';
 import { journey, site } from '@/content/firstpass';
 import { demoForm } from '@/content/demo-form';
 import { DemoRequestForm } from './demo-request-form';
+import { Reveal } from '@/components/animation/reveal';
 
 const includeIcons = ['calendar', 'workflow', 'growth', 'activity'] as const;
 
@@ -18,10 +19,12 @@ export function DemoRequestPage() {
       <main id="main" className="essential-page demo-request-page">
         <div className="essential-shell">
           <header className="demo-request-intro">
-            <h1 id="page-title" aria-label={demoForm.title}>
-              <span>Request a</span> <span>personalized demo</span>
-            </h1>
-            <p className="essential-hero-description">{demoForm.description}</p>
+            <Reveal>
+              <h1 id="page-title" aria-label={demoForm.title}>
+                <span>Request a</span> <span>personalized demo</span>
+              </h1>
+              <p className="essential-hero-description">{demoForm.description}</p>
+            </Reveal>
           </header>
           <div className="demo-request-workspace">
             <aside className="demo-request-aside" aria-labelledby="demo-includes-title">
@@ -48,7 +51,7 @@ export function DemoRequestPage() {
                   ))}
                 </ol>
               </div>
-              <div className="demo-includes essential-copy">
+              <Reveal className="demo-includes essential-copy">
                 <h2 id="demo-includes-title">{demoForm.includesTitle}</h2>
                 <ul>
                   {demoForm.includes.map((item, index) => (
@@ -60,7 +63,7 @@ export function DemoRequestPage() {
                     </li>
                   ))}
                 </ul>
-              </div>
+              </Reveal>
             </aside>
             <DemoRequestForm />
           </div>

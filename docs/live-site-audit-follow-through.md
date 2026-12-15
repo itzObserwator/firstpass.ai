@@ -87,3 +87,7 @@ The user's expanded request removes all remaining illustrative labels, including
 ## Updated mobile performance report, 15 December 2026
 
 The subsequent mobile PDF has been reproduced and addressed with tab accessibility repairs, proportionate mobile artwork, smaller scene bundles and less blocking startup work. See [the mobile measurements and verification](mobile-audit-followup-2026-12-15.md). The actual hospital and scroll-driven mobile animations remain enabled. Preview indexing remains disabled; deployed and physical-device checks remain open.
+
+## Interaction polish
+
+Shared controls, disclosures and demo states now have finite feedback animations, with lightweight entrances for Demo and Security. See [interaction behavior and verification](micro-interactions.md). Reduced motion, keyboard focus, static content and existing mobile scroll sequences are preserved. No additional animation engine or 3D scene was introduced.

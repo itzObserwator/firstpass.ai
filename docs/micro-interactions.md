@@ -1,0 +1,9 @@
+# Interaction polish
+
+The shared light theme now provides consistent CTA hover/press feedback, an active navigation underline, keyboard link cues, tab color transitions, disclosure content entrances and disclosure-card border emphasis. Hover movement is restricted to fine pointers; touch screens use press feedback without sticky lifting. Existing hospital, card handoff, Platform and Client Stories scroll sequences retain their own transforms.
+
+Demo fields emphasize the active label and focus ring. Invalid required inputs gain a border only after user interaction. Submission displays a spinner only while pending, stops its animation under reduced motion, and reveals the confirmed success state. Focus moves to the confirmation in an effect after it mounts, avoiding a mobile timing race. Submission destinations, validation and sourced content are unchanged.
+
+The existing Reveal component uses a finite browser animation and a one-shot intersection observer, adding entrances to Demo and Security as well as existing homepage uses. Default server markup is visible. Keyboard focus cancels the reveal, live reduced motion cancels running reveals, and completion removes the animation so it does not retain a composited layer. No animation package, model, image or recurring scroll listener was added. The only new looping animation is the pending submission indicator.
+
+Verification: production build, TypeScript and content provenance; `test:interactions` (desktop hover/focus, disclosure keyboard behavior, focus visibility, live reduced motion, mobile menu/form feedback, mocked pending/success and no-JavaScript content); `test:audit`, `test:experiences`, `test:demo`, `test:journey`, `test:readability` and `test:performance`. Resource checks verify budgets and actual hospital rendering, not a new Lighthouse score. Browser-emulation results do not replace physical-device launch checks. Demo submissions are intercepted; no real lead is sent.

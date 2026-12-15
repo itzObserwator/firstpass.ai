@@ -1,9 +1,8 @@
 'use client';
 import { useEffect, useRef, type ReactNode } from 'react';
-import gsap from 'gsap';
 import { useMotionPreference } from '@/hooks/use-motion-preference';
 
-/** Share the existing GSAP runtime; observe each reveal once instead of shipping another engine. */
+/** One-shot browser animation; content is readable before hydration and without JavaScript. */
 export function Reveal({
   children,
   className = '',
@@ -18,42 +17,50 @@ export function Reveal({
   useEffect(() => {
     const node = root.current;
     if (!node) return;
-    if (reduced || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      gsap.set(node, { clearProps: 'opacity,transform,filter' });
-      return;
-    }
-    let tween: gsap.core.Tween | undefined;
+    if (reduced || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let animation: Animation | undefined;
+    let revealed = false;
+    const reveal = () => {
+      if (revealed) return;
+      revealed = true;
+      observer.disconnect();
+      animation = node.animate(
+        [
+          { opacity: 0, transform: 'translateY(18px)' },
+          { opacity: 1, transform: 'none' },
+        ],
+        {
+          duration: 650,
+          delay: delay * 1000,
+          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          fill: 'both',
+        },
+      );
+      // Remove the animation's layer once settled so descendants keep their own effects.
+      animation.onfinish = () => animation?.cancel();
+    };
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.intersectionRatio < 0.12) return;
-        observer.disconnect();
-        tween = gsap.to(node, {
-          opacity: 1,
-          y: 0,
-          filter: 'blur(0px)',
-          duration: 0.8,
-          delay,
-          ease: 'power3.out',
-        });
+        reveal();
       },
       { threshold: 0.12 },
     );
     observer.observe(node);
+    const showFocusedContent = () => {
+      revealed = true;
+      observer.disconnect();
+      animation?.cancel();
+    };
+    node.addEventListener('focusin', showFocusedContent);
     return () => {
       observer.disconnect();
-      tween?.kill();
+      animation?.cancel();
+      node.removeEventListener('focusin', showFocusedContent);
     };
   }, [reduced, delay]);
   return (
-    <div
-      ref={root}
-      className={className}
-      style={
-        reduced
-          ? undefined
-          : { opacity: 0, transform: 'translateY(30px)', filter: 'blur(5px)' }
-      }
-    >
+    <div ref={root} className={className} data-reveal="">
       {children}
     </div>
   );

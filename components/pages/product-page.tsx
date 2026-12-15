@@ -11,6 +11,7 @@ import {
   StorySequence,
 } from './experience-visuals';
 import { ScrollProvider } from '@/components/animation/scroll-provider';
+import { Reveal } from '@/components/animation/reveal';
 import { SiteHeader } from '@/components/sections/site-header';
 import { BrandFooter } from '@/components/shared/brand-footer';
 import { Icon } from '@/components/shared/icon';
@@ -247,6 +248,7 @@ export function ProductPage({ page: definition }: { page: PageDefinition }) {
   const platform = page.path === '/platform';
   const stories = page.path === '/client-stories';
   const visual = platform || stories;
+  const HeroShell = visual ? 'div' : Reveal;
   return (
     <ScrollProvider>
       <a className="skip-link" href="#main">
@@ -261,7 +263,7 @@ export function ProductPage({ page: definition }: { page: PageDefinition }) {
           data-page-kind={page.kind}
         >
           <section className="essential-hero" aria-labelledby="page-title">
-            <div className="essential-shell">
+            <HeroShell className="essential-shell">
               {!visual && (
                 <nav className="essential-breadcrumb" aria-label="Breadcrumb">
                   <a href="/">Home</a>
@@ -301,7 +303,7 @@ export function ProductPage({ page: definition }: { page: PageDefinition }) {
                   ))}
                 </div>
               )}
-            </div>
+            </HeroShell>
           </section>
           {page.sections.map((section, index) => {
             if (platform && section.id === 'capabilities')
@@ -315,6 +317,12 @@ export function ProductPage({ page: definition }: { page: PageDefinition }) {
             if (stories)
               return (
                 <StorySequence key={section.id} section={section} reportUrl={page.reportUrl} />
+              );
+            if (!visual)
+              return (
+                <Reveal key={section.id}>
+                  <PageSection section={section} page={page} index={index} />
+                </Reveal>
               );
             return (
               <div key={section.id} data-exp-reveal={visual ? '' : undefined}>

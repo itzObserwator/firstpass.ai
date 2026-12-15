@@ -1,0 +1,227 @@
+/* Small, finite interactions. Existing scroll scenes keep ownership of their transforms. */
+.button {
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 220ms ease,
+    transform 180ms ease;
+}
+.button:disabled {
+  transform: none;
+  box-shadow: none;
+}
+.button-disc,
+.button > svg,
+.essential-text-link > svg,
+.essential-text-link > span[aria-hidden],
+.contact-reference-column a > span {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.button:focus-visible .button-disc {
+  transform: translateX(2px);
+}
+.main-nav > a,
+.site-footer nav > a,
+.essential-text-link,
+.integration-contact-link {
+  text-underline-offset: 6px;
+  text-decoration-thickness: 1px;
+  transition:
+    color 180ms ease,
+    text-decoration-color 180ms ease;
+}
+.main-nav > a {
+  position: relative;
+}
+.main-nav > a::after {
+  content: '';
+  position: absolute;
+  height: 2px;
+  inset: auto 0 -6px;
+  border-radius: 2px;
+  background: var(--brand-blue);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms ease;
+}
+.main-nav > a:is([aria-current='page'], :focus-visible)::after {
+  transform: scaleX(1);
+}
+.site-footer nav > a:focus-visible,
+.essential-text-link:focus-visible,
+.integration-contact-link:focus-visible {
+  text-decoration: underline;
+}
+.mobile-menu {
+  border-radius: 12px;
+  transition: background-color 180ms ease;
+}
+.mobile-menu[aria-expanded='true'] {
+  background: var(--brand-blue-soft);
+}
+.mobile-menu:active {
+  background: #e7e2ff;
+}
+.compact-section-tabs > button,
+.exp-tabs > button,
+.hospital-stops button {
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+.essential-details > summary,
+.readiness-details > summary {
+  transition:
+    color 180ms ease,
+    background-color 180ms ease;
+}
+.essential-details > summary::after,
+.readiness-details > summary::after {
+  transition: transform 220ms ease;
+}
+.essential-details[open] > summary::after,
+.readiness-details[open] > summary::after {
+  transform: rotate(180deg);
+}
+.essential-details > summary:focus-visible,
+.readiness-details > summary:focus-visible {
+  color: var(--brand-blue);
+}
+.connected-section .trust-groups.readiness-cards > .readiness-card,
+.essential-details,
+.connected-groups > .essential-card {
+  transition:
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+.readiness-card:focus-within,
+.essential-details:focus-within {
+  border-color: #b8acec;
+  box-shadow: 0 8px 26px #5145ed0b;
+}
+.demo-field label {
+  transition: color 180ms ease;
+}
+.demo-field:focus-within label {
+  color: var(--brand-blue);
+}
+.demo-field :is(input, select, textarea):focus-visible {
+  box-shadow: 0 0 0 5px #5145ed0a;
+}
+.demo-field :is(input, textarea):user-invalid {
+  border-color: #b34a3c;
+}
+.demo-submit-spinner {
+  width: 13px;
+  height: 13px;
+  border: 1.5px solid #d9d5fb;
+  border-top-color: var(--brand-blue);
+  border-radius: 50%;
+}
+@media (hover: hover) and (pointer: fine) {
+  .button:not(:disabled):hover {
+    transform: translateY(-2px);
+  }
+  .button:not(:disabled):hover .button-disc,
+  .button:not(:disabled):hover > svg {
+    transform: translateX(2px);
+  }
+  .main-nav > a:hover::after {
+    transform: scaleX(1);
+  }
+  .site-footer nav > a:hover,
+  .essential-text-link:hover,
+  .integration-contact-link:hover {
+    color: var(--brand-blue);
+    text-decoration: underline;
+  }
+  .essential-text-link:hover > :is(svg, span[aria-hidden]) {
+    transform: translate(2px, -2px);
+  }
+  .essential-details > summary:hover,
+  .readiness-details > summary:hover {
+    color: var(--brand-blue);
+  }
+  .connected-section .trust-groups.readiness-cards > .readiness-card:hover,
+  .connected-groups > .essential-card:hover {
+    border-color: #c4b9e8;
+    box-shadow: 0 12px 36px #5145ed0a;
+  }
+}
+/* Cancel sticky hover lifting on touch screens; a press gives immediate feedback. */
+@media (hover: none) {
+  .button:hover {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .button:not(:disabled):active {
+    transform: translateY(0) scale(0.985);
+  }
+  .essential-details[open] > .essential-details-body,
+  .readiness-details[open] > ul {
+    animation: detail-enter 240ms ease-out both;
+  }
+  .demo-form-card {
+    animation: surface-enter 550ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .demo-form-success .demo-success-mark {
+    animation: confirmation-enter 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .demo-form-error {
+    animation: detail-enter 200ms ease-out both;
+  }
+  .demo-submit-spinner {
+    animation: submit-turn 800ms linear infinite;
+  }
+  @media (max-width: 800px) {
+    .main-nav.is-open {
+      animation: detail-enter 180ms ease-out both;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button:is(:hover, :active),
+  .button-disc,
+  .button > svg,
+  .essential-text-link > :is(svg, span[aria-hidden]) {
+    transform: none !important;
+  }
+}
+@keyframes detail-enter {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes surface-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes confirmation-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes submit-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
