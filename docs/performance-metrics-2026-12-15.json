@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-15",
+  "scope": "Local production build; single clean Lighthouse run per device and revision; not field data",
+  "audits": {
+    "before-desktop": {
+      "lighthouseVersion": "13.8.0",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "throttling": {
+        "rttMs": 40,
+        "throughputKbps": 10240,
+        "requestLatencyMs": 0,
+        "downloadThroughputKbps": 0,
+        "uploadThroughputKbps": 0,
+        "cpuSlowdownMultiplier": 1
+      },
+      "score": 63,
+      "metrics": {
+        "first-contentful-paint": 556.67685,
+        "largest-contentful-paint": 556.67685,
+        "total-blocking-time": 4561.882100000001,
+        "cumulative-layout-shift": 0,
+        "total-byte-weight": 9103519
+      }
+    },
+    "before-mobile": {
+      "lighthouseVersion": "13.8.0",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "score": 52,
+      "metrics": {
+        "first-contentful-paint": 1695.4886999999999,
+        "largest-contentful-paint": 4296.4887,
+        "total-blocking-time": 4982.5,
+        "cumulative-layout-shift": 0,
+        "total-byte-weight": 9129717
+      }
+    },
+    "after-desktop": {
+      "lighthouseVersion": "13.8.0",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "throttling": {
+        "rttMs": 40,
+        "throughputKbps": 10240,
+        "requestLatencyMs": 0,
+        "downloadThroughputKbps": 0,
+        "uploadThroughputKbps": 0,
+        "cpuSlowdownMultiplier": 1
+      },
+      "score": 97,
+      "metrics": {
+        "first-contentful-paint": 299.4881,
+        "largest-contentful-paint": 299.4881,
+        "total-blocking-time": 150,
+        "cumulative-layout-shift": 0.001859682784636488,
+        "total-byte-weight": 5564411
+      }
+    },
+    "after-mobile": {
+      "lighthouseVersion": "13.8.0",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "score": 79,
+      "metrics": {
+        "first-contentful-paint": 1061.55,
+        "largest-contentful-paint": 1061.55,
+        "total-blocking-time": 911.5,
+        "cumulative-layout-shift": 0.001774893355378043,
+        "total-byte-weight": 5564411
+      }
+    }
+  }
+}

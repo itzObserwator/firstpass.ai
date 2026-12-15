@@ -145,7 +145,11 @@ try {
   for (const width of [390, 320, 768]) {
     await page.setViewportSize({ width, height: 900 });
     await footer.evaluate((el) => el.scrollIntoView({ behavior: 'instant', block: 'start' }));
-    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    // Resizing from the pinned desktop scene schedules a ScrollTrigger refresh.
+    // Assert the settled layout, while still failing persistent horizontal overflow.
+    await expect
+      .poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+      .toBe(true);
     await expect
       .poll(() =>
         footer

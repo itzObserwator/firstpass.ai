@@ -1,3 +1,6 @@
+.main-nav a[aria-current='page'] {
+  color: var(--brand-blue);
+}
 /* Supporting pages share the landing page's Inter, paper and soft violet glass. */
 .essential-page {
   --page-line: #dedce9;

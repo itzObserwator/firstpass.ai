@@ -8,6 +8,22 @@ import { useMotionPreference } from '@/hooks/use-motion-preference';
 
 gsap.registerPlugin(useGSAP);
 
+function ContactArrow() {
+  return (
+    <span aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+        <path
+          d="M5 19 19 5M5 5h14v14"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </span>
+  );
+}
+
 /** Final contact scene from the reference; links and copy remain Firstpass's. */
 export function ContactFooter({ children }: { children?: ReactNode }) {
   const root = useRef<HTMLElement>(null);
@@ -166,7 +182,7 @@ export function ContactFooter({ children }: { children?: ReactNode }) {
           <p>{closing.primary}</p>
           <a href="/demo">
             {site.cta}
-            <span aria-hidden="true">↗</span>
+            <ContactArrow />
           </a>
         </div>
         <div className="contact-reference-column contact-reference-copy">
@@ -174,7 +190,7 @@ export function ContactFooter({ children }: { children?: ReactNode }) {
           <p>{site.hero.title}</p>
           <a href={about[1]}>
             {site.name}
-            <span aria-hidden="true">↗</span>
+            <ContactArrow />
           </a>
         </div>
       </div>

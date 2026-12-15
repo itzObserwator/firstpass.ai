@@ -20,7 +20,9 @@ class ModelBoundary extends Component<
 }
 export default function HospitalWalkModel({ compact = false }: { compact?: boolean }) {
   const [ready, setReady] = useState(false),
+    [prepared, setPrepared] = useState(false),
     [failed, setFailed] = useState(false);
+  const onPrepared = useCallback(() => setPrepared(true), []);
   const onReady = useCallback(() => setReady(true), []);
   const onFailure = useCallback(() => {
     setFailed(true);
@@ -36,7 +38,7 @@ export default function HospitalWalkModel({ compact = false }: { compact?: boole
       {!failed && (
         <ModelBoundary onFailure={onFailure}>
           <Canvas
-            frameloop="demand"
+            frameloop={prepared ? 'demand' : 'never'}
             shadows
             dpr={compact ? 1.25 : [1, 1.5]}
             camera={{ position: [0, 1.65, 6], fov: compact ? 70 : 56, near: 0.08, far: 140 }}
@@ -47,7 +49,12 @@ export default function HospitalWalkModel({ compact = false }: { compact?: boole
             }}
           >
             <Suspense fallback={null}>
-              <HospitalWalkScene compact={compact} onReady={onReady} onFailure={onFailure} />
+              <HospitalWalkScene
+                compact={compact}
+                onReady={onReady}
+                onPrepared={onPrepared}
+                onFailure={onFailure}
+              />
               {!compact && <HospitalFinish />}
             </Suspense>
           </Canvas>

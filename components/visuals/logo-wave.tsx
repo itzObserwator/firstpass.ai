@@ -33,12 +33,27 @@ export default function LogoWave() {
       '(min-width: 801px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)',
     );
     const update = () => {
-      setEnabled(media.matches);
+      // Keep the image fallback until this below-fold section approaches.
+      setEnabled(false);
       setReady(false);
+      observer.disconnect();
+      if (media.matches && host.current) observer.observe(host.current);
     };
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && media.matches) {
+          setEnabled(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '600px 0px' },
+    );
     update();
     media.addEventListener('change', update);
-    return () => media.removeEventListener('change', update);
+    return () => {
+      observer.disconnect();
+      media.removeEventListener('change', update);
+    };
   }, []);
   return (
     <div
@@ -54,6 +69,8 @@ export default function LogoWave() {
         alt=""
         width="1800"
         height="540"
+        loading="lazy"
+        decoding="async"
       />
       {enabled && !failed && (
         <WaveBoundary onFailure={onFailure}>

@@ -29,7 +29,8 @@
     "test:coverage": "node scripts/check-live-coverage.mjs",
     "test:page-design": "node scripts/check-page-design.mjs",
     "test:experiences": "node scripts/check-page-experiences.mjs",
-    "test:readability": "node scripts/check-readability.mjs"
+    "test:readability": "node scripts/check-readability.mjs",
+    "test:performance": "node scripts/check-performance.mjs"
   },
   "keywords": [],
   "author": "",

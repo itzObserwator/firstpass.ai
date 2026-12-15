@@ -8,7 +8,7 @@
   "components": 2679,
   "web_meshes": 33,
   "triangles": 550544,
-  "bytes": 8364092,
+  "bytes": 4964148,
   "route": [
     "reception",
     "opd",
@@ -21,5 +21,12 @@
     "table_occupied": false,
     "reference": "User-supplied CT photograph, 14 December 2026",
     "people_meshes": []
+  },
+  "texture_optimization": {
+    "format": "EXT_texture_webp",
+    "albedo_quality": 88,
+    "data_maps": "lossless",
+    "original_bytes": 8364092,
+    "geometry_unchanged": true
   }
 }

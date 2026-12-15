@@ -326,9 +326,11 @@
   place-items: center;
   background: #5145ed;
   color: #fff;
-  width: 17px;
-  height: 17px;
-  border-radius: 4px;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  line-height: 0;
+  border-radius: 6px;
   transition: transform 0.2s;
 }
 .contact-reference-column a:hover span {

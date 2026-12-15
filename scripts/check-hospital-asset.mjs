@@ -37,7 +37,10 @@ const triangles = gltf.meshes.reduce(
 );
 assert.equal(triangles, manifest.triangles);
 assert.equal(file.length, manifest.bytes);
-assert.ok(file.length < 9_000_000, 'Refined hospital stays under 9 MB');
+assert.ok(file.length < 5_000_000, 'Full-detail hospital texture budget stays under 5 MB');
+assert.ok(gltf.extensionsRequired.includes('EXT_texture_webp'));
+assert.ok(gltf.images.filter((image) => image.mimeType === 'image/webp').length >= 11);
+assert.equal(manifest.texture_optimization?.data_maps, 'lossless');
 const blend = await readFile(manifest.blend);
 assert.equal(blend.toString('ascii', 0, 7), 'BLENDER', 'Editable Blender source exists');
 assert.equal(manifest.version, 4, 'Load the reference-led equipment and refined architecture');

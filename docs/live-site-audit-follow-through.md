@@ -67,3 +67,7 @@ Normal-motion touch devices now use the actual hospital model with native scroll
 ## Mobile journey background transition
 
 The normal-motion mobile journey now retains the desktop background-to-human-card transition before the compact capabilities tabs. The selected panel remains the only visible journey panel; its metrics scroll away while the background travels, crossfades to the existing portrait and lands in a mobile destination. Reverse scroll retraces it. The destination adds up to 472px only for this animated variant, without adding a pin. Reduced motion and no-JavaScript omit it, preserving the compact audit budget. The targeted journey regression checks actual intermediate geometry, crossfade and native touch reversal at 320/390/768px.
+
+## Performance follow-through, 15 December 2026
+
+The supplied desktop Lighthouse PDF has now been followed by comparable local desktop/mobile production audits and targeted loading regressions. See [measurements, implementation and remaining limits](performance-2026-12-15.md). Runtime hospital geometry is unchanged; textures, shader startup, below-fold wave loading, fallback images and unused styles were optimized. The mobile scene remains enabled. These lab results do not replace deployed or physical-device launch checks, and preview indexing remains disabled.

@@ -1,13 +1,18 @@
 'use client';
 import { useEffect, useMemo } from 'react';
-import { useGLTF, MeshReflectorMaterial } from '@react-three/drei';
-import { useThree } from '@react-three/fiber';
+import { MeshReflectorMaterial } from '@react-three/drei/core/MeshReflectorMaterial';
+import { useLoader, useThree } from '@react-three/fiber';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import * as THREE from 'three';
 
 export const HOSPITAL_MODEL = '/models/firstpass-hospital-v4.glb';
+const decoder = new DRACOLoader().setDecoderPath('/models/draco/');
 /** The rendered architecture is the actual Blender export, not a second JS model. */
 export function HospitalBlenderAsset({ compact = false }: { compact?: boolean }) {
-  const gltf = useGLTF(HOSPITAL_MODEL, '/models/draco/');
+  const gltf = useLoader(GLTFLoader, HOSPITAL_MODEL, (loader) =>
+    loader.setDRACOLoader(decoder),
+  );
   const { gl, invalidate } = useThree();
   const asset = useMemo(() => {
     const scene = gltf.scene.clone(true);

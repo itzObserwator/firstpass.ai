@@ -1,7 +1,8 @@
 'use client';
 import { useEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
-import { Environment, Lightformer } from '@react-three/drei';
+import { Lightformer } from '@react-three/drei/core/Lightformer';
+import { HospitalEnvironment } from './hospital-environment';
 import * as THREE from 'three';
 import { HospitalBlenderAsset } from './hospital-blender-asset';
 
@@ -58,13 +59,30 @@ function WindowDaylight({ compact }: { compact: boolean }) {
 export default function HospitalWalkScene({
   compact = false,
   onReady,
+  onPrepared,
   onFailure,
 }: {
   compact?: boolean;
   onReady: () => void;
+  onPrepared: () => void;
   onFailure: () => void;
 }) {
-  const { camera, invalidate, gl } = useThree();
+  const { camera, scene, invalidate, gl } = useThree();
+  useEffect(() => {
+    let cancelled = false;
+    // Compile while the still image is visible. Parallel shader compilation avoids
+    // blocking interaction on the first full hospital render.
+    gl.compileAsync(scene, camera)
+      .then(() => {
+        if (!cancelled) onPrepared();
+      })
+      .catch(() => {
+        if (!cancelled) onFailure();
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [gl, scene, camera, onPrepared, onFailure]);
   const target = useRef(0),
     current = useRef(0),
     first = useRef(true);
@@ -164,7 +182,7 @@ export default function HospitalWalkScene({
           decay={2}
         />
       ))}
-      <Environment resolution={128} environmentIntensity={0.65}>
+      <HospitalEnvironment>
         <Lightformer
           form="rect"
           intensity={1.6}
@@ -173,7 +191,7 @@ export default function HospitalWalkScene({
           scale={[32, 5, 1]}
         />
         <Lightformer form="rect" intensity={0.8} position={[-5, 4, 3]} scale={[7, 8, 1]} />
-      </Environment>
+      </HospitalEnvironment>
       <HospitalBlenderAsset compact={compact} />
     </>
   );

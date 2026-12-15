@@ -14,11 +14,11 @@ try {
   });
   const wave = page.locator('.logo-wave');
   await expect(page.locator('.branch-terrain, .dna-helix')).toHaveCount(0);
-  await expect(wave).toHaveClass(/is-ready/, { timeout: 60000 });
   const start = await page
     .locator('#capabilities')
     .evaluate((el) => el.parentElement.getBoundingClientRect().top + scrollY);
   await page.evaluate((y) => scrollTo(0, y + 650), start);
+  await expect(wave).toHaveClass(/is-ready/, { timeout: 60000 });
   await expect(page.locator('.journey-experience')).toHaveClass(/is-surface-settled/);
   await page.waitForTimeout(1000);
   const phase = Number(await wave.getAttribute('data-phase'));
@@ -88,11 +88,14 @@ try {
     waitUntil: 'networkidle',
   });
   await expect(m.locator('.logo-wave canvas')).toHaveCount(0);
-  assert.deepEqual(requests, [], 'Mobile does not download the wave model');
+  assert.ok(
+    requests.every((url) => /\/models\/(?:firstpass-hospital-v4\.glb|draco\/)/.test(url)),
+    'Mobile loads only the requested hospital assets; the wave remains a static fallback',
+  );
   await mobile.close();
   assert.deepEqual(errors, []);
   console.log(
-    'Passed: Logo wave renders, pointer reveals material, exit restores it, reduced motion and mobile use static fallback without model download.',
+    'Passed: deferred logo wave renders on approach, pointer reveals material, exit restores it, and reduced motion/mobile use the static wave fallback.',
   );
 } finally {
   await browser.close();

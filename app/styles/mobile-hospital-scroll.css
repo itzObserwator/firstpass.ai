@@ -1,100 +1,104 @@
-/* Ordinary touch devices get the same scroll-driven hospital, with native page scrolling. */
 .hospital-visual {
   pointer-events: none;
 }
-.hospital-hero[data-compact='true'][data-scroll-mode='animated'] {
-  --hospital-heading-top: 100px;
-  height: 300svh;
-  min-height: 0;
-  max-height: none;
-}
-.hospital-hero[data-compact='true'][data-scroll-mode='animated'] .hospital-stage {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  min-height: 0;
-}
-.hospital-hero[data-compact='true'][data-scroll-mode='animated'] .hospital-opening {
-  width: calc(100% - 48px);
-}
-.hospital-hero[data-compact='true'][data-scroll-mode='animated'] .hospital-opening h1 {
-  font-size: clamp(31px, 8.7vw, 43px);
-  line-height: 1.07;
-}
-.hospital-hero[data-compact='true'][data-scroll-mode='animated'] .hospital-caption {
-  top: var(--hospital-heading-top);
-  bottom: auto;
-  width: calc(100% - 48px);
-  opacity: 0;
-  visibility: hidden;
-}
-.hospital-hero[data-compact='true'][data-scroll-mode='animated'] .hospital-caption h2 {
-  font-size: clamp(27px, 7vw, 34px);
-  line-height: 1.15;
-}
-.hospital-hero[data-compact='true'][data-scroll-mode='animated'] .hospital-stage::after {
-  background: linear-gradient(
-    180deg,
-    #fcfcfef2 0%,
-    #fcfcfeb8 22%,
-    #fcfcfe00 42%,
-    #f4f3fb00 67%,
-    #f4f3fbd9 86%,
-    #f4f3fbf5 100%
-  );
-}
-.hospital-hero[data-compact='true'][data-scroll-mode='animated'] .hospital-bottom {
-  inset: auto 24px 24px;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 12px;
-}
-.hospital-hero[data-compact='true'][data-scroll-mode='animated'] .hospital-stops {
-  width: 100%;
-  justify-content: space-between;
-  padding: 4px;
-}
-.hospital-hero[data-compact='true'][data-scroll-mode='animated'] .hospital-stops button {
-  flex: 1;
-  min-width: 0;
-  flex-direction: column;
-  gap: 2px;
-  padding: 9px 3px;
-  min-height: 52px;
-}
-.hospital-hero[data-compact='true'][data-scroll-mode='animated'] .hospital-activity {
-  grid-column: auto;
-  padding: 0;
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 10px;
-}
-.hospital-hero[data-compact='true'][data-scroll-mode='animated'] .hospital-activity > p {
-  margin: 0;
-}
-.hospital-hero[data-compact='true'][data-scroll-mode='animated'] .hospital-scroll {
-  display: none;
-}
-@media (max-height: 600px) and (prefers-reduced-motion: no-preference) {
-  .hospital-hero[data-compact='true'] {
-    --hospital-heading-top: 84px;
+/* Resolve mobile geometry before hydration to avoid shifting the hero controls. */
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference),
+  (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  /* Ordinary touch devices get the same scroll-driven hospital, with native page scrolling. */
+  .hospital-hero[data-scroll-mode='animated'] {
+    --hospital-heading-top: 100px;
+    height: 300svh;
+    min-height: 0;
+    max-height: none;
   }
-  .hospital-hero[data-compact='true'] .hospital-opening h1 {
-    font-size: 30px;
+  .hospital-hero[data-scroll-mode='animated'] .hospital-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    min-height: 0;
   }
-  .hospital-hero[data-compact='true'] .hospital-caption h2 {
-    font-size: 26px;
+  .hospital-hero[data-scroll-mode='animated'] .hospital-opening {
+    width: calc(100% - 48px);
   }
-  .hospital-hero[data-compact='true'] .hospital-bottom {
-    inset-inline: 16px;
-    bottom: 12px;
-    gap: 8px;
+  .hospital-hero[data-scroll-mode='animated'] .hospital-opening h1 {
+    font-size: clamp(31px, 8.7vw, 43px);
+    line-height: 1.07;
   }
-  .hospital-hero[data-compact='true'] .hospital-stops button {
-    flex-direction: row;
-    min-height: 44px;
-    padding: 7px;
+  .hospital-hero[data-scroll-mode='animated'] .hospital-caption {
+    top: var(--hospital-heading-top);
+    bottom: auto;
+    width: calc(100% - 48px);
+    opacity: 0;
+    visibility: hidden;
+  }
+  .hospital-hero[data-scroll-mode='animated'] .hospital-caption h2 {
+    font-size: clamp(27px, 7vw, 34px);
+    line-height: 1.15;
+  }
+  .hospital-hero[data-scroll-mode='animated'] .hospital-stage::after {
+    background: linear-gradient(
+      180deg,
+      #fcfcfef2 0%,
+      #fcfcfeb8 22%,
+      #fcfcfe00 42%,
+      #f4f3fb00 67%,
+      #f4f3fbd9 86%,
+      #f4f3fbf5 100%
+    );
+  }
+  .hospital-hero[data-scroll-mode='animated'] .hospital-bottom {
+    inset: auto 24px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .hospital-hero[data-scroll-mode='animated'] .hospital-stops {
+    width: 100%;
+    justify-content: space-between;
+    padding: 4px;
+  }
+  .hospital-hero[data-scroll-mode='animated'] .hospital-stops button {
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    gap: 2px;
+    padding: 9px 3px;
+    min-height: 52px;
+  }
+  .hospital-hero[data-scroll-mode='animated'] .hospital-activity {
+    grid-column: auto;
+    padding: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .hospital-hero[data-scroll-mode='animated'] .hospital-activity > p {
+    margin: 0;
+  }
+  .hospital-hero[data-scroll-mode='animated'] .hospital-scroll {
+    display: none;
+  }
+  @media (max-height: 600px) and (prefers-reduced-motion: no-preference) {
+    .hospital-hero {
+      --hospital-heading-top: 84px;
+    }
+    .hospital-hero .hospital-opening h1 {
+      font-size: 30px;
+    }
+    .hospital-hero .hospital-caption h2 {
+      font-size: 26px;
+    }
+    .hospital-hero .hospital-bottom {
+      inset-inline: 16px;
+      bottom: 12px;
+      gap: 8px;
+    }
+    .hospital-hero .hospital-stops button {
+      flex-direction: row;
+      min-height: 44px;
+      padding: 7px;
+    }
   }
 }
