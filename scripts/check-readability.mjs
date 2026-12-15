@@ -9,6 +9,7 @@ const checks = {
     ['.journey-column-heading p', 15],
     ['.pillar-copy p', 16],
     ['.ecosystem-description', 16],
+    ['.ecosystem-caption', 16],
     ['.contact-reference-grid p', 16],
     ['.hospital-stop-name', 14],
   ],
@@ -48,6 +49,43 @@ try {
     for (const [path, selectors] of Object.entries(checks)) {
       await page.goto(origin + path, { waitUntil: 'networkidle' });
       await page.evaluate(() => document.fonts.ready);
+      if (path === '/' && width <= 800) {
+        const sizes = await page
+          .locator(
+            '.section-heading h2, .architecture-heading h2, #ecosystem-title, #why h2, .closing-reference-title, .contact-reference-intro h2',
+          )
+          .evaluateAll((els) => els.map((el) => parseFloat(getComputedStyle(el).fontSize)));
+        assert.ok(
+          sizes.length >= 6 && Math.max(...sizes) - Math.min(...sizes) < 0.1,
+          'Mobile homepage section headings share one type scale',
+        );
+        const stageTabs = page.getByRole('tablist', { name: 'Patient journey stages' });
+        for (const tab of await stageTabs.getByRole('tab').all()) {
+          await tab.click();
+          assert.ok(
+            await page
+              .locator('.journey-column:visible .journey-metric-card')
+              .evaluate(
+                (el) =>
+                  el.scrollHeight <= el.clientHeight + 1 &&
+                  el.scrollWidth <= el.clientWidth + 1,
+              ),
+            'Mobile dashboard content fits its compact card',
+          );
+        }
+        await stageTabs.getByRole('tab').first().click();
+        const diagramGap = await page.evaluate(
+          () =>
+            document.querySelector('.intelligence-mobile-description').getBoundingClientRect()
+              .top -
+            Math.max(
+              ...[...document.querySelectorAll('.intelligence-label')].map(
+                (el) => el.getBoundingClientRect().bottom,
+              ),
+            ),
+        );
+        assert.ok(diagramGap >= 12, 'Diagram labels retain space above the explanatory copy');
+      }
       assert.ok(
         await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
         `${path} ${width}px document fits`,

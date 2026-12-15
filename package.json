@@ -23,6 +23,7 @@
     "test:logo-wave": "node scripts/check-logo-wave.mjs",
     "test:audit": "node scripts/check-audit.mjs",
     "test:interactions": "node scripts/check-interactions.mjs",
+    "test:tab-rail": "node scripts/check-tab-rail.mjs",
     "test:journey-metrics": "node scripts/check-journey-metrics.mjs",
     "test:footer": "node scripts/check-footer.mjs",
     "test:pages": "node scripts/check-site-pages.mjs",

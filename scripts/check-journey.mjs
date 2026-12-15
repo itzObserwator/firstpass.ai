@@ -273,7 +273,7 @@ try {
     );
   }
   await mobile.emulateMedia({ reducedMotion: 'reduce' });
-  await expect(mobile.locator('.journey-mobile-arrival')).toBeHidden();
+  await expect(mobile.locator('.journey-mobile-arrival')).toBeVisible();
   await expect(mobile.locator('.journey-shared-surface')).toBeHidden();
   for (const index of [0, 1, 2]) {
     await tabs.nth(index).click();

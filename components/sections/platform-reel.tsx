@@ -10,11 +10,18 @@ import { pillars, site } from '@/content/firstpass';
 import { useReelHover } from '@/hooks/use-reel-hover';
 import { Icon } from '@/components/shared/icon';
 import LogoWave from '@/components/visuals/logo-wave';
+import { TabRail } from '@/components/shared/tab-rail';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 /** Desktop scroll reel; mobile uses accessible tabs, reduced-motion desktop stays static. */
-export function PlatformReel() {
+export function PlatformReel({
+  activePillar,
+  onPillarChange,
+}: {
+  activePillar: string;
+  onPillarChange: (value: string) => void;
+}) {
   const root = useRef<HTMLElement>(null);
   useReelHover(root);
   useGSAP(
@@ -51,27 +58,29 @@ export function PlatformReel() {
     { scope: root },
   );
   return (
-    <Tabs.Root defaultValue="0" asChild>
+    <Tabs.Root value={activePillar} onValueChange={onPillarChange} asChild>
       <section
         className="platform-reel"
         ref={root}
         id="capabilities"
         aria-label="Platform capabilities"
       >
-        <Tabs.List
-          className="compact-section-tabs capability-mobile-tabs"
-          aria-label="Platform capabilities"
-        >
-          {pillars.map((pillar, index) => (
-            <Tabs.Trigger
-              key={pillar.title}
-              value={String(index)}
-              aria-controls={`pillar-${index}`}
-            >
-              {pillar.title}
-            </Tabs.Trigger>
-          ))}
-        </Tabs.List>
+        <TabRail>
+          <Tabs.List
+            className="compact-section-tabs capability-mobile-tabs"
+            aria-label="Platform capabilities"
+          >
+            {pillars.map((pillar, index) => (
+              <Tabs.Trigger
+                key={pillar.title}
+                value={String(index)}
+                aria-controls={`pillar-${index}`}
+              >
+                {pillar.title}
+              </Tabs.Trigger>
+            ))}
+          </Tabs.List>
+        </TabRail>
         <div className="branch-scene">
           <div className="pillar-surface-anchor">
             <JourneySurface className="pillar-surface-destination" metric />
@@ -96,41 +105,48 @@ export function PlatformReel() {
                       ))}
                     </div>
                   </div>
-                  <div
-                    className="pillar-float-card"
-                    role="group"
-                    aria-label={`${pillar.title} metrics preview`}
-                  >
-                    <strong className={pillar.metric.length > 10 ? 'long-metric' : ''}>
-                      {pillar.metric.startsWith('✓') ? (
-                        <>
-                          <span className="pillar-confirmation-check">
-                            <Icon name="check" size={17} />
-                          </span>
-                          <span>{pillar.metric.replace(/^✓\s*/, '')}</span>
-                        </>
-                      ) : (
-                        pillar.metric
-                      )}
-                    </strong>
-                    <p className="pillar-metric-label">{pillar.metricLabel}</p>
-                    <a className="pillar-metric-action" href="/demo">
-                      {site.cta}
-                      <span aria-hidden="true">
-                        <Icon name="plus" size={9} />
-                      </span>
-                    </a>
-                  </div>
-                  <div
-                    className="branch-note branch-note-bottom"
-                    role="note"
-                    aria-label={`${pillar.title} workflow notification`}
-                  >
-                    <div className="branch-notification-heading">
-                      <span aria-hidden="true" />
-                      {pillar.title}
+                  <div className="pillar-card-composition">
+                    {activePillar === String(index) && (
+                      <div className="journey-mobile-arrival" aria-hidden="true">
+                        <JourneySurface className="journey-mobile-destination" metric />
+                      </div>
+                    )}
+                    <div
+                      className="pillar-float-card"
+                      role="group"
+                      aria-label={`${pillar.title} metrics preview`}
+                    >
+                      <strong className={pillar.metric.length > 10 ? 'long-metric' : ''}>
+                        {pillar.metric.startsWith('✓') ? (
+                          <>
+                            <span className="pillar-confirmation-check">
+                              <Icon name="check" size={17} />
+                            </span>
+                            <span>{pillar.metric.replace(/^✓\s*/, '')}</span>
+                          </>
+                        ) : (
+                          pillar.metric
+                        )}
+                      </strong>
+                      <p className="pillar-metric-label">{pillar.metricLabel}</p>
+                      <a className="pillar-metric-action" href="/demo">
+                        {site.cta}
+                        <span aria-hidden="true">
+                          <Icon name="plus" size={9} />
+                        </span>
+                      </a>
                     </div>
-                    <p>{pillar.detail}</p>
+                    <div
+                      className="branch-note branch-note-bottom"
+                      role="note"
+                      aria-label={`${pillar.title} workflow notification`}
+                    >
+                      <div className="branch-notification-heading">
+                        <span aria-hidden="true" />
+                        {pillar.title}
+                      </div>
+                      <p>{pillar.detail}</p>
+                    </div>
                   </div>
                 </article>
               </Tabs.Content>

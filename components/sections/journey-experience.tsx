@@ -14,6 +14,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 export function JourneyExperience() {
   const root = useRef<HTMLDivElement>(null);
   const [activeStage, setActiveStage] = useState('0');
+  const [activePillar, setActivePillar] = useState('0');
   useGSAP(
     () => {
       const media = gsap.matchMedia();
@@ -139,21 +140,19 @@ export function JourneyExperience() {
           );
           delete chapter.dataset.mobileHandoff;
           gsap.set(surface, { clearProps: 'all' });
+          gsap.set(destination, { clearProps: 'opacity,visibility' });
           gsap.set(destination, { clearProps: 'all' });
         };
       });
       return () => media.revert();
     },
-    { scope: root, dependencies: [activeStage], revertOnUpdate: true },
+    { scope: root, dependencies: [activeStage, activePillar], revertOnUpdate: true },
   );
   return (
     <div id="platform" className="journey-experience" ref={root} data-handoff="0">
       <JourneySurface className="journey-shared-surface" metric />
       <PatientJourney activeStage={activeStage} onStageChange={setActiveStage} />
-      <div className="journey-mobile-arrival" aria-hidden="true">
-        <JourneySurface className="journey-mobile-destination" metric />
-      </div>
-      <PlatformReel />
+      <PlatformReel activePillar={activePillar} onPillarChange={setActivePillar} />
     </div>
   );
 }

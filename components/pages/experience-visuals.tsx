@@ -5,6 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import gsap from 'gsap';
 import { Icon, agentIcons, type IconName } from '@/components/shared/icon';
 import type { EssentialCard, EssentialSection } from '@/content/essential-pages';
+import { TabRail } from '@/components/shared/tab-rail';
 gsap.registerPlugin(ScrollTrigger);
 
 function useChapters(count: number, scroll = false) {
@@ -51,7 +52,7 @@ function ChapterTabs({
   name: string;
   prefix: string;
 }) {
-  return (
+  const tabs = (
     <div className="exp-tabs" role="tablist" aria-label={name}>
       {labels.map((label, i) => (
         <button
@@ -80,6 +81,7 @@ function ChapterTabs({
       ))}
     </div>
   );
+  return name === 'Platform capabilities' ? <TabRail>{tabs}</TabRail> : tabs;
 }
 
 const capabilityIcons: IconName[] = ['calendar', 'message', 'payment', 'heart', 'growth'];

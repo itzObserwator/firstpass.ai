@@ -14,7 +14,10 @@ try {
     scrollTo({ top: el.getBoundingClientRect().top + scrollY - 85, behavior: 'instant' }),
   );
   await page.waitForTimeout(1200);
-  await expect(root.locator('h2')).toHaveText('Fits into the systemsyou already run.');
+  await expect(root.locator('.ecosystem-title-line')).toHaveText([
+    'Fits into the systems',
+    'you already run.',
+  ]);
   assert.deepEqual(
     await root
       .locator('.ecosystem-provider')
@@ -104,6 +107,7 @@ try {
   await mobile.goto(process.env.PREVIEW_URL || 'http://127.0.0.1:3000', {
     waitUntil: 'networkidle',
   });
+  await expect(mobile.locator('.ecosystem-title-line').first()).toBeVisible();
   await mobile
     .locator('#integrations')
     .evaluate((el) =>

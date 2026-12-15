@@ -1,0 +1,86 @@
+/* The desktop reel keeps its layout; mobile rails advertise content beyond the edge. */
+.capability-tab-rail,
+.tab-rail-viewport {
+  display: contents;
+}
+.tab-rail-controls {
+  display: none;
+}
+@media (max-width: 800px) {
+  .capability-tab-rail,
+  .tab-rail-viewport {
+    display: block;
+    min-width: 0;
+  }
+  .capability-tab-rail {
+    margin-bottom: 16px;
+  }
+  .journey-experience .capability-tab-rail {
+    width: calc(100% - 36px);
+    max-width: 440px;
+    margin: 0 auto 16px;
+  }
+  .journey-experience .capability-tab-rail .capability-mobile-tabs {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+  .tab-rail-viewport {
+    position: relative;
+  }
+  .capability-tab-rail .tab-rail-viewport > [role='tablist'] {
+    padding-inline: 6px;
+    scroll-padding-inline: 6px;
+  }
+  .tab-rail-viewport::before,
+  .tab-rail-viewport::after {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    bottom: 4px;
+    width: 24px;
+    pointer-events: none;
+  }
+  .capability-tab-rail[data-previous='true'] .tab-rail-viewport::before {
+    content: '';
+    left: 0;
+    background: linear-gradient(90deg, #fcfcfe, #fcfcfe00);
+  }
+  .capability-tab-rail[data-next='true'] .tab-rail-viewport::after {
+    content: '';
+    right: 0;
+    background: linear-gradient(90deg, #fcfcfe00, #fcfcfe);
+  }
+  .tab-rail-controls:not([hidden]) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 4px;
+    color: #625575;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .tab-rail-controls > div {
+    display: flex;
+    gap: 6px;
+  }
+  .tab-rail-controls button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid #ded6ef;
+    border-radius: 50%;
+    background: #f3effc;
+    color: #514078;
+    transition: background-color 180ms ease;
+  }
+  .tab-rail-controls button:disabled {
+    opacity: 0.4;
+  }
+  .tab-rail-controls button:not(:disabled):active {
+    background: #e6ddf7;
+  }
+}

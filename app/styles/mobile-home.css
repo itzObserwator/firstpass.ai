@@ -1,0 +1,473 @@
+.pillar-card-composition {
+  display: contents;
+}
+
+/* One mobile editorial system. Desktop composition and scene transforms remain owned
+   by their existing styles and scroll timelines. */
+@media (max-width: 800px) {
+  .home-page {
+    --home-heading: clamp(28px, 7.7vw, 32px);
+    --home-ink: #24222d;
+    --home-copy: #514a60;
+    --home-rule: #e4e0ed;
+    background: #fcfcfe;
+  }
+  .home-page .section-shell,
+  .home-page .closing-reference > .section-shell,
+  .home-page .comparison-reference .section-shell {
+    width: calc(100% - 40px);
+    max-width: 640px;
+    padding-inline: 0;
+  }
+  .home-page .journey-section,
+  .home-page .connected-section,
+  .home-page .ecosystem-section,
+  .home-page .comparison-reference {
+    padding-block: 56px;
+  }
+  .home-page .connected-section,
+  .home-page .ecosystem-section {
+    background: #fcfcfe;
+    border-top: 1px solid var(--home-rule);
+  }
+  .home-page .connected-section {
+    background: radial-gradient(ellipse at 22% 28%, #eeecff80, transparent 56%), #fff;
+  }
+  .home-page .section-heading,
+  .home-page .comparison-reference-heading {
+    margin-bottom: 28px;
+    text-align: left;
+  }
+  .home-page .section-heading h2,
+  .home-page .architecture-heading h2,
+  .home-page .ecosystem-intro h2,
+  .home-page .comparison-reference h2,
+  .home-page .closing-reference-title,
+  .home-page .contact-reference-intro h2 {
+    max-width: none;
+    margin: 0;
+    font-size: var(--home-heading);
+    font-weight: 450;
+    line-height: 1.16;
+    letter-spacing: -0.04em;
+    text-align: left;
+    color: var(--home-ink);
+    text-wrap: pretty;
+  }
+  .home-page .architecture-heading h2 > span,
+  .home-page .closing-line {
+    color: inherit;
+  }
+  .home-page .hospital-opening h1 {
+    font-size: clamp(32px, 8.7vw, 40px);
+    line-height: 1.08;
+    font-weight: 450;
+    letter-spacing: -0.04em;
+  }
+  .home-page .hospital-caption h2 {
+    font-size: clamp(24px, 6.7vw, 28px);
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+  }
+  .home-page .journey-column-heading h3,
+  .home-page .pillar-copy h3,
+  .home-page .connected-section .readiness-card-heading h3,
+  .home-page .readiness-heading h3 {
+    font-size: 22px;
+    line-height: 1.25;
+    font-weight: 450;
+    letter-spacing: -0.025em;
+    color: var(--home-ink);
+  }
+  .home-page .pillar-copy p,
+  .home-page .readiness-lead,
+  .home-page .readiness-details li,
+  .home-page .intelligence-mobile-description,
+  .home-page .ecosystem-copy p,
+  .home-page .comparison-reference-description,
+  .home-page .closing-reference-description,
+  .home-page .contact-reference-intro p {
+    font-size: 16px;
+    line-height: 1.6;
+    letter-spacing: 0;
+    color: var(--home-copy);
+  }
+  .home-page .journey-column-heading {
+    padding: 0 0 16px;
+  }
+  .home-page .journey-column-heading p {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--home-copy);
+  }
+  .home-page .journey-mobile-tabs {
+    padding: 4px;
+    gap: 4px;
+    border-radius: 14px;
+    background: #f0edf7;
+  }
+  .home-page .journey-mobile-tabs > button {
+    padding: 12px 6px;
+    min-height: 44px;
+    font-size: 14px;
+  }
+  .home-page .journey-grid {
+    gap: 20px;
+  }
+  .home-page .journey-reference .journey-art {
+    height: 380px;
+  }
+  .home-page .journey-reference .journey-tone-1 .journey-art {
+    height: 330px;
+  }
+  .home-page .journey-reference .journey-tone-2 .journey-art {
+    height: 350px;
+  }
+  .home-page .journey-art-background {
+    border-radius: 20px;
+  }
+  .home-page .journey-reference .journey-metric-card {
+    inset: 12px 8px 8px;
+    padding: 20px 16px;
+    border-radius: 16px;
+    box-shadow: inset 0 1px 0 #ffffff30;
+  }
+  .home-page .platform-reel {
+    padding-block: 28px 48px;
+  }
+  .home-page .capability-tab-rail {
+    width: calc(100% - 40px);
+    max-width: 640px;
+    margin-bottom: 28px;
+  }
+  .home-page .pillar-slides {
+    width: calc(100% - 40px);
+    max-width: 640px;
+  }
+  .home-page .pillar-copy {
+    padding: 0;
+  }
+  .home-page .pillar-agents {
+    margin-top: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+  }
+  .home-page .pillar-agents > span {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--home-copy);
+  }
+  .home-page .journey-experience .pillar-float-card {
+    position: absolute;
+    z-index: 3;
+    top: 0;
+    left: 0;
+    width: clamp(176px, 48%, 208px);
+    min-height: 0;
+    margin: 0;
+    padding: 14px;
+    border: 1px solid #ffffffb3;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #f6f7f4e0, #e9ece3c9);
+    box-shadow:
+      inset 0 1px 0 #ffffffa6,
+      0 12px 32px #222b2112;
+    backdrop-filter: blur(18px) saturate(110%);
+    -webkit-backdrop-filter: blur(18px) saturate(110%);
+  }
+  .home-page .journey-experience .pillar-float-card strong {
+    color: #232b28;
+    font-size: 30px;
+    line-height: 1.1;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+  }
+  .home-page .journey-experience .pillar-float-card strong.long-metric {
+    font-size: 18px;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+  }
+  .home-page .journey-experience .pillar-metric-label {
+    color: #586252;
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 6px 0 16px;
+  }
+  .home-page .journey-experience .pillar-metric-action {
+    min-height: 44px;
+    padding: 10px 8px;
+    gap: 6px;
+    border-radius: 16px;
+    background: #202723;
+    font-size: 14px;
+  }
+  .home-page .pillar-metric-action > span {
+    width: 14px;
+    height: 14px;
+    flex: 0 0 14px;
+  }
+  .home-page .pillar-card-composition {
+    display: block;
+    position: relative;
+    isolation: isolate;
+    height: clamp(450px, 125vw, 490px);
+    margin-top: 20px;
+  }
+  .home-page .journey-experience .branch-image {
+    top: 260px;
+    height: 360px;
+    opacity: 0.4;
+  }
+  .home-page .pillar-card-composition .journey-mobile-arrival {
+    display: block;
+    position: absolute;
+    z-index: 1;
+    top: 56px;
+    left: 50%;
+    width: min(78%, 300px);
+    max-width: none;
+    height: clamp(340px, 95vw, 380px);
+    margin: 0;
+    transform: translateX(-50%);
+  }
+  .home-page .pillar-card-composition .journey-mobile-destination {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    border-radius: 24px;
+    overflow: hidden;
+  }
+  .home-page .pillar-card-composition .journey-mobile-destination::before {
+    display: block;
+    inset: 0;
+    background:
+      linear-gradient(180deg, #29345d00 38%, #111b3940 70%, #101a38a6),
+      url('/images/patient-signal-portrait-v2.webp') center / cover;
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+  .home-page .journey-experience .branch-note-bottom {
+    position: absolute;
+    z-index: 4;
+    right: 0;
+    bottom: 0;
+    width: min(58%, 216px);
+    max-width: none;
+    margin: 0 0 0 auto;
+    padding: 6px;
+    border: 1px solid #ffffff83;
+    border-radius: 12px;
+    background: #d7ddd1ad;
+    box-shadow: 0 8px 25px #222b2114;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+  .home-page .branch-notification-heading {
+    display: flex;
+    padding: 4px 6px 8px;
+    font-size: 14px;
+    line-height: 1.4;
+    color: #485541;
+  }
+  .home-page .journey-experience .branch-note-bottom > p {
+    padding: 12px;
+    border: 1px solid #fff;
+    border-radius: 8px;
+    background: #fffffff2;
+    color: #343e31;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .home-page .intelligence-architecture {
+    margin-top: 40px;
+  }
+  .home-page .intelligence-mobile-description {
+    margin: 48px 0 0;
+    max-width: none;
+    text-align: left;
+  }
+  .home-page .connected-section .architecture-capabilities {
+    margin-top: 40px;
+  }
+  .home-page .connected-section .readiness-heading {
+    margin-bottom: 20px;
+  }
+  .home-page .connected-section .trust-groups.readiness-cards {
+    gap: 14px;
+    border: 0;
+  }
+  .home-page .connected-section .trust-groups.readiness-cards > .readiness-card {
+    padding: 22px 20px 8px;
+    border: 1px solid #e3dfed;
+    border-radius: 18px;
+    background: linear-gradient(140deg, #ffffffed, #f2f0faad);
+    box-shadow:
+      inset 0 1px #fff,
+      0 12px 36px #30214904;
+  }
+  .home-page .readiness-card-heading {
+    gap: 12px;
+  }
+  .home-page .readiness-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: #eeebfa;
+    color: #76618d;
+  }
+  .home-page .connected-section .readiness-lead {
+    margin: 12px 0 8px;
+  }
+  .home-page .readiness-details {
+    border-top: 1px solid var(--home-rule);
+  }
+  .home-page .readiness-details > summary {
+    min-height: 44px;
+    padding: 10px 0;
+    font-size: 14px;
+  }
+  .home-page .ecosystem-intro {
+    text-align: center;
+  }
+  .home-page .ecosystem-description {
+    display: none;
+  }
+  .home-page .ecosystem-intro h2 {
+    text-align: center;
+  }
+  .home-page .ecosystem-arc {
+    margin-top: 36px;
+  }
+  .home-page .ecosystem-copy {
+    max-width: none;
+    margin: 20px 0 0;
+    text-align: center;
+  }
+  .home-page .ecosystem-caption {
+    max-width: none;
+    margin: 0;
+  }
+  .home-page .integration-contact-link {
+    display: inline-flex;
+    margin-top: 18px;
+    min-height: 44px;
+    align-items: center;
+    font-size: 16px;
+  }
+  .home-page .comparison-reference {
+    min-height: 0;
+    background: #f5f3f9;
+  }
+  .home-page .comparison-reference-heading h2,
+  .home-page .comparison-reference-description {
+    text-align: center;
+  }
+  .home-page .comparison-reference-description {
+    max-width: none;
+    margin: 18px 0 0;
+    text-align: center;
+  }
+  .home-page .comparison-col-feature {
+    width: 44%;
+  }
+  .home-page .comparison-col-brand,
+  .home-page .comparison-col-legacy {
+    width: 28%;
+  }
+  .home-page .comparison-highlight {
+    left: 44%;
+    width: 28%;
+    border-radius: 12px;
+    background: #e7e0fa;
+    box-shadow: none;
+  }
+  .home-page .comparison-sheet {
+    border-radius: 12px;
+    box-shadow: none;
+  }
+  .home-page .comparison-table thead th,
+  .home-page .comparison-table thead th > span,
+  .home-page .comparison-table thead .comparison-legacy,
+  .home-page .comparison-table tbody th,
+  .home-page .comparison-table tbody td,
+  .home-page .comparison-table tbody .comparison-legacy {
+    padding: 14px 8px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--home-copy);
+    letter-spacing: 0;
+    white-space: normal;
+  }
+  .home-page .comparison-table thead th > span {
+    padding: 0;
+    gap: 4px;
+  }
+  .home-page .comparison-reference .comparison-waves {
+    opacity: 0.7;
+  }
+  .home-page .closing-reference {
+    padding-top: 56px;
+    background: linear-gradient(180deg, #f7f8f9, #f1eff6 42%, #fcfcfe 81%);
+  }
+  .home-page .closing-reference-heading {
+    padding-bottom: 36px;
+    text-align: center;
+  }
+  .home-page .closing-line {
+    display: block;
+  }
+  .home-page .closing-reference-title {
+    text-align: center;
+  }
+  .home-page .closing-reference-description {
+    max-width: none;
+    margin: 20px 0 0;
+    text-align: center;
+  }
+  .home-page .closing-showcase {
+    --closing-capsule-width: 70px;
+  }
+  .home-page .closing-nature {
+    display: inline-block;
+    width: 70px;
+    height: 0.8em;
+    margin-inline: 0.12em;
+    vertical-align: -0.06em;
+  }
+  .home-page .closing-reference-ending,
+  .home-page .closing-reference-actions,
+  .home-page .closing-reference-activity {
+    display: none;
+  }
+  .home-page .contact-reference-grid {
+    padding: 32px 0;
+    gap: 20px;
+  }
+  .home-page .contact-reference-intro p {
+    max-width: none;
+    margin-top: 14px;
+  }
+  .home-page .contact-reference-column:nth-child(2) a {
+    min-height: 48px;
+    font-size: 16px;
+  }
+  .home-page .contact-reference .site-footer {
+    padding-block: 28px;
+  }
+  .home-page .site-footer nav {
+    margin-top: 8px;
+    gap: 2px 20px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .home-page .pillar-card-composition .journey-mobile-arrival,
+    .home-page .pillar-card-composition .journey-mobile-destination {
+      opacity: 1 !important;
+      visibility: visible !important;
+    }
+  }
+}

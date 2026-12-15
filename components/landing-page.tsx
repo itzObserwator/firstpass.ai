@@ -15,7 +15,7 @@ export default function LandingPage() {
       </a>
       <div id="top" />
       <SiteHeader />
-      <main id="main">
+      <main id="main" className="home-page">
         <Hero />
         <JourneyExperience />
         <ConnectedPlatform />
