@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useMemo, useRef } from 'react';
-import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import { useFrame, useThree } from '@react-three/fiber';
+import { SceneCanvas } from './scene-canvas';
 import * as THREE from 'three';
 import {
   createLogoWave,
@@ -170,14 +171,17 @@ function Flow({ onReady, onFailure }: { onReady: () => void; onFailure: () => vo
 }
 export default function LogoWaveModel(props: { onReady: () => void; onFailure: () => void }) {
   return (
-    <Canvas
-      orthographic
-      camera={{ position: [0, 0, 15], zoom: 65, near: 0.1, far: 50 }}
-      dpr={[1, 1.75]}
-      frameloop="demand"
-      gl={{ alpha: true, antialias: true, preserveDrawingBuffer: true }}
+    <SceneCanvas
+      onFailure={props.onFailure}
+      options={{
+        orthographic: true,
+        camera: { position: [0, 0, 15], zoom: 65, near: 0.1, far: 50 },
+        dpr: [1, 1.75],
+        frameloop: 'demand',
+        gl: { alpha: true, antialias: true, preserveDrawingBuffer: true },
+      }}
     >
       <Flow {...props} />
-    </Canvas>
+    </SceneCanvas>
   );
 }

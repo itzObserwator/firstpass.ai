@@ -32,6 +32,12 @@ try {
     await capabilityTabs.getByRole('tab', { name: pillar.title, exact: true }).click();
     await expect(page.locator('.pillar-slide:visible')).toHaveCount(1);
     await expect(page.locator('.pillar-slide:visible h3')).toHaveText(pillar.title);
+    const trigger = capabilityTabs.getByRole('tab', { name: pillar.title, exact: true });
+    const panelId = await trigger.getAttribute('aria-controls');
+    const panel = page.locator(`[id="${panelId}"]`);
+    await expect(panel).toHaveCount(1);
+    await expect(panel).toHaveAttribute('role', 'tabpanel');
+    await expect(panel).toHaveAttribute('aria-labelledby', await trigger.getAttribute('id'));
     await expect(page.locator('.pillar-slide:visible .pillar-float-card')).toHaveAttribute(
       'aria-label',
       `${pillar.title} metrics preview`,

@@ -986,7 +986,7 @@
 
 /* Paired sculptural ribbons derived from the Firstpass mark. */
 .logo-wave { position: absolute; inset: 0; pointer-events: none; }
-.logo-wave-fallback { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: fill; }
+.logo-wave-fallback { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
 .logo-wave canvas { position: relative; z-index: 1; }
 .logo-wave.is-ready .logo-wave-fallback { opacity: 0; }
 

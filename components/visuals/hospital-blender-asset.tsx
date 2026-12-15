@@ -1,6 +1,5 @@
 'use client';
-import { useEffect, useMemo } from 'react';
-import { MeshReflectorMaterial } from '@react-three/drei/core/MeshReflectorMaterial';
+import { lazy, useEffect, useMemo } from 'react';
 import { useLoader, useThree } from '@react-three/fiber';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
@@ -8,6 +7,7 @@ import * as THREE from 'three';
 
 export const HOSPITAL_MODEL = '/models/firstpass-hospital-v4.glb';
 const decoder = new DRACOLoader().setDecoderPath('/models/draco/');
+const HospitalFloor = lazy(() => import('./hospital-floor'));
 /** The rendered architecture is the actual Blender export, not a second JS model. */
 export function HospitalBlenderAsset({ compact = false }: { compact?: boolean }) {
   const gltf = useLoader(GLTFLoader, HOSPITAL_MODEL, (loader) =>
@@ -49,23 +49,7 @@ export function HospitalBlenderAsset({ compact = false }: { compact?: boolean })
     <>
       <primitive object={asset.scene} dispose={null} />
       {asset.floorGeometry && asset.floorMaterial && (
-        <mesh geometry={asset.floorGeometry} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-          <MeshReflectorMaterial
-            map={asset.floorMaterial.map}
-            normalMap={asset.floorMaterial.normalMap}
-            normalScale={asset.floorMaterial.normalScale}
-            roughnessMap={asset.floorMaterial.roughnessMap}
-            color="#ffffff"
-            roughness={0.9}
-            metalness={0.02}
-            resolution={512}
-            blur={[180, 70]}
-            mixBlur={1}
-            mixStrength={0.4}
-            mirror={0.08}
-            depthScale={0}
-          />
-        </mesh>
+        <HospitalFloor geometry={asset.floorGeometry} material={asset.floorMaterial} />
       )}
     </>
   );

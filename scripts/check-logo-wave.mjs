@@ -88,6 +88,12 @@ try {
     waitUntil: 'networkidle',
   });
   await expect(m.locator('.logo-wave canvas')).toHaveCount(0);
+  await m.locator('.logo-wave').scrollIntoViewIfNeeded();
+  const fallback = m.locator('.logo-wave img');
+  await expect
+    .poll(() => fallback.evaluate((img) => img.currentSrc))
+    .toContain('/images/logo-wave-mobile.webp');
+  await expect(fallback).toHaveCSS('object-fit', 'cover');
   assert.ok(
     requests.every((url) => /\/models\/(?:firstpass-hospital-v4\.glb|draco\/)/.test(url)),
     'Mobile loads only the requested hospital assets; the wave remains a static fallback',

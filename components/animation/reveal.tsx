@@ -1,11 +1,9 @@
 'use client';
-
+import { useEffect, useRef, type ReactNode } from 'react';
+import gsap from 'gsap';
 import { useMotionPreference } from '@/hooks/use-motion-preference';
 
-import { motion } from 'framer-motion';
-import type { ReactNode } from 'react';
-
-/** Synex's soft upward reveal, shared by every non-pinned section. */
+/** Share the existing GSAP runtime; observe each reveal once instead of shipping another engine. */
 export function Reveal({
   children,
   className = '',
@@ -15,17 +13,48 @@ export function Reveal({
   className?: string;
   delay?: number;
 }) {
+  const root = useRef<HTMLDivElement>(null);
   const reduced = useMotionPreference();
-  if (reduced) return <div className={className}>{children}</div>;
+  useEffect(() => {
+    const node = root.current;
+    if (!node) return;
+    if (reduced || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      gsap.set(node, { clearProps: 'opacity,transform,filter' });
+      return;
+    }
+    let tween: gsap.core.Tween | undefined;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.intersectionRatio < 0.12) return;
+        observer.disconnect();
+        tween = gsap.to(node, {
+          opacity: 1,
+          y: 0,
+          filter: 'blur(0px)',
+          duration: 0.8,
+          delay,
+          ease: 'power3.out',
+        });
+      },
+      { threshold: 0.12 },
+    );
+    observer.observe(node);
+    return () => {
+      observer.disconnect();
+      tween?.kill();
+    };
+  }, [reduced, delay]);
   return (
-    <motion.div
+    <div
+      ref={root}
       className={className}
-      initial={reduced ? false : { opacity: 0, y: 30, filter: 'blur(5px)' }}
-      whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] }}
+      style={
+        reduced
+          ? undefined
+          : { opacity: 0, transform: 'translateY(30px)', filter: 'blur(5px)' }
+      }
     >
       {children}
-    </motion.div>
+    </div>
   );
 }

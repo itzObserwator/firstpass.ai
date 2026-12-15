@@ -63,7 +63,11 @@ export function PlatformReel() {
           aria-label="Platform capabilities"
         >
           {pillars.map((pillar, index) => (
-            <Tabs.Trigger key={pillar.title} value={String(index)}>
+            <Tabs.Trigger
+              key={pillar.title}
+              value={String(index)}
+              aria-controls={`pillar-${index}`}
+            >
               {pillar.title}
             </Tabs.Trigger>
           ))}

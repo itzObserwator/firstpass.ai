@@ -73,7 +73,42 @@ export default function HospitalWalkScene({
     // Compile while the still image is visible. Parallel shader compilation avoids
     // blocking interaction on the first full hospital render.
     gl.compileAsync(scene, camera)
-      .then(() => {
+      .then(async () => {
+        if (compact) {
+          const textures = new Set<THREE.Texture>();
+          scene.traverse((object) => {
+            if (!(object instanceof THREE.Mesh)) return;
+            const materials = Array.isArray(object.material)
+              ? object.material
+              : [object.material];
+            for (const material of materials) {
+              const maps = material as THREE.MeshStandardMaterial;
+              for (const texture of [
+                maps.map,
+                maps.normalMap,
+                maps.roughnessMap,
+                maps.metalnessMap,
+                maps.emissiveMap,
+                maps.alphaMap,
+                maps.aoMap,
+              ]) {
+                if (texture) textures.add(texture);
+              }
+            }
+          });
+          // Upload one texture per task, leaving input/rendering opportunities
+          // between uploads instead of one long first-frame GPU upload.
+          for (const texture of textures) {
+            if (cancelled) return;
+            const scheduler = (
+              globalThis as typeof globalThis & { scheduler?: { yield: () => Promise<void> } }
+            ).scheduler;
+            if (scheduler?.yield) await scheduler.yield();
+            else await new Promise<void>((resolve) => setTimeout(resolve, 0));
+            if (cancelled) return;
+            gl.initTexture(texture);
+          }
+        }
         if (!cancelled) onPrepared();
       })
       .catch(() => {
@@ -82,7 +117,7 @@ export default function HospitalWalkScene({
     return () => {
       cancelled = true;
     };
-  }, [gl, scene, camera, onPrepared, onFailure]);
+  }, [gl, scene, camera, compact, onPrepared, onFailure]);
   const target = useRef(0),
     current = useRef(0),
     first = useRef(true);

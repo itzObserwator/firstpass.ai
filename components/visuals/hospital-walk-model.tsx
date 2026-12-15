@@ -1,8 +1,10 @@
 'use client';
-import { Component, Suspense, useCallback, useState, type ReactNode } from 'react';
-import { Canvas } from '@react-three/fiber';
+import { Component, Suspense, lazy, useCallback, useState, type ReactNode } from 'react';
+import { SceneCanvas } from './scene-canvas';
 import HospitalWalkScene from './hospital-walk-scene';
-import { HospitalFinish } from './hospital-finish';
+const HospitalFinish = lazy(() =>
+  import('./hospital-finish').then((module) => ({ default: module.HospitalFinish })),
+);
 class ModelBoundary extends Component<
   { children: ReactNode; onFailure: () => void },
   { failed: boolean }
@@ -37,15 +39,18 @@ export default function HospitalWalkModel({ compact = false }: { compact?: boole
     >
       {!failed && (
         <ModelBoundary onFailure={onFailure}>
-          <Canvas
-            frameloop={prepared ? 'demand' : 'never'}
-            shadows
-            dpr={compact ? 1.25 : [1, 1.5]}
-            camera={{ position: [0, 1.65, 6], fov: compact ? 70 : 56, near: 0.08, far: 140 }}
-            gl={{
-              antialias: true,
-              powerPreference: 'low-power',
-              preserveDrawingBuffer: !compact,
+          <SceneCanvas
+            onFailure={onFailure}
+            options={{
+              frameloop: prepared ? 'demand' : 'never',
+              shadows: true,
+              dpr: compact ? 1.25 : [1, 1.5],
+              camera: { position: [0, 1.65, 6], fov: compact ? 70 : 56, near: 0.08, far: 140 },
+              gl: {
+                antialias: true,
+                powerPreference: 'low-power',
+                preserveDrawingBuffer: !compact,
+              },
             }}
           >
             <Suspense fallback={null}>
@@ -57,7 +62,7 @@ export default function HospitalWalkModel({ compact = false }: { compact?: boole
               />
               {!compact && <HospitalFinish />}
             </Suspense>
-          </Canvas>
+          </SceneCanvas>
         </ModelBoundary>
       )}
     </div>

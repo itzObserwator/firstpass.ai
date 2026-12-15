@@ -63,15 +63,23 @@ export default function LogoWave() {
       data-hovered="false"
       data-reveal="0"
     >
-      <img
-        className="logo-wave-fallback"
-        src="/images/logo-wave.webp"
-        alt=""
-        width="1800"
-        height="540"
-        loading="lazy"
-        decoding="async"
-      />
+      <picture>
+        <source
+          media="(max-width: 800px)"
+          srcSet="/images/logo-wave-mobile.webp"
+          width="900"
+          height="600"
+        />
+        <img
+          className="logo-wave-fallback"
+          src="/images/logo-wave.webp"
+          alt=""
+          width="1800"
+          height="540"
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
       {enabled && !failed && (
         <WaveBoundary onFailure={onFailure}>
           <LogoWaveModel onReady={onReady} onFailure={onFailure} />

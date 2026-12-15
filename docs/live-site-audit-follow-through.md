@@ -83,3 +83,7 @@ The user explicitly requested removal of the visible “Illustrative sample” l
 ## Remaining illustrative wording, 15 December 2026
 
 The user's expanded request removes all remaining illustrative labels, including the hero's “Illustrative patient journey” and the previously screen-reader-only sample notes. Preview widgets retain descriptive accessible group names, and the comparison retains a descriptive table caption, without that wording. Source snapshots remain unchanged, and placeholder metrics are still previews rather than verified customer outcomes. This supersedes the narrower sample-label presentation request above.
+
+## Updated mobile performance report, 15 December 2026
+
+The subsequent mobile PDF has been reproduced and addressed with tab accessibility repairs, proportionate mobile artwork, smaller scene bundles and less blocking startup work. See [the mobile measurements and verification](mobile-audit-followup-2026-12-15.md). The actual hospital and scroll-driven mobile animations remain enabled. Preview indexing remains disabled; deployed and physical-device checks remain open.
