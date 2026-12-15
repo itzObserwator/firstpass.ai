@@ -124,7 +124,7 @@ export function Comparison() {
           <div className="comparison-highlight" aria-hidden="true" />
           <div className="comparison-table-wrap">
             <table className="comparison-table">
-              <caption className="sr-only">Illustrative sample</caption>
+              <caption className="sr-only">Platform comparison preview</caption>
               <colgroup>
                 <col className="comparison-col-feature" />
                 <col className="comparison-col-brand" />

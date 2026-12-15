@@ -25,7 +25,10 @@ try {
   await expect(panel.locator('.branch-note p')).toHaveText(pillars[4].detail);
   await expect(panel.locator('.branch-notification-heading')).toHaveText(pillars[4].title);
   await expect(panel.getByRole('link', { name: site.cta })).toHaveAttribute('href', '/demo');
-  await expect(panel.locator('.sample-disclosure')).toHaveText('Illustrative sample');
+  await expect(panel.locator('.pillar-float-card')).toHaveAttribute(
+    'aria-label',
+    `${pillars[4].title} metrics preview`,
+  );
   await expect(panel.locator('.pillar-copy')).toHaveCSS('clip-path', 'inset(50%)');
   const anchor = await page.locator('.pillar-surface-anchor').boundingBox();
   assert.ok(
@@ -114,7 +117,7 @@ try {
   }
   assert.deepEqual(errors, []);
   console.log(
-    'Passed: two-widget composition, source values/action/sample labels, unchanged middle geometry, left-to-right journey labels/values/marker and hover reset, five mobile panels, touch targets, no overflow or runtime errors.',
+    'Passed: two-widget composition, source values/action/preview descriptions, unchanged middle geometry, left-to-right journey labels/values/marker and hover reset, five mobile panels, touch targets, no overflow or runtime errors.',
   );
 } finally {
   await browser.close();

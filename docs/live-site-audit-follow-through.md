@@ -79,3 +79,7 @@ The user requested a local light-mode form and direct demo navigation. `/demo` n
 ## Sample-label presentation, 15 December 2026
 
 The user explicitly requested removal of the visible “Illustrative sample” labels throughout the website. These notes now use the existing screen-reader-only utility across the journey cards, capability cards, chart, activity feed and remaining preview components. Visible label spacing is removed; the notes remain in the accessibility tree where their parent is accessible. Source snapshots remain intact. This supersedes earlier instructions to keep these notes visible; illustrative numbers remain examples, not verified customer outcomes. The distinct hero wording “Illustrative patient journey” was not part of this label request.
+
+## Remaining illustrative wording, 15 December 2026
+
+The user's expanded request removes all remaining illustrative labels, including the hero's “Illustrative patient journey” and the previously screen-reader-only sample notes. Preview widgets retain descriptive accessible group names, and the comparison retains a descriptive table caption, without that wording. Source snapshots remain unchanged, and placeholder metrics are still previews rather than verified customer outcomes. This supersedes the narrower sample-label presentation request above.

@@ -95,11 +95,8 @@ export function PlatformReel() {
                   <div
                     className="pillar-float-card"
                     role="group"
-                    aria-label={`${pillar.title} sample metric`}
+                    aria-label={`${pillar.title} metrics preview`}
                   >
-                    <span className="pillar-card-info" aria-hidden="true">
-                      i
-                    </span>
                     <strong className={pillar.metric.length > 10 ? 'long-metric' : ''}>
                       {pillar.metric.startsWith('✓') ? (
                         <>
@@ -119,7 +116,6 @@ export function PlatformReel() {
                         <Icon name="plus" size={9} />
                       </span>
                     </a>
-                    <span className="sample-disclosure sr-only">Illustrative sample</span>
                   </div>
                   <div
                     className="branch-note branch-note-bottom"

@@ -44,9 +44,7 @@ try {
   }
   await expect(page.locator('#journey .journey-tasks')).toHaveCount(0);
   for (let index = 0; index < 3; index++) {
-    await expect(cards.nth(index).locator('.sample-disclosure')).toHaveText(
-      'Illustrative sample',
-    );
+    await expect(cards.nth(index)).toHaveAttribute('aria-label', /metrics preview$/);
     const words = (await cards.nth(index).innerText()).trim().split(/\s+/).length;
     assert.ok(words <= 35, `Card ${index + 1} has a concise text hierarchy (${words} words)`);
   }
@@ -81,7 +79,7 @@ try {
     .screenshot({ path: '/tmp/firstpass-journey-cards-simplified.png' });
   assert.deepEqual(errors, []);
   console.log(
-    'Passed: three source-backed metric layouts, truthful funnel geometry, concise text budgets, no task lists, sample labels, six viewport widths, no clipping or runtime errors.',
+    'Passed: three source-backed metric layouts, truthful funnel geometry, concise text budgets, no task lists, preview descriptions, six viewport widths, no clipping or runtime errors.',
   );
 } finally {
   await browser.close();

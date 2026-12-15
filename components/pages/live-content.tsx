@@ -322,7 +322,7 @@ export function LiveContent({
                 {section.sample ? (
                   <details className="live-sample-disclosure">
                     <summary>
-                      Illustrative screen with sample data
+                      Screen preview
                       <Icon name="plus" size={15} />
                     </summary>
                     <SectionBlocks section={section} page={page} />

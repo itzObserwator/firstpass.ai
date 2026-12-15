@@ -62,7 +62,6 @@ export function JourneySurface({
           <div className="surface-metric-heading">
             <span />
             <span>{selectedLabel}</span>
-            <span className="surface-metric-info">i</span>
           </div>
           <svg className="surface-metric-ribbon" viewBox="0 0 300 112" fill="none">
             <defs>
@@ -115,7 +114,6 @@ export function JourneySurface({
             <span>{stages[0][0]}</span>
             <span>{stages.at(-1)![0]}</span>
           </div>
-          <span className="sample-disclosure sr-only">Illustrative sample</span>
         </div>
       ) : (
         <svg className="journey-surface-orbits" viewBox="0 0 240 260" fill="none">

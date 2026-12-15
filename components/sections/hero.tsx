@@ -219,12 +219,11 @@ export function Hero() {
               </button>
             ))}
           </div>
-          <aside className="hospital-activity" aria-label="Illustrative Firstpass activity">
+          <aside className="hospital-activity" aria-label="Firstpass activity preview">
             <p>
               <Icon name="check" size={14} />
               {current.action}
             </p>
-            <small>Illustrative patient journey</small>
           </aside>
           <span className="hospital-scroll" aria-hidden="true">
             Scroll to explore <Icon name="down" size={14} />

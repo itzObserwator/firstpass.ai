@@ -78,7 +78,6 @@ export function PageDirectory({
                       <Icon name={item.icon || 'workflow'} size={36} />
                     </strong>
                   )}
-                  <span className="sample-disclosure sr-only">Illustrative sample</span>
                 </div>
               </div>
               {item.category && <small>{item.category}</small>}

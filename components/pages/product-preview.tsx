@@ -41,19 +41,19 @@ export function ProductPreview({ page }: { page: PageDefinition }) {
   return (
     <div
       className={`product-preview ${corporate ? 'preview-corporate' : ''}`}
-      aria-label={
-        agent ? `${agent.name} illustrative preview` : 'Firstpass illustrative product preview'
-      }
+      aria-label={agent ? `${agent.name} preview` : 'Firstpass product preview'}
     >
       <div className="preview-toolbar">
         <span className="preview-brand">
           <img src="/images/firstpass-mark.svg" alt="" width="15" height="21" />
           {site.name}
         </span>
-        <span className={agent?.status ? 'preview-status' : 'sample-disclosure sr-only'}>
-          <i />
-          {agent?.status || 'Illustrative sample'}
-        </span>
+        {agent?.status && (
+          <span className="preview-status">
+            <i />
+            {agent.status}
+          </span>
+        )}
       </div>
       {page.kind === 'agents' && (
         <div className="preview-switcher" role="group" aria-label="Preview an AI agent">
@@ -143,7 +143,6 @@ export function ProductPreview({ page }: { page: PageDefinition }) {
           </div>
         </>
       )}
-      <span className="sample-disclosure sr-only">Illustrative sample</span>
     </div>
   );
 }

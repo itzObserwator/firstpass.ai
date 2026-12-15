@@ -23,16 +23,18 @@ try {
     await stageTabs.getByRole('tab', { name: stage.title, exact: true }).click();
     await expect(page.locator('.journey-column:visible')).toHaveCount(1);
     await expect(page.locator('.journey-column:visible h3')).toHaveText(stage.title);
-    await expect(
-      page.locator('.journey-column:visible .journey-metric-card .sample-disclosure'),
-    ).toHaveText('Illustrative sample');
+    await expect(page.locator('.journey-column:visible .journey-metric-card')).toHaveAttribute(
+      'aria-label',
+      `${stage.title} metrics preview`,
+    );
   }
   for (const pillar of pillars) {
     await capabilityTabs.getByRole('tab', { name: pillar.title, exact: true }).click();
     await expect(page.locator('.pillar-slide:visible')).toHaveCount(1);
     await expect(page.locator('.pillar-slide:visible h3')).toHaveText(pillar.title);
-    await expect(page.locator('.pillar-slide:visible .sample-disclosure')).toHaveText(
-      'Illustrative sample',
+    await expect(page.locator('.pillar-slide:visible .pillar-float-card')).toHaveAttribute(
+      'aria-label',
+      `${pillar.title} metrics preview`,
     );
   }
   await capabilityTabs.getByRole('tab').first().focus();

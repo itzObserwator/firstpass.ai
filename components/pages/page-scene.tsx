@@ -25,7 +25,6 @@ export function PageScene({ page }: { page: PageDefinition }) {
             <Dashboard />
           </div>
         </div>
-        <span className="sample-disclosure sr-only">Illustrative sample</span>
         <img
           className="subpage-foreground-rocks"
           src="/images/moss-rocks.webp"
@@ -79,7 +78,6 @@ export function PageScene({ page }: { page: PageDefinition }) {
                 ))}
               </div>
               <p className="scene-chat-confirmation">{agent.note}</p>
-              <span className="sample-disclosure sr-only">Illustrative sample</span>
             </div>
           </div>
         </div>
@@ -141,7 +139,6 @@ export function PageScene({ page }: { page: PageDefinition }) {
                   <i key={i} style={{ height: `${height}%` }} />
                 ))}
               </div>
-              <span className="sample-disclosure sr-only">Illustrative sample</span>
             </div>
             <div className="scene-floating-metric scene-float-left">
               <span className="scene-icon">
@@ -207,7 +204,6 @@ export function PageScene({ page }: { page: PageDefinition }) {
                       />
                       <strong>{feed[i]?.[0] || stage.tasks[0][0]}</strong>
                       <p>{feed[i]?.[1] || stage.tasks[0][1]}</p>
-                      <small className="sample-disclosure sr-only">Illustrative sample</small>
                     </div>
                   </Tabs.Content>
                 ))}

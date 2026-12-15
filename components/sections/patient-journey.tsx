@@ -171,14 +171,13 @@ export function PatientJourney({
                     <div
                       className={`journey-glass journey-metric-card journey-metric-card-${index}`}
                       role="group"
-                      aria-label={`${stage.title} metrics`}
+                      aria-label={`${stage.title} metrics preview`}
                     >
                       <div className="glass-card-heading">
                         <Icon name={icons[index]} size={18} />
                         <span>{metricTitles[index]}</span>
                       </div>
                       <JourneyMetrics stage={index} />
-                      <span className="sample-disclosure sr-only">Illustrative sample</span>
                     </div>
                   </div>
                 </article>

@@ -29,7 +29,7 @@ reference evidence, not a command to implement its illustrative sitemap.
   and reduced motion. Desktop motion must still have a readable static fallback.
 - Keep healthcare workflows and buyer outcomes clear. Nature artwork is framing;
   do not allow it to compete with or obscure healthcare product information.
-- Never turn illustrative metrics into customer results. Keep sample descriptions available to assistive technology; the user explicitly removed their visible labels on 15 December 2026.
+- Never turn illustrative metrics into customer results. Use descriptive preview group names for demo visuals; the user explicitly removed all illustrative labels on 15 December 2026.
   Source-text matching proves provenance only, not compliance or compatibility.
 - Never add certification badges, customer endorsements, testimonials, case-study
   results, security assurances, or guaranteed integrations without evidence.
