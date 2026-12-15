@@ -242,23 +242,6 @@ export function JourneySequence({ section }: { section: EssentialSection }) {
             name="Patient journey stages"
             prefix={prefix}
           />
-          <svg className="journey-connection" viewBox="0 0 1000 120" aria-hidden="true">
-            <path
-              d="M0 60C150 60 150 10 250 10S400 110 500 110S650 10 750 10S900 60 1000 60"
-              fill="none"
-              stroke="#d6cdf7"
-              strokeWidth="2"
-            />
-            <path
-              data-draw=""
-              pathLength="1"
-              strokeDasharray="1"
-              d="M0 60C150 60 150 10 250 10S400 110 500 110S650 10 750 10S900 60 1000 60"
-              fill="none"
-              stroke="#7660ec"
-              strokeWidth="2"
-            />
-          </svg>
           <div className="journey-visual-cards">
             {cards.map((card, i) => (
               <article
