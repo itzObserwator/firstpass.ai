@@ -21,7 +21,7 @@ const stops = [
     image: 'reception',
   },
   {
-    name: 'OPD consultation',
+    name: 'Consultation',
     title: 'Every next step, connected.',
     action: 'Patient journey connected',
     progress: 0.51,
