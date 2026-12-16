@@ -91,3 +91,7 @@ The subsequent mobile PDF has been reproduced and addressed with tab accessibili
 ## Interaction polish
 
 Shared controls, disclosures and demo states now have finite feedback animations, with lightweight entrances for Demo and Security. See [interaction behavior and verification](micro-interactions.md). Reduced motion, keyboard focus, static content and existing mobile scroll sequences are preserved. No additional animation engine or 3D scene was introduced.
+
+## Requested mobile scroll chapter — 16 December 2026
+
+The user explicitly requested the desktop capability scroll sequence on mobile, replacing the separate capability pills/copy block with content inside the portrait-card scene. Normal-motion mobile therefore now uses one pinned, scroll-driven five-step chapter, with previous/next buttons for keyboard navigation. This is a deliberate exception to the earlier tab-only normal-motion layout and short normal-motion document goal. Reduced motion retains selectable compact panels; no-JavaScript content remains readable. The reduced-motion audit budgets still apply. See [mobile implementation and checks](mobile-home-design.md#mobile-scroll-reel--16-december-2026).

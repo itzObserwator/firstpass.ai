@@ -53,6 +53,55 @@ export function PlatformReel({
             .to(panel, { autoAlpha: 1, y: 0, duration: 0.35 }, i - 0.1);
         });
       });
+      mm.add('(max-width: 800px) and (prefers-reduced-motion: no-preference)', () => {
+        const section = root.current!;
+        const scene = section.querySelector<HTMLElement>('.branch-scene')!;
+        const panels = [...section.querySelectorAll<HTMLElement>('.pillar-slide')];
+        let current = -1;
+        section.classList.add('is-mobile-reel');
+        const select = (index: number, immediate = false) => {
+          if (index === current) return;
+          current = index;
+          section.dataset.mobileReelIndex = String(index);
+          panels.forEach((panel, i) => {
+            const active = i === index;
+            // Only the current content participates in keyboard and screen-reader navigation.
+            panel.inert = !active;
+            panel.setAttribute('aria-hidden', String(!active));
+            panel.dataset.reelActive = String(active);
+            gsap.to(panel, {
+              autoAlpha: active ? 1 : 0,
+              y: active ? 0 : i < index ? -12 : 12,
+              duration: immediate ? 0 : 0.22,
+              overwrite: true,
+              ease: 'power2.out',
+            });
+          });
+        };
+        select(0, true);
+        const trigger = ScrollTrigger.create({
+          id: 'mobile-pillar-reel',
+          trigger: scene,
+          start: 'top 68px',
+          end: () => `+=${Math.max(420, innerHeight * 0.7) * (panels.length - 1)}`,
+          pin: true,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => select(Math.round(self.progress * (panels.length - 1))),
+          onRefresh: (self) => select(Math.round(self.progress * (panels.length - 1)), true),
+        });
+        return () => {
+          trigger.kill();
+          section.classList.remove('is-mobile-reel');
+          delete section.dataset.mobileReelIndex;
+          panels.forEach((panel) => {
+            panel.inert = false;
+            panel.removeAttribute('aria-hidden');
+            delete panel.dataset.reelActive;
+          });
+          gsap.set(panels, { clearProps: 'opacity,visibility,transform' });
+        };
+      });
       return () => mm.revert();
     },
     { scope: root },
@@ -82,6 +131,9 @@ export function PlatformReel({
           </Tabs.List>
         </TabRail>
         <div className="branch-scene">
+          <div className="journey-mobile-arrival mobile-reel-portrait" aria-hidden="true">
+            <JourneySurface className="journey-mobile-destination" metric />
+          </div>
           <div className="pillar-surface-anchor">
             <JourneySurface className="pillar-surface-destination" metric />
           </div>

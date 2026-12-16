@@ -82,7 +82,7 @@ export function JourneyExperience() {
         const panel = chapter.querySelector<HTMLElement>(`.journey-tone-${activeStage}`)!;
         const origin = panel.querySelector<HTMLElement>('.journey-art-background')!;
         const destination = chapter.querySelector<HTMLElement>(
-          '.journey-mobile-arrival .journey-mobile-destination',
+          '.mobile-reel-portrait .journey-mobile-destination',
         )!;
         const surface = chapter.querySelector<HTMLElement>('.journey-shared-surface')!;
         chapter.classList.add('is-mobile-connected');
@@ -93,9 +93,11 @@ export function JourneyExperience() {
         const transition = ScrollTrigger.create({
           id: 'journey-mobile-handoff',
           trigger: panel.querySelector('.journey-art'),
-          start: 'bottom bottom-=40',
+          // Let the dashboard be read before its backing plate starts travelling.
+          start: () => `bottom top+=${Math.min(innerHeight * 0.36, 300)}`,
           endTrigger: destination.parentElement,
-          end: 'top 120px',
+          end: () =>
+            `top ${68 + parseFloat(getComputedStyle(destination.parentElement!).top)}px`,
           invalidateOnRefresh: true,
           onUpdate: schedule,
           onRefresh: schedule,
@@ -106,15 +108,22 @@ export function JourneyExperience() {
           const from = origin.getBoundingClientRect();
           const to = destination.parentElement!.getBoundingClientRect();
           const arrived = progress >= 0.9999;
+          const width = gsap.utils.interpolate(from.width, to.width, progress);
           gsap.set(surface, {
-            x: gsap.utils.interpolate(from.left, to.left, progress),
+            // Resize about the original centre, keeping the mobile path vertical.
+            x: from.left + from.width / 2 - width / 2,
             y: gsap.utils.interpolate(from.top, to.top, progress),
-            width: gsap.utils.interpolate(from.width, to.width, progress),
+            width,
             height: gsap.utils.interpolate(from.height, to.height, progress),
             borderRadius: gsap.utils.interpolate(23, 28, progress),
             autoAlpha: progress > 0 && !arrived ? 1 : 0,
             '--mobile-portrait-opacity': gsap.utils.clamp(0, 1, (progress - 0.5) / 0.5),
           });
+          chapter.style.setProperty(
+            '--mobile-outgoing-opacity',
+            String(gsap.utils.clamp(0, 1, 1 - progress / 0.18)),
+          );
+          chapter.classList.toggle('is-mobile-ui-cleared', progress >= 0.18);
           gsap.set(destination, { autoAlpha: arrived ? 1 : 0 });
           chapter.classList.toggle('is-mobile-transferring', progress > 0);
           chapter.classList.toggle('is-mobile-settled', arrived);
@@ -137,10 +146,11 @@ export function JourneyExperience() {
             'is-mobile-connected',
             'is-mobile-transferring',
             'is-mobile-settled',
+            'is-mobile-ui-cleared',
           );
+          chapter.style.removeProperty('--mobile-outgoing-opacity');
           delete chapter.dataset.mobileHandoff;
           gsap.set(surface, { clearProps: 'all' });
-          gsap.set(destination, { clearProps: 'opacity,visibility' });
           gsap.set(destination, { clearProps: 'all' });
         };
       });

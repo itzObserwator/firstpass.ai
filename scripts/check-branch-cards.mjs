@@ -94,7 +94,7 @@ try {
       const mobileMetric = await active.locator('.pillar-float-card').boundingBox();
       const mobileNote = await active.locator('.branch-note').boundingBox();
       assert.ok(
-        copy.y + copy.height <= mobileMetric.y,
+        copy.y + copy.height <= mobileMetric.y || copy.x + copy.width <= mobileMetric.x,
         'Mobile copy stays clear of the floating metric',
       );
       assert.ok(

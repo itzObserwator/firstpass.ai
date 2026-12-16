@@ -1,0 +1,2115 @@
+{
+  "overview": {
+    "title": {
+      "text": "From Illness to Wellness. One Experience. One Platform.",
+      "source": "main-platform",
+      "index": 9
+    },
+    "paragraphs": [
+      {
+        "text": "As an AI-orchestrated platform, firstpass ai unifies the entire spectrum of healthcare delivery: from pre-visit engagement through acute in-hospital or clinic care, to post-discharge follow-up, chronic management, and lifelong wellness. Covering every touchpoint, setting, and provider a patient encounters. All on a single dashboard.",
+        "source": "main-home-care-3",
+        "index": 1
+      },
+      {
+        "text": "Transform every patient interaction with AI-powered automation across access, engagement, communications, payments, reputation, and retention.",
+        "source": "beta-home",
+        "index": 278
+      }
+    ],
+    "sourceUrl": "https://firstpass.ai/#/"
+  },
+  "architecture": {
+    "title": {
+      "text": "Six modules. One intelligence layer.",
+      "source": "main-platform-architecture",
+      "index": 37
+    },
+    "description": {
+      "text": "firstpass ai is a modular, AI-native platform built for enterprise healthcare systems. Each layer feeds the next — creating a unified intelligence mesh across your organization.",
+      "source": "main-platform-architecture",
+      "index": 2
+    },
+    "sharedData": {
+      "text": "All modules share a unified data fabric — enabling real-time intelligence flow across the entire patient journey.",
+      "source": "main-platform-architecture",
+      "index": 11
+    },
+    "sourceUrl": "https://firstpass.ai/#/platform-architecture",
+    "modules": [
+      {
+        "id": "journey-intelligence",
+        "title": {
+          "text": "Journey Intelligence",
+          "source": "main-platform-architecture",
+          "index": 40
+        },
+        "description": {
+          "text": "The real-time intelligence layer that ingests, normalizes, and acts on patient data from every touchpoint across your care continuum. Predictive risk scoring, journey mapping, and live feed visualization.",
+          "source": "main-platform-architecture",
+          "index": 41
+        },
+        "sourceUrl": "https://firstpass.ai/#/platform-architecture/journey-intelligence",
+        "features": [
+          {
+            "title": {
+              "text": "Live Event Stream",
+              "source": "main-platform-architecture-journey-intelligence",
+              "index": 27
+            },
+            "description": {
+              "text": "Every EHR event, scheduling change, and engagement signal flows into a real-time intelligence feed that drives automated action.",
+              "source": "main-platform-architecture-journey-intelligence",
+              "index": 28
+            }
+          },
+          {
+            "title": {
+              "text": "Journey Stitching",
+              "source": "main-platform-architecture-journey-intelligence",
+              "index": 29
+            },
+            "description": {
+              "text": "Fragmented touchpoints across departments, facilities, and time are unified into a coherent patient journey narrative.",
+              "source": "main-platform-architecture-journey-intelligence",
+              "index": 30
+            }
+          },
+          {
+            "title": {
+              "text": "Predictive Risk Engine",
+              "source": "main-platform-architecture-journey-intelligence",
+              "index": 31
+            },
+            "description": {
+              "text": "ML models score every patient for no-show probability, dropout risk, and care gap severity — updated on every event.",
+              "source": "main-platform-architecture-journey-intelligence",
+              "index": 32
+            }
+          },
+          {
+            "title": {
+              "text": "Temporal Context",
+              "source": "main-platform-architecture-journey-intelligence",
+              "index": 33
+            },
+            "description": {
+              "text": "Time-aware intelligence that understands care continuity across visits, episodes, and longitudinal health programs.",
+              "source": "main-platform-architecture-journey-intelligence",
+              "index": 34
+            }
+          }
+        ],
+        "items": [],
+        "workflow": []
+      },
+      {
+        "id": "patient-experience",
+        "title": {
+          "text": "Patient Experience",
+          "source": "main-platform-architecture",
+          "index": 48
+        },
+        "description": {
+          "text": "Continuous sentiment tracking and closed-loop feedback systems that surface dissatisfaction before it escalates — and turn satisfied patients into loyal, long-term advocates.",
+          "source": "main-platform-architecture",
+          "index": 49
+        },
+        "sourceUrl": "https://firstpass.ai/#/platform-architecture/patient-experience",
+        "features": [
+          {
+            "title": {
+              "text": "Sentiment Engine",
+              "source": "main-platform-architecture-patient-experience",
+              "index": 46
+            },
+            "description": {
+              "text": "Natural-language analysis of survey responses, portal messages, and call transcripts surfaces dissatisfaction signals before they escalate into formal complaints.",
+              "source": "main-platform-architecture-patient-experience",
+              "index": 47
+            }
+          },
+          {
+            "title": {
+              "text": "Experience Scoring",
+              "source": "main-platform-architecture-patient-experience",
+              "index": 48
+            },
+            "description": {
+              "text": "A unified Patient Experience Score (PXS) aggregates touchpoint-level signals into a single, actionable metric tracked longitudinally per patient and per care team.",
+              "source": "main-platform-architecture-patient-experience",
+              "index": 49
+            }
+          },
+          {
+            "title": {
+              "text": "Segment-Level personalization",
+              "source": "main-platform-architecture-patient-experience",
+              "index": 50
+            },
+            "description": {
+              "text": "AI clusters patients by communication preference, health literacy, language, and risk profile — then tailors every interaction accordingly.",
+              "source": "main-platform-architecture-patient-experience",
+              "index": 51
+            }
+          },
+          {
+            "title": {
+              "text": "HIPAA-Safe Feedback Loops",
+              "source": "main-platform-architecture-patient-experience",
+              "index": 52
+            },
+            "description": {
+              "text": "All survey data, sentiment scores, and engagement logs are processed within a HIPAA-compliant data fabric with end-to-end encryption and full audit trails.",
+              "source": "main-platform-architecture-patient-experience",
+              "index": 53
+            }
+          }
+        ],
+        "items": [],
+        "workflow": []
+      },
+      {
+        "id": "engagement-workflows",
+        "title": {
+          "text": "Engagement Workflows",
+          "source": "main-platform-architecture",
+          "index": 56
+        },
+        "description": {
+          "text": "Adaptive multi-channel communication orchestration that responds to real-time patient signals. From appointment reminders to post-discharge follow-ups — all automated, all intelligent.",
+          "source": "main-platform-architecture",
+          "index": 57
+        },
+        "sourceUrl": "https://firstpass.ai/#/platform-architecture/engagement-workflows",
+        "features": [],
+        "items": [],
+        "workflow": [
+          {
+            "trigger": {
+              "text": "Appointment Scheduled",
+              "source": "main-platform-architecture-engagement-workflows",
+              "index": 15
+            },
+            "action": {
+              "text": "Send confirmation + pre-visit prep instructions",
+              "source": "main-platform-architecture-engagement-workflows",
+              "index": 17
+            },
+            "channel": {
+              "text": "SMS + Email",
+              "source": "main-platform-architecture-engagement-workflows",
+              "index": 18
+            },
+            "timing": {
+              "text": "Immediate",
+              "source": "main-platform-architecture-engagement-workflows",
+              "index": 19
+            }
+          },
+          {
+            "trigger": {
+              "text": "72 hours before visit",
+              "source": "main-platform-architecture-engagement-workflows",
+              "index": 22
+            },
+            "action": {
+              "text": "Smart reminder with reschedule link if needed",
+              "source": "main-platform-architecture-engagement-workflows",
+              "index": 24
+            },
+            "channel": {
+              "text": "SMS",
+              "source": "main-platform-architecture-engagement-workflows",
+              "index": 25
+            },
+            "timing": {
+              "text": "Automated",
+              "source": "main-platform-architecture-engagement-workflows",
+              "index": 26
+            }
+          },
+          {
+            "trigger": {
+              "text": "24 hours before visit",
+              "source": "main-platform-architecture-engagement-workflows",
+              "index": 29
+            },
+            "action": {
+              "text": "AI risk assessment — escalate if no-show risk > 70%",
+              "source": "main-platform-architecture-engagement-workflows",
+              "index": 31
+            },
+            "channel": {
+              "text": "Voice Agent",
+              "source": "main-platform-architecture-engagement-workflows",
+              "index": 32
+            },
+            "timing": {
+              "text": "T-24h",
+              "source": "main-platform-architecture-engagement-workflows",
+              "index": 33
+            }
+          },
+          {
+            "trigger": {
+              "text": "Post-visit (4 hours)",
+              "source": "main-platform-architecture-engagement-workflows",
+              "index": 36
+            },
+            "action": {
+              "text": "Care summary + medication adherence check",
+              "source": "main-platform-architecture-engagement-workflows",
+              "index": 38
+            },
+            "channel": {
+              "text": "SMS",
+              "source": "main-platform-architecture-engagement-workflows",
+              "index": 39
+            },
+            "timing": {
+              "text": "Auto",
+              "source": "main-platform-architecture-engagement-workflows",
+              "index": 40
+            }
+          },
+          {
+            "trigger": {
+              "text": "7 days post-discharge",
+              "source": "main-platform-architecture-engagement-workflows",
+              "index": 43
+            },
+            "action": {
+              "text": "Follow-up survey + gap detection workflow",
+              "source": "main-platform-architecture-engagement-workflows",
+              "index": 45
+            },
+            "channel": {
+              "text": "Email",
+              "source": "main-platform-architecture-engagement-workflows",
+              "index": 46
+            },
+            "timing": {
+              "text": "T+7d",
+              "source": "main-platform-architecture-engagement-workflows",
+              "index": 47
+            }
+          }
+        ]
+      },
+      {
+        "id": "ai-agents",
+        "title": {
+          "text": "AI Agents",
+          "source": "main-platform-architecture",
+          "index": 64
+        },
+        "description": {
+          "text": "Autonomous AI agents that triage patient queries, route escalations, close care gaps, and handle routine clinical admin without manual intervention — 24/7.",
+          "source": "main-platform-architecture",
+          "index": 65
+        },
+        "sourceUrl": "https://firstpass.ai/#/platform-architecture/ai-agents",
+        "features": [
+          {
+            "title": {
+              "text": "Triage Agent",
+              "source": "main-platform-architecture-ai-agents",
+              "index": 9
+            },
+            "description": {
+              "text": "Classifies incoming patient requests, routes urgency levels, and escalates clinical concerns to the appropriate care team automatically.",
+              "source": "main-platform-architecture-ai-agents",
+              "index": 10
+            }
+          },
+          {
+            "title": {
+              "text": "Appointment Optimization Agent",
+              "source": "main-platform-architecture-ai-agents",
+              "index": 20
+            },
+            "description": {
+              "text": "Predicts cancellation risk, proactively fills slots, and manages waitlists — maximizing utilization without staff intervention.",
+              "source": "main-platform-architecture-ai-agents",
+              "index": 21
+            }
+          },
+          {
+            "title": {
+              "text": "Care Gap Agent",
+              "source": "main-platform-architecture-ai-agents",
+              "index": 31
+            },
+            "description": {
+              "text": "Monitors patient records for overdue preventive care, lab orders, and follow-ups — initiating outreach automatically.",
+              "source": "main-platform-architecture-ai-agents",
+              "index": 32
+            }
+          },
+          {
+            "title": {
+              "text": "Post-Discharge Agent",
+              "source": "main-platform-architecture-ai-agents",
+              "index": 42
+            },
+            "description": {
+              "text": "Ensures smooth transitions from inpatient to outpatient — coordinating follow-up scheduling, medication adherence, and recovery check-ins.",
+              "source": "main-platform-architecture-ai-agents",
+              "index": 43
+            }
+          },
+          {
+            "title": {
+              "text": "Escalation Agent",
+              "source": "main-platform-architecture-ai-agents",
+              "index": 53
+            },
+            "description": {
+              "text": "Detects deteriorating patient signals and routes alerts to on-call clinicians, charge nurses, or department leads based on protocol.",
+              "source": "main-platform-architecture-ai-agents",
+              "index": 54
+            }
+          },
+          {
+            "title": {
+              "text": "Administrative Agent",
+              "source": "main-platform-architecture-ai-agents",
+              "index": 64
+            },
+            "description": {
+              "text": "Handles prior authorizations, insurance pre-checks, and document collection — eliminating manual administrative overhead.",
+              "source": "main-platform-architecture-ai-agents",
+              "index": 65
+            }
+          }
+        ],
+        "items": [],
+        "workflow": []
+      },
+      {
+        "id": "integrations",
+        "title": {
+          "text": "Integrations",
+          "source": "main-platform-architecture",
+          "index": 72
+        },
+        "description": {
+          "text": "Deep, bidirectional connectors into your existing EMR, HIS, QMS, and billing systems. HL7 FHIR native. Zero data silos.",
+          "source": "main-platform-architecture",
+          "index": 73
+        },
+        "sourceUrl": "https://firstpass.ai/#/platform-architecture/integrations",
+        "features": [],
+        "items": [
+          {
+            "text": "EMR / EHR connectivity",
+            "source": "main-platform-architecture",
+            "index": 75
+          },
+          {
+            "text": "HL7 FHIR & APIs",
+            "source": "main-platform-architecture",
+            "index": 76
+          },
+          {
+            "text": "Real-time data sync",
+            "source": "main-platform-architecture",
+            "index": 77
+          },
+          {
+            "text": "Secure data fabric",
+            "source": "main-platform-architecture",
+            "index": 78
+          }
+        ],
+        "workflow": []
+      },
+      {
+        "id": "analytics",
+        "title": {
+          "text": "Analytics & Visibility",
+          "source": "main-platform-architecture",
+          "index": 80
+        },
+        "description": {
+          "text": "Executive and operational dashboards that surface journey metrics, risk alerts, and engagement KPIs in real time. Built for healthcare leaders who need signal, not noise.",
+          "source": "main-platform-architecture",
+          "index": 81
+        },
+        "sourceUrl": "https://firstpass.ai/#/platform-architecture/analytics",
+        "features": [
+          {
+            "title": {
+              "text": "Live Operations Dashboard",
+              "source": "main-platform-architecture-analytics",
+              "index": 4
+            },
+            "description": {
+              "text": "Live journey metrics, risk stratification alerts, and engagement KPIs — all in one executive command center.",
+              "source": "main-platform-architecture-analytics",
+              "index": 2
+            }
+          },
+          {
+            "title": {
+              "text": "Journey Volume & Engagement Trend",
+              "source": "main-platform-architecture-analytics",
+              "index": 14
+            },
+            "description": {
+              "text": "Last 7 months — active journeys vs. engagement events",
+              "source": "main-platform-architecture-analytics",
+              "index": 15
+            }
+          }
+        ],
+        "items": [
+          {
+            "text": "Active Journeys",
+            "source": "main-platform-architecture-analytics",
+            "index": 6
+          },
+          {
+            "text": "Engagement Rate",
+            "source": "main-platform-architecture-analytics",
+            "index": 8
+          },
+          {
+            "text": "Open Alerts",
+            "source": "main-platform-architecture-analytics",
+            "index": 10
+          },
+          {
+            "text": "Care Gaps Closed (today)",
+            "source": "main-platform-architecture-analytics",
+            "index": 12
+          },
+          {
+            "text": "Critical — Immediate action required",
+            "source": "main-platform-architecture-analytics",
+            "index": 20
+          },
+          {
+            "text": "High — Escalation within 2 hours",
+            "source": "main-platform-architecture-analytics",
+            "index": 22
+          },
+          {
+            "text": "Medium — Review by EOD",
+            "source": "main-platform-architecture-analytics",
+            "index": 24
+          },
+          {
+            "text": "Low — Monitoring active",
+            "source": "main-platform-architecture-analytics",
+            "index": 26
+          },
+          {
+            "text": "Care Gap Closure Rate",
+            "source": "main-platform-architecture-analytics",
+            "index": 27
+          }
+        ],
+        "workflow": []
+      }
+    ]
+  },
+  "audiences": {
+    "title": {
+      "text": "The Firstpass Four",
+      "source": "main-platform-architecture",
+      "index": 13
+    },
+    "description": {
+      "text": "Founded on — and generating value across — four core pillars that transform healthcare delivery from the inside out.",
+      "source": "main-platform-architecture",
+      "index": 14
+    },
+    "cards": [
+      {
+        "title": {
+          "text": "Patients",
+          "source": "audience-0",
+          "index": 24
+        },
+        "description": {
+          "text": "Firstpass gives you one smart, unified app for your entire care journey—simpler, faster, and more personal. Expect less waiting, fewer missed appointments, clearer communication, and a hospital that works with you, not just processes you.",
+          "source": "audience-0",
+          "index": 25
+        }
+      },
+      {
+        "title": {
+          "text": "People / Caregivers",
+          "source": "audience-1",
+          "index": 26
+        },
+        "description": {
+          "text": "Firstpass gives you real-time visibility, instant updates, and seamless support — turning you from a worried coordinator into a calm, empowered partner.Spend more energy caring and less time chasing information.",
+          "source": "audience-1",
+          "index": 27
+        }
+      },
+      {
+        "title": {
+          "text": "Providers / Hospitals",
+          "source": "audience-2",
+          "index": 28
+        },
+        "description": {
+          "text": "Firstpass replaces disconnected tools with a single platform that lifts efficiency, outcomes, staff satisfaction, and revenue—all while delivering a better patient experience.",
+          "source": "audience-2",
+          "index": 29
+        }
+      },
+      {
+        "title": {
+          "text": "Performance",
+          "source": "audience-3",
+          "index": 30
+        },
+        "description": {
+          "text": "Firstpass is engineered to deliver measurable, cross-functional performance gains by replacing fragmented tools with one AI-orchestrated platform. It directly lifts key hospital KPIs across operations, finance, quality, and workforce metrics.",
+          "source": "audience-3",
+          "index": 31
+        }
+      }
+    ]
+  },
+  "communications": {
+    "title": {
+      "text": "Meet patients on every channel they use",
+      "source": "main-platform-architecture-patient-experience",
+      "index": 55
+    },
+    "description": {
+      "text": "firstpass ai delivers personalised engagement across SMS, email, voice, portal, and push — adapting the channel mix dynamically based on each patient's response patterns and preferences.",
+      "source": "main-platform-architecture-patient-experience",
+      "index": 56
+    },
+    "sourceUrl": "https://firstpass.ai/#/platform-architecture/patient-experience",
+    "channels": [
+      {
+        "text": "RCS",
+        "source": "main-home-care-3",
+        "index": 35
+      },
+      {
+        "text": "SMS",
+        "source": "main-home-care-3",
+        "index": 36
+      },
+      {
+        "text": "Email",
+        "source": "main-home-care-3",
+        "index": 37
+      },
+      {
+        "text": "WhatsApp",
+        "source": "main-home-care-3",
+        "index": 38
+      },
+      {
+        "text": "Push",
+        "source": "main-home-care-3",
+        "index": 39
+      },
+      {
+        "text": "iMessage",
+        "source": "main-home-care-3",
+        "index": 40
+      },
+      {
+        "text": "Telegram",
+        "source": "main-home-care-3",
+        "index": 41
+      },
+      {
+        "text": "AI Voice Agent",
+        "source": "main-platform-architecture-engagement-workflows",
+        "index": 54
+      },
+      {
+        "text": "In-Portal",
+        "source": "main-platform-architecture-engagement-workflows",
+        "index": 56
+      }
+    ],
+    "channelDescriptions": []
+  },
+  "integrations": {
+    "title": {
+      "text": "How data flows through firstpass ai",
+      "source": "main-platform-architecture-integrations",
+      "index": 7
+    },
+    "sourceUrl": "https://firstpass.ai/#/platform-architecture/integrations",
+    "steps": [
+      {
+        "title": {
+          "text": "Data Ingestion",
+          "source": "main-platform-architecture-integrations",
+          "index": 9
+        },
+        "description": {
+          "text": "Real-time HL7 FHIR events, HL7 v2 messages, and REST API streams are ingested continuously from connected systems.",
+          "source": "main-platform-architecture-integrations",
+          "index": 10
+        }
+      },
+      {
+        "title": {
+          "text": "Normalization",
+          "source": "main-platform-architecture-integrations",
+          "index": 12
+        },
+        "description": {
+          "text": "Incoming data is normalized, deduplicated, and mapped to firstpass ai's unified patient data model within milliseconds.",
+          "source": "main-platform-architecture-integrations",
+          "index": 13
+        }
+      },
+      {
+        "title": {
+          "text": "Intelligence Layer",
+          "source": "main-platform-architecture-integrations",
+          "index": 15
+        },
+        "description": {
+          "text": "Normalized data flows through the AI engine — triggering risk scores, journey updates, and workflow events.",
+          "source": "main-platform-architecture-integrations",
+          "index": 16
+        }
+      },
+      {
+        "title": {
+          "text": "Action & Write-back",
+          "source": "main-platform-architecture-integrations",
+          "index": 18
+        },
+        "description": {
+          "text": "Orchestrated actions are executed and relevant updates are written back to source systems, maintaining bi-directional sync.",
+          "source": "main-platform-architecture-integrations",
+          "index": 19
+        }
+      }
+    ],
+    "directoryTitle": {
+      "text": "Integration Directory",
+      "source": "main-platform-architecture-integrations",
+      "index": 20
+    },
+    "directory": [
+      {
+        "title": {
+          "text": "Electronic Health Records",
+          "source": "main-platform-architecture-integrations",
+          "index": 22
+        },
+        "items": [
+          {
+            "text": "Epic",
+            "source": "main-platform-architecture-integrations",
+            "index": 23
+          },
+          {
+            "text": "Oracle Health (Cerner)",
+            "source": "main-platform-architecture-integrations",
+            "index": 24
+          },
+          {
+            "text": "Meditech",
+            "source": "main-platform-architecture-integrations",
+            "index": 25
+          },
+          {
+            "text": "Allscripts",
+            "source": "main-platform-architecture-integrations",
+            "index": 26
+          },
+          {
+            "text": "athenahealth",
+            "source": "main-platform-architecture-integrations",
+            "index": 27
+          },
+          {
+            "text": "eClinicalWorks",
+            "source": "main-platform-architecture-integrations",
+            "index": 28
+          }
+        ]
+      },
+      {
+        "title": {
+          "text": "Hospital Information Systems",
+          "source": "main-platform-architecture-integrations",
+          "index": 29
+        },
+        "items": [
+          {
+            "text": "SAP Health",
+            "source": "main-platform-architecture-integrations",
+            "index": 30
+          },
+          {
+            "text": "InterSystems",
+            "source": "main-platform-architecture-integrations",
+            "index": 31
+          },
+          {
+            "text": "Infor Cloverleaf",
+            "source": "main-platform-architecture-integrations",
+            "index": 32
+          },
+          {
+            "text": "NextGen",
+            "source": "main-platform-architecture-integrations",
+            "index": 33
+          },
+          {
+            "text": "Greenway Health",
+            "source": "main-platform-architecture-integrations",
+            "index": 34
+          },
+          {
+            "text": "AdvancedMD",
+            "source": "main-platform-architecture-integrations",
+            "index": 35
+          }
+        ]
+      },
+      {
+        "title": {
+          "text": "Quality Management Systems",
+          "source": "main-platform-architecture-integrations",
+          "index": 36
+        },
+        "items": [
+          {
+            "text": "Quantros",
+            "source": "main-platform-architecture-integrations",
+            "index": 37
+          },
+          {
+            "text": "RLDatix",
+            "source": "main-platform-architecture-integrations",
+            "index": 38
+          },
+          {
+            "text": "Medisolv",
+            "source": "main-platform-architecture-integrations",
+            "index": 39
+          },
+          {
+            "text": "Vizient",
+            "source": "main-platform-architecture-integrations",
+            "index": 40
+          },
+          {
+            "text": "Press Ganey",
+            "source": "main-platform-architecture-integrations",
+            "index": 41
+          },
+          {
+            "text": "Leapfrog",
+            "source": "main-platform-architecture-integrations",
+            "index": 42
+          }
+        ]
+      },
+      {
+        "title": {
+          "text": "Billing & Revenue Cycle",
+          "source": "main-platform-architecture-integrations",
+          "index": 43
+        },
+        "items": [
+          {
+            "text": "Change Healthcare",
+            "source": "main-platform-architecture-integrations",
+            "index": 44
+          },
+          {
+            "text": "Waystar",
+            "source": "main-platform-architecture-integrations",
+            "index": 45
+          },
+          {
+            "text": "nThrive",
+            "source": "main-platform-architecture-integrations",
+            "index": 46
+          },
+          {
+            "text": "Experian Health",
+            "source": "main-platform-architecture-integrations",
+            "index": 47
+          },
+          {
+            "text": "Availity",
+            "source": "main-platform-architecture-integrations",
+            "index": 48
+          },
+          {
+            "text": "Optum360",
+            "source": "main-platform-architecture-integrations",
+            "index": 49
+          }
+        ]
+      }
+    ]
+  },
+  "agents": [
+    {
+      "id": "agent-access",
+      "title": "Patient Access Agent",
+      "sourceUrl": "https://firstpass.ai/beta/agent-access.html",
+      "capabilities": [
+        {
+          "title": {
+            "text": "Appointment Scheduling",
+            "source": "beta-agent-access",
+            "index": 48
+          },
+          "description": {
+            "text": "Offers the best time first, then alternatives, inside your visit types, providers and locations.",
+            "source": "beta-agent-access",
+            "index": 49
+          }
+        },
+        {
+          "title": {
+            "text": "Smart Rescheduling",
+            "source": "beta-agent-access",
+            "index": 52
+          },
+          "description": {
+            "text": "Moves visits around provider changes and patient requests, without phone tag.",
+            "source": "beta-agent-access",
+            "index": 53
+          }
+        },
+        {
+          "title": {
+            "text": "Waitlist Automation",
+            "source": "beta-agent-access",
+            "index": 58
+          },
+          "description": {
+            "text": "Fills cancelled slots from a ranked waitlist within minutes.",
+            "source": "beta-agent-access",
+            "index": 59
+          }
+        },
+        {
+          "title": {
+            "text": "Referral Management",
+            "source": "beta-agent-access",
+            "index": 63
+          },
+          "description": {
+            "text": "Turns incoming referrals into booked visits and keeps the referrer informed.",
+            "source": "beta-agent-access",
+            "index": 64
+          }
+        },
+        {
+          "title": {
+            "text": "Capacity Optimization",
+            "source": "beta-agent-access",
+            "index": 68
+          },
+          "description": {
+            "text": "Balances demand across providers and sites so open time gets used.",
+            "source": "beta-agent-access",
+            "index": 69
+          }
+        }
+      ],
+      "workflow": [
+        {
+          "title": {
+            "text": "Syncs schedules, visit types and locations",
+            "source": "beta-agent-access",
+            "index": 10
+          },
+          "description": {
+            "text": "Keeps provider templates and availability current from your practice management system.",
+            "source": "beta-agent-access",
+            "index": 11
+          }
+        },
+        {
+          "title": {
+            "text": "Understands each request",
+            "source": "beta-agent-access",
+            "index": 16
+          },
+          "description": {
+            "text": "Reads what the patient needs across calls, texts and chat, and confirms who they are.",
+            "source": "beta-agent-access",
+            "index": 17
+          }
+        },
+        {
+          "title": {
+            "text": "Applies your rules",
+            "source": "beta-agent-access",
+            "index": 22
+          },
+          "description": {
+            "text": "Respects visit lengths, provider preferences and location hours, every time.",
+            "source": "beta-agent-access",
+            "index": 23
+          }
+        },
+        {
+          "title": {
+            "text": "Books or reschedules",
+            "source": "beta-agent-access",
+            "index": 30
+          },
+          "description": {
+            "text": "Offers the best open time, fills cancellations from the waitlist and books it.",
+            "source": "beta-agent-access",
+            "index": 31
+          }
+        },
+        {
+          "title": {
+            "text": "Confirms with the patient",
+            "source": "beta-agent-access",
+            "index": 36
+          },
+          "description": {
+            "text": "Sends the confirmation, directions and prep on the patient’s channel.",
+            "source": "beta-agent-access",
+            "index": 37
+          }
+        },
+        {
+          "title": {
+            "text": "Writes back and hands off",
+            "source": "beta-agent-access",
+            "index": 41
+          },
+          "description": {
+            "text": "Updates your system and sends anything outside policy to staff, with the conversation attached.",
+            "source": "beta-agent-access",
+            "index": 42
+          }
+        }
+      ],
+      "related": [
+        {
+          "title": {
+            "text": "Insurance & Eligibility Agent",
+            "source": "beta-agent-access",
+            "index": 127,
+            "start": 0,
+            "end": 29
+          },
+          "href": "#agent-eligibility"
+        },
+        {
+          "title": {
+            "text": "Digital Intake Agent",
+            "source": "beta-agent-access",
+            "index": 127,
+            "start": 109,
+            "end": 129
+          },
+          "href": "#agent-intake"
+        },
+        {
+          "title": {
+            "text": "Patient Communication Agent",
+            "source": "beta-agent-access",
+            "index": 127,
+            "start": 200,
+            "end": 227
+          },
+          "href": "#agent-comms"
+        }
+      ]
+    },
+    {
+      "id": "agent-eligibility",
+      "title": "Insurance & Eligibility Agent",
+      "sourceUrl": "https://firstpass.ai/beta/agent-eligibility.html",
+      "capabilities": [
+        {
+          "title": {
+            "text": "Real-Time Eligibility Checks",
+            "source": "beta-agent-eligibility",
+            "index": 3
+          },
+          "description": {
+            "text": "Checks coverage the moment a visit is booked, and again before the patient arrives.",
+            "source": "beta-agent-eligibility",
+            "index": 4
+          }
+        },
+        {
+          "title": {
+            "text": "Insurance Verification",
+            "source": "beta-agent-eligibility",
+            "index": 5
+          },
+          "description": {
+            "text": "Confirms payer, plan and member details against the card on file.",
+            "source": "beta-agent-eligibility",
+            "index": 6
+          }
+        },
+        {
+          "title": {
+            "text": "Benefits Validation",
+            "source": "beta-agent-eligibility",
+            "index": 7
+          },
+          "description": {
+            "text": "Pulls copays, deductibles and visit limits for the scheduled service.",
+            "source": "beta-agent-eligibility",
+            "index": 8
+          }
+        },
+        {
+          "title": {
+            "text": "Coverage Confirmation",
+            "source": "beta-agent-eligibility",
+            "index": 9
+          },
+          "description": {
+            "text": "Lets patients know what is covered before they come in.",
+            "source": "beta-agent-eligibility",
+            "index": 10
+          }
+        },
+        {
+          "title": {
+            "text": "Authorization Support",
+            "source": "beta-agent-eligibility",
+            "index": 11
+          },
+          "description": {
+            "text": "Flags services that need prior authorization and tracks them to approval.",
+            "source": "beta-agent-eligibility",
+            "index": 12
+          }
+        }
+      ],
+      "workflow": [
+        {
+          "title": {
+            "text": "Picks up new bookings",
+            "source": "beta-agent-eligibility",
+            "index": 15
+          },
+          "description": {
+            "text": "Every scheduled visit is queued for a coverage check automatically.",
+            "source": "beta-agent-eligibility",
+            "index": 16
+          }
+        },
+        {
+          "title": {
+            "text": "Verifies with the payer",
+            "source": "beta-agent-eligibility",
+            "index": 17
+          },
+          "description": {
+            "text": "Runs eligibility and benefits checks and records the results in your system.",
+            "source": "beta-agent-eligibility",
+            "index": 18
+          }
+        },
+        {
+          "title": {
+            "text": "Flags what needs a person",
+            "source": "beta-agent-eligibility",
+            "index": 19
+          },
+          "description": {
+            "text": "Inactive coverage or missing authorizations go to staff before the visit.",
+            "source": "beta-agent-eligibility",
+            "index": 20
+          }
+        }
+      ],
+      "related": [
+        {
+          "title": {
+            "text": "Patient Access Agent",
+            "source": "beta-agent-eligibility",
+            "index": 32,
+            "start": 0,
+            "end": 20
+          },
+          "href": "#agent-access"
+        },
+        {
+          "title": {
+            "text": "Digital Intake Agent",
+            "source": "beta-agent-eligibility",
+            "index": 32,
+            "start": 87,
+            "end": 107
+          },
+          "href": "#agent-intake"
+        },
+        {
+          "title": {
+            "text": "Revenue Agent",
+            "source": "beta-agent-eligibility",
+            "index": 32,
+            "start": 178,
+            "end": 191
+          },
+          "href": "#agent-revenue"
+        }
+      ]
+    },
+    {
+      "id": "agent-intake",
+      "title": "Digital Intake Agent",
+      "sourceUrl": "https://firstpass.ai/beta/agent-intake.html",
+      "capabilities": [
+        {
+          "title": {
+            "text": "Online Registration",
+            "source": "beta-agent-intake",
+            "index": 3
+          },
+          "description": {
+            "text": "Patients register from their phone before the visit, not on a clipboard.",
+            "source": "beta-agent-intake",
+            "index": 4
+          }
+        },
+        {
+          "title": {
+            "text": "Medical History Collection",
+            "source": "beta-agent-intake",
+            "index": 5
+          },
+          "description": {
+            "text": "Collects history, medications and allergies, prefilled from past visits.",
+            "source": "beta-agent-intake",
+            "index": 6
+          }
+        },
+        {
+          "title": {
+            "text": "Digital Consent Forms",
+            "source": "beta-agent-intake",
+            "index": 7
+          },
+          "description": {
+            "text": "Sends the right consents for the visit and captures signatures.",
+            "source": "beta-agent-intake",
+            "index": 8
+          }
+        },
+        {
+          "title": {
+            "text": "Smart Questionnaires",
+            "source": "beta-agent-intake",
+            "index": 9
+          },
+          "description": {
+            "text": "Asks only the questions that apply to the patient and the visit type.",
+            "source": "beta-agent-intake",
+            "index": 10
+          }
+        },
+        {
+          "title": {
+            "text": "Document Capture",
+            "source": "beta-agent-intake",
+            "index": 11
+          },
+          "description": {
+            "text": "Photographs ID and insurance cards and files them to the chart.",
+            "source": "beta-agent-intake",
+            "index": 12
+          }
+        }
+      ],
+      "workflow": [
+        {
+          "title": {
+            "text": "Sends the packet",
+            "source": "beta-agent-intake",
+            "index": 15
+          },
+          "description": {
+            "text": "A personalized intake link goes out as soon as the visit is booked.",
+            "source": "beta-agent-intake",
+            "index": 16
+          }
+        },
+        {
+          "title": {
+            "text": "Guides the patient",
+            "source": "beta-agent-intake",
+            "index": 17
+          },
+          "description": {
+            "text": "Nudges until every form is complete, in the patient’s language.",
+            "source": "beta-agent-intake",
+            "index": 18
+          }
+        },
+        {
+          "title": {
+            "text": "Writes back to the chart",
+            "source": "beta-agent-intake",
+            "index": 19
+          },
+          "description": {
+            "text": "Completed forms land in your EHR before check-in.",
+            "source": "beta-agent-intake",
+            "index": 20
+          }
+        }
+      ],
+      "related": [
+        {
+          "title": {
+            "text": "Patient Access Agent",
+            "source": "beta-agent-intake",
+            "index": 34,
+            "start": 0,
+            "end": 20
+          },
+          "href": "#agent-access"
+        },
+        {
+          "title": {
+            "text": "Insurance & Eligibility Agent",
+            "source": "beta-agent-intake",
+            "index": 34,
+            "start": 87,
+            "end": 116
+          },
+          "href": "#agent-eligibility"
+        },
+        {
+          "title": {
+            "text": "Patient Communication Agent",
+            "source": "beta-agent-intake",
+            "index": 34,
+            "start": 196,
+            "end": 223
+          },
+          "href": "#agent-comms"
+        }
+      ]
+    },
+    {
+      "id": "agent-comms",
+      "title": "Patient Communication Agent",
+      "sourceUrl": "https://firstpass.ai/beta/agent-comms.html",
+      "capabilities": [
+        {
+          "title": {
+            "text": "SMS Communication",
+            "source": "beta-agent-comms",
+            "index": 3
+          },
+          "description": {
+            "text": "Two-way texting that patients actually answer.",
+            "source": "beta-agent-comms",
+            "index": 4
+          }
+        },
+        {
+          "title": {
+            "text": "Email Campaigns",
+            "source": "beta-agent-comms",
+            "index": 5
+          },
+          "description": {
+            "text": "Visit prep, care instructions and announcements, sent to the right patients.",
+            "source": "beta-agent-comms",
+            "index": 6
+          }
+        },
+        {
+          "title": {
+            "text": "WhatsApp Messaging",
+            "source": "beta-agent-comms",
+            "index": 7
+          },
+          "description": {
+            "text": "Reaches patients on the app they already use.",
+            "source": "beta-agent-comms",
+            "index": 8
+          }
+        },
+        {
+          "title": {
+            "text": "Voice Notifications",
+            "source": "beta-agent-comms",
+            "index": 9
+          },
+          "description": {
+            "text": "Automated calls for patients who prefer the phone.",
+            "source": "beta-agent-comms",
+            "index": 10
+          }
+        },
+        {
+          "title": {
+            "text": "AI Chat Assistance",
+            "source": "beta-agent-comms",
+            "index": 11
+          },
+          "description": {
+            "text": "Answers common questions instantly and books or reschedules in the conversation.",
+            "source": "beta-agent-comms",
+            "index": 12
+          }
+        },
+        {
+          "title": {
+            "text": "Automated Alerts & Reminders",
+            "source": "beta-agent-comms",
+            "index": 13
+          },
+          "description": {
+            "text": "Reminders, delays and wait-time updates go out on their own.",
+            "source": "beta-agent-comms",
+            "index": 14
+          }
+        }
+      ],
+      "workflow": [
+        {
+          "title": {
+            "text": "Learns each patient’s channel",
+            "source": "beta-agent-comms",
+            "index": 17
+          },
+          "description": {
+            "text": "Uses the channel and language each patient responds to.",
+            "source": "beta-agent-comms",
+            "index": 18
+          }
+        },
+        {
+          "title": {
+            "text": "Talks and acts",
+            "source": "beta-agent-comms",
+            "index": 19
+          },
+          "description": {
+            "text": "Answers questions and completes tasks like confirming or rescheduling.",
+            "source": "beta-agent-comms",
+            "index": 20
+          }
+        },
+        {
+          "title": {
+            "text": "Escalates with context",
+            "source": "beta-agent-comms",
+            "index": 21
+          },
+          "description": {
+            "text": "Clinical or sensitive messages go to staff with the full thread.",
+            "source": "beta-agent-comms",
+            "index": 22
+          }
+        }
+      ],
+      "related": [
+        {
+          "title": {
+            "text": "Patient Access Agent",
+            "source": "beta-agent-comms",
+            "index": 36,
+            "start": 0,
+            "end": 20
+          },
+          "href": "#agent-access"
+        },
+        {
+          "title": {
+            "text": "Experience Agent",
+            "source": "beta-agent-comms",
+            "index": 36,
+            "start": 87,
+            "end": 103
+          },
+          "href": "#agent-experience"
+        },
+        {
+          "title": {
+            "text": "Growth Agent",
+            "source": "beta-agent-comms",
+            "index": 36,
+            "start": 165,
+            "end": 177
+          },
+          "href": "#agent-growth"
+        }
+      ]
+    },
+    {
+      "id": "agent-revenue",
+      "title": "Revenue Agent",
+      "sourceUrl": "https://firstpass.ai/beta/agent-revenue.html",
+      "capabilities": [
+        {
+          "title": {
+            "text": "Copay Collection",
+            "source": "beta-agent-revenue",
+            "index": 3
+          },
+          "description": {
+            "text": "Collects copays before or at the visit, by text or online.",
+            "source": "beta-agent-revenue",
+            "index": 4
+          }
+        },
+        {
+          "title": {
+            "text": "Outstanding Balance Recovery",
+            "source": "beta-agent-revenue",
+            "index": 5
+          },
+          "description": {
+            "text": "Follows up on open balances until they are paid.",
+            "source": "beta-agent-revenue",
+            "index": 6
+          }
+        },
+        {
+          "title": {
+            "text": "Payment Plans",
+            "source": "beta-agent-revenue",
+            "index": 7
+          },
+          "description": {
+            "text": "Offers plans patients can set up on their own.",
+            "source": "beta-agent-revenue",
+            "index": 8
+          }
+        },
+        {
+          "title": {
+            "text": "Automated Payment Reminders",
+            "source": "beta-agent-revenue",
+            "index": 9
+          },
+          "description": {
+            "text": "Friendly reminders on the patient’s schedule, not the billing team’s.",
+            "source": "beta-agent-revenue",
+            "index": 10
+          }
+        },
+        {
+          "title": {
+            "text": "Digital Payment Experiences",
+            "source": "beta-agent-revenue",
+            "index": 11
+          },
+          "description": {
+            "text": "Clear statements and one-tap payment on any device.",
+            "source": "beta-agent-revenue",
+            "index": 12
+          }
+        }
+      ],
+      "workflow": [
+        {
+          "title": {
+            "text": "Knows what is owed",
+            "source": "beta-agent-revenue",
+            "index": 15
+          },
+          "description": {
+            "text": "Combines eligibility results and balances from your billing system.",
+            "source": "beta-agent-revenue",
+            "index": 16
+          }
+        },
+        {
+          "title": {
+            "text": "Asks at the right moment",
+            "source": "beta-agent-revenue",
+            "index": 17
+          },
+          "description": {
+            "text": "Requests payment before the visit, at check-out and after statements.",
+            "source": "beta-agent-revenue",
+            "index": 18
+          }
+        },
+        {
+          "title": {
+            "text": "Posts and reconciles",
+            "source": "beta-agent-revenue",
+            "index": 19
+          },
+          "description": {
+            "text": "Payments post back to your system, and disputes go to staff.",
+            "source": "beta-agent-revenue",
+            "index": 20
+          }
+        }
+      ],
+      "related": [
+        {
+          "title": {
+            "text": "Insurance & Eligibility Agent",
+            "source": "beta-agent-revenue",
+            "index": 32,
+            "start": 0,
+            "end": 29
+          },
+          "href": "#agent-eligibility"
+        },
+        {
+          "title": {
+            "text": "Patient Communication Agent",
+            "source": "beta-agent-revenue",
+            "index": 32,
+            "start": 109,
+            "end": 136
+          },
+          "href": "#agent-comms"
+        },
+        {
+          "title": {
+            "text": "Experience Agent",
+            "source": "beta-agent-revenue",
+            "index": 32,
+            "start": 214,
+            "end": 230
+          },
+          "href": "#agent-experience"
+        }
+      ]
+    },
+    {
+      "id": "agent-experience",
+      "title": "Experience Agent",
+      "sourceUrl": "https://firstpass.ai/beta/agent-experience.html",
+      "capabilities": [
+        {
+          "title": {
+            "text": "Patient Feedback",
+            "source": "beta-agent-experience",
+            "index": 3
+          },
+          "description": {
+            "text": "Asks every patient how it went, right after the visit.",
+            "source": "beta-agent-experience",
+            "index": 4
+          }
+        },
+        {
+          "title": {
+            "text": "NPS Surveys",
+            "source": "beta-agent-experience",
+            "index": 5
+          },
+          "description": {
+            "text": "Tracks loyalty by provider, location and visit type.",
+            "source": "beta-agent-experience",
+            "index": 6
+          }
+        },
+        {
+          "title": {
+            "text": "Service Recovery Workflows",
+            "source": "beta-agent-experience",
+            "index": 7
+          },
+          "description": {
+            "text": "Reaches unhappy patients quickly with the right next step.",
+            "source": "beta-agent-experience",
+            "index": 8
+          }
+        },
+        {
+          "title": {
+            "text": "Patient Satisfaction Tracking",
+            "source": "beta-agent-experience",
+            "index": 9
+          },
+          "description": {
+            "text": "Shows trends so teams see what is improving and what is not.",
+            "source": "beta-agent-experience",
+            "index": 10
+          }
+        },
+        {
+          "title": {
+            "text": "Issue Escalation",
+            "source": "beta-agent-experience",
+            "index": 11
+          },
+          "description": {
+            "text": "Routes serious issues to the right manager with full context.",
+            "source": "beta-agent-experience",
+            "index": 12
+          }
+        }
+      ],
+      "workflow": [
+        {
+          "title": {
+            "text": "Asks after every visit",
+            "source": "beta-agent-experience",
+            "index": 15
+          },
+          "description": {
+            "text": "Short surveys go out by the patient’s preferred channel.",
+            "source": "beta-agent-experience",
+            "index": 16
+          }
+        },
+        {
+          "title": {
+            "text": "Reads the answers",
+            "source": "beta-agent-experience",
+            "index": 17
+          },
+          "description": {
+            "text": "Spots detractors and recurring issues as responses arrive.",
+            "source": "beta-agent-experience",
+            "index": 18
+          }
+        },
+        {
+          "title": {
+            "text": "Closes the loop",
+            "source": "beta-agent-experience",
+            "index": 19
+          },
+          "description": {
+            "text": "Starts service recovery and alerts managers before a complaint grows.",
+            "source": "beta-agent-experience",
+            "index": 20
+          }
+        }
+      ],
+      "related": [
+        {
+          "title": {
+            "text": "Patient Communication Agent",
+            "source": "beta-agent-experience",
+            "index": 32,
+            "start": 0,
+            "end": 27
+          },
+          "href": "#agent-comms"
+        },
+        {
+          "title": {
+            "text": "Reputation Agent",
+            "source": "beta-agent-experience",
+            "index": 32,
+            "start": 105,
+            "end": 121
+          },
+          "href": "#agent-reputation"
+        },
+        {
+          "title": {
+            "text": "Growth Agent",
+            "source": "beta-agent-experience",
+            "index": 32,
+            "start": 176,
+            "end": 188
+          },
+          "href": "#agent-growth"
+        }
+      ]
+    },
+    {
+      "id": "agent-reputation",
+      "title": "Reputation Agent",
+      "sourceUrl": "https://firstpass.ai/beta/agent-reputation.html",
+      "capabilities": [
+        {
+          "title": {
+            "text": "Online Review Generation",
+            "source": "beta-agent-reputation",
+            "index": 3
+          },
+          "description": {
+            "text": "Invites satisfied patients to leave a review at the right moment.",
+            "source": "beta-agent-reputation",
+            "index": 4
+          }
+        },
+        {
+          "title": {
+            "text": "Reputation Monitoring",
+            "source": "beta-agent-reputation",
+            "index": 5
+          },
+          "description": {
+            "text": "Watches reviews across sites for every location and provider.",
+            "source": "beta-agent-reputation",
+            "index": 6
+          }
+        },
+        {
+          "title": {
+            "text": "Review Management",
+            "source": "beta-agent-reputation",
+            "index": 7
+          },
+          "description": {
+            "text": "Drafts on-brand responses for your team to approve.",
+            "source": "beta-agent-reputation",
+            "index": 8
+          }
+        },
+        {
+          "title": {
+            "text": "Social Proof Amplification",
+            "source": "beta-agent-reputation",
+            "index": 9
+          },
+          "description": {
+            "text": "Puts your best reviews where new patients will see them.",
+            "source": "beta-agent-reputation",
+            "index": 10
+          }
+        },
+        {
+          "title": {
+            "text": "Patient Advocacy Programs",
+            "source": "beta-agent-reputation",
+            "index": 11
+          },
+          "description": {
+            "text": "Turns loyal patients into referrers.",
+            "source": "beta-agent-reputation",
+            "index": 12
+          }
+        }
+      ],
+      "workflow": [
+        {
+          "title": {
+            "text": "Listens to feedback",
+            "source": "beta-agent-reputation",
+            "index": 15
+          },
+          "description": {
+            "text": "Uses Experience Agent results to know who had a great visit.",
+            "source": "beta-agent-reputation",
+            "index": 16
+          }
+        },
+        {
+          "title": {
+            "text": "Asks the right patients",
+            "source": "beta-agent-reputation",
+            "index": 17
+          },
+          "description": {
+            "text": "Sends review invitations to happy patients, not everyone.",
+            "source": "beta-agent-reputation",
+            "index": 18
+          }
+        },
+        {
+          "title": {
+            "text": "Responds and reports",
+            "source": "beta-agent-reputation",
+            "index": 19
+          },
+          "description": {
+            "text": "Drafts replies and tracks ratings by location over time.",
+            "source": "beta-agent-reputation",
+            "index": 20
+          }
+        }
+      ],
+      "related": [
+        {
+          "title": {
+            "text": "Patient Communication Agent",
+            "source": "beta-agent-reputation",
+            "index": 32,
+            "start": 151,
+            "end": 178
+          },
+          "href": "#agent-comms"
+        },
+        {
+          "title": {
+            "text": "Experience Agent",
+            "source": "beta-agent-reputation",
+            "index": 32,
+            "start": 0,
+            "end": 16
+          },
+          "href": "#agent-experience"
+        },
+        {
+          "title": {
+            "text": "Growth Agent",
+            "source": "beta-agent-reputation",
+            "index": 32,
+            "start": 78,
+            "end": 90
+          },
+          "href": "#agent-growth"
+        }
+      ]
+    },
+    {
+      "id": "agent-growth",
+      "title": "Growth Agent",
+      "sourceUrl": "https://firstpass.ai/beta/agent-growth.html",
+      "capabilities": [
+        {
+          "title": {
+            "text": "Recall Campaigns",
+            "source": "beta-agent-growth",
+            "index": 3
+          },
+          "description": {
+            "text": "Brings patients back when they are due, without staff building lists.",
+            "source": "beta-agent-growth",
+            "index": 4
+          }
+        },
+        {
+          "title": {
+            "text": "Reactivation Campaigns",
+            "source": "beta-agent-growth",
+            "index": 5
+          },
+          "description": {
+            "text": "Reaches patients who have not been seen in a while.",
+            "source": "beta-agent-growth",
+            "index": 6
+          }
+        },
+        {
+          "title": {
+            "text": "Preventive Care Outreach",
+            "source": "beta-agent-growth",
+            "index": 7
+          },
+          "description": {
+            "text": "Reminds patients about screenings and annual visits.",
+            "source": "beta-agent-growth",
+            "index": 8
+          }
+        },
+        {
+          "title": {
+            "text": "Follow-Up Automation",
+            "source": "beta-agent-growth",
+            "index": 9
+          },
+          "description": {
+            "text": "Makes sure every follow-up visit actually gets booked.",
+            "source": "beta-agent-growth",
+            "index": 10
+          }
+        },
+        {
+          "title": {
+            "text": "Loyalty Programs",
+            "source": "beta-agent-growth",
+            "index": 11
+          },
+          "description": {
+            "text": "Rewards patients who stay with your organization.",
+            "source": "beta-agent-growth",
+            "index": 12
+          }
+        }
+      ],
+      "workflow": [
+        {
+          "title": {
+            "text": "Finds who is due",
+            "source": "beta-agent-growth",
+            "index": 15
+          },
+          "description": {
+            "text": "Reads visit history to find patients due for recall or overdue for care.",
+            "source": "beta-agent-growth",
+            "index": 16
+          }
+        },
+        {
+          "title": {
+            "text": "Reaches out in waves",
+            "source": "beta-agent-growth",
+            "index": 17
+          },
+          "description": {
+            "text": "Sends outreach on each patient’s channel and books straight into open slots.",
+            "source": "beta-agent-growth",
+            "index": 18
+          }
+        },
+        {
+          "title": {
+            "text": "Measures what returns",
+            "source": "beta-agent-growth",
+            "index": 19
+          },
+          "description": {
+            "text": "Reports booked visits and revenue from every campaign.",
+            "source": "beta-agent-growth",
+            "index": 20
+          }
+        }
+      ],
+      "related": [
+        {
+          "title": {
+            "text": "Patient Access Agent",
+            "source": "beta-agent-growth",
+            "index": 32,
+            "start": 176,
+            "end": 196
+          },
+          "href": "#agent-access"
+        },
+        {
+          "title": {
+            "text": "Patient Communication Agent",
+            "source": "beta-agent-growth",
+            "index": 32,
+            "start": 0,
+            "end": 27
+          },
+          "href": "#agent-comms"
+        },
+        {
+          "title": {
+            "text": "Reputation Agent",
+            "source": "beta-agent-growth",
+            "index": 32,
+            "start": 105,
+            "end": 121
+          },
+          "href": "#agent-reputation"
+        }
+      ]
+    }
+  ],
+  "security": {
+    "sourceUrl": "https://firstpass.ai/#/hipaa-compliance",
+    "features": [
+      {
+        "title": {
+          "text": "Data Protection",
+          "source": "main-hipaa-compliance",
+          "index": 3
+        },
+        "description": {
+          "text": "End-to-end encryption for all PHI at rest and in transit, with strict access controls.",
+          "source": "main-hipaa-compliance",
+          "index": 4
+        }
+      },
+      {
+        "title": {
+          "text": "Privacy Standards",
+          "source": "main-hipaa-compliance",
+          "index": 5
+        },
+        "description": {
+          "text": "Role-based access, audit logging, and minimum necessary use principles applied throughout.",
+          "source": "main-hipaa-compliance",
+          "index": 6
+        }
+      },
+      {
+        "title": {
+          "text": "Secure Infrastructure",
+          "source": "main-hipaa-compliance",
+          "index": 7
+        },
+        "description": {
+          "text": "HIPAA-eligible cloud infrastructure with physical and environmental safeguards.",
+          "source": "main-hipaa-compliance",
+          "index": 8
+        }
+      },
+      {
+        "title": {
+          "text": "Compliance Monitoring",
+          "source": "main-hipaa-compliance",
+          "index": 9
+        },
+        "description": {
+          "text": "Continuous risk assessments, security reviews, and incident response protocols.",
+          "source": "main-hipaa-compliance",
+          "index": 10
+        }
+      }
+    ],
+    "controls": [
+      {
+        "text": "Technical Safeguards",
+        "source": "main-hipaa-compliance",
+        "index": 38
+      },
+      {
+        "text": "Encryption of all ePHI at rest (AES-256) and in transit (TLS 1.2 or higher).",
+        "source": "main-hipaa-compliance",
+        "index": 39
+      },
+      {
+        "text": "Unique user identification and multi-factor authentication (MFA) for all system access.",
+        "source": "main-hipaa-compliance",
+        "index": 40
+      },
+      {
+        "text": "Role-based access controls (RBAC) enforcing minimum necessary access to ePHI.",
+        "source": "main-hipaa-compliance",
+        "index": 41
+      },
+      {
+        "text": "Comprehensive audit logging of all access, modifications, and disclosures of ePHI.",
+        "source": "main-hipaa-compliance",
+        "index": 42
+      },
+      {
+        "text": "Automatic session timeouts and account lockout policies.",
+        "source": "main-hipaa-compliance",
+        "index": 43
+      },
+      {
+        "text": "Integrity controls to ensure ePHI is not improperly altered or destroyed.",
+        "source": "main-hipaa-compliance",
+        "index": 44
+      }
+    ],
+    "baaTitle": {
+      "text": "Business Associate Agreement (BAA)",
+      "source": "main-hipaa-compliance",
+      "index": 13
+    },
+    "baa": [
+      {
+        "text": "Business Associate Agreement (BAA)",
+        "source": "main-hipaa-compliance",
+        "index": 13
+      },
+      {
+        "text": "firstpass ai enters into a Business Associate Agreement (BAA) with all Covered Entities and Business Associates that use our platform to process Protected Health Information. The BAA defines our respective obligations regarding the use, disclosure, safeguarding, and breach notification of PHI in accordance with 45 CFR Parts 160 and 164.",
+        "source": "main-hipaa-compliance",
+        "index": 14
+      }
+    ]
+  }
+}

@@ -2208,7 +2208,7 @@ h2 {
   .fragment-card,
   .fragment-title,
   .unified-panel,
-  .pillar-slide {
+  .platform-reel:not(.is-mobile-reel) .pillar-slide {
     transform: none !important;
     opacity: 1 !important;
     visibility: visible !important;
