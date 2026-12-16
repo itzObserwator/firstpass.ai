@@ -9,6 +9,7 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "check:content": "node scripts/check-content.mjs",
+    "test:content-gaps": "node scripts/check-content-gaps.mjs",
     "test:smoke": "node scripts/smoke.mjs",
     "test:hero": "node scripts/check-hero.mjs",
     "test:hospital-asset": "node scripts/check-hospital-asset.mjs",

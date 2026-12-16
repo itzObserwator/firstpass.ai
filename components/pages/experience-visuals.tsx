@@ -6,6 +6,9 @@ import gsap from 'gsap';
 import { Icon, agentIcons, type IconName } from '@/components/shared/icon';
 import type { EssentialCard, EssentialSection } from '@/content/essential-pages';
 import { TabRail } from '@/components/shared/tab-rail';
+import { platformDepth } from '@/content/platform-depth';
+import { AgentDetail } from './platform-depth';
+import { storyTopics } from './stories-context';
 gsap.registerPlugin(ScrollTrigger);
 
 function useChapters(count: number, scroll = false) {
@@ -348,6 +351,30 @@ export function AgentConstellation({ section }: { section: EssentialSection }) {
                 </span>
                 <h3>{card.title.text}</h3>
                 <p>{card.description!.text}</p>
+                <AgentDetail
+                  agent={platformDepth.agents[i]}
+                  onRelatedSelect={(href) => {
+                    const index = platformDepth.agents.findIndex(
+                      (agent) => '#' + agent.id === href,
+                    );
+                    if (index < 0) return;
+                    state.setActive(index);
+                    requestAnimationFrame(() => {
+                      const detail = document.getElementById(
+                        platformDepth.agents[index].id,
+                      ) as HTMLDetailsElement | null;
+                      if (detail) {
+                        detail.open = true;
+                        detail.scrollIntoView({
+                          block: 'center',
+                          behavior: matchMedia('(prefers-reduced-motion: reduce)').matches
+                            ? 'instant'
+                            : 'smooth',
+                        });
+                      }
+                    });
+                  }}
+                />
               </article>
             ))}
           </div>
@@ -545,7 +572,7 @@ export function StorySequence({
         <div className="story-frames">
           {quotes.map((quote, i) => (
             <figure
-              className="story-frame"
+              className={`story-frame ${i === 0 ? 'story-frame-founder' : 'story-frame-client'}`}
               key={i}
               data-chapter-step=""
               data-active={state.active === i}
@@ -560,6 +587,9 @@ export function StorySequence({
                 </b>
                 <i aria-hidden="true">0{i + 1} / 05</i>
               </div>
+              <p className="story-perspective-label">
+                {i === 0 ? 'Founder perspective' : 'Client feedback'}
+              </p>
               <blockquote>
                 <span className="story-quote-lead">
                   {quote.quote.text.slice(0, quote.quote.text.indexOf('. ') + 1)}
@@ -576,6 +606,13 @@ export function StorySequence({
                   ))}
                 </div>
               </figcaption>
+              <a
+                className="depth-source-link story-platform-context"
+                href={storyTopics[i].href}
+              >
+                Explore {storyTopics[i].label.toLowerCase()}
+                <span aria-hidden="true"> →</span>
+              </a>
             </figure>
           ))}
         </div>

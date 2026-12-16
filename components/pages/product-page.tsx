@@ -2,6 +2,12 @@ import { ContactFooter } from '@/components/sections/contact-footer';
 import { ExperienceMotion } from './experience-motion';
 import { DemoRequestPage } from './demo-request-page';
 import {
+  PlatformIntroduction,
+  PlatformArchitecture,
+  PlatformConnectivity,
+} from './platform-depth';
+import { StoriesContext } from './stories-context';
+import {
   PlatformCover,
   CapabilitySequence,
   JourneySequence,
@@ -220,7 +226,10 @@ function PageSection({
     >
       <div className="essential-shell">
         {section.collapsible ? (
-          <details className="essential-details essential-topic">
+          <details
+            className="essential-details essential-topic"
+            open={section.id === 'comparison'}
+          >
             <summary>
               <div className="essential-topic-heading">
                 <span className="essential-topic-label">{section.detailLabel}</span>
@@ -305,15 +314,27 @@ export function ProductPage({ page: definition }: { page: PageDefinition }) {
               )}
             </HeroShell>
           </section>
+          {platform && <PlatformIntroduction />}
+          {stories && <StoriesContext />}
           {page.sections.map((section, index) => {
             if (platform && section.id === 'capabilities')
               return <CapabilitySequence key={section.id} section={section} />;
             if (platform && section.id === 'journey')
-              return <JourneySequence key={section.id} section={section} />;
+              return (
+                <div key={section.id}>
+                  <JourneySequence section={section} />
+                  <PlatformArchitecture />
+                </div>
+              );
             if (platform && section.id === 'agents')
               return <AgentConstellation key={section.id} section={section} />;
             if (platform && section.id === 'integrations')
-              return <ConnectedGroups key={section.id} section={section} />;
+              return (
+                <div key={section.id}>
+                  <ConnectedGroups section={section} />
+                  <PlatformConnectivity />
+                </div>
+              );
             if (stories)
               return (
                 <StorySequence key={section.id} section={section} reportUrl={page.reportUrl} />

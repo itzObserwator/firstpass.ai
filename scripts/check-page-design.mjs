@@ -39,7 +39,7 @@ try {
       assert.match(await title.evaluate((el) => getComputedStyle(el).fontFamily), /Inter/);
       assert.equal(await page.locator('canvas,.pin-spacer').count(), 0);
       await expect(
-        page.locator('.essential-footer-waves, .contact-reference-waves'),
+        page.locator('.essential-footer-waves, .contact-reference-waves, .demo-request-waves'),
       ).toHaveCount(1);
       if (
         width === 390 &&

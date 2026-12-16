@@ -102,7 +102,7 @@ result={
  'integrations':{'title':at(integrations,'How data flows through firstpass ai'),'sourceUrl':docs[integrations]['url'],'steps':h3pairs(integrations,0,20),
                  'directoryTitle':at(integrations,'Integration Directory'),'directory':directory},
  'agents':agents,
- 'security':{'sourceUrl':docs[security]['url'],'features':h3pairs(security,0,10),'controls':[unit(security,i) for i in range(38,45)],'baaTitle':at(security,'Business Associate Agreement (BAA)'), 'baa':[unit(security,13),unit(security,14)]}
+ 'security':{'sourceUrl':docs[security]['url'],'features':h3pairs(security,0,10),'controls':[unit(security,i) for i in range(39,46)],'baaTitle':at(security,'Business Associate Agreement (BAA)'), 'baa':[unit(security,14),unit(security,15)]}
 }
 (root/'content/platform-depth.json').write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n')
 print('Selected six modules, four audiences, eight detailed agents, five workflow steps, 24 connectors and published safeguards.')

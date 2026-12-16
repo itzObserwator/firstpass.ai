@@ -2059,11 +2059,6 @@
     ],
     "controls": [
       {
-        "text": "Technical Safeguards",
-        "source": "main-hipaa-compliance",
-        "index": 38
-      },
-      {
         "text": "Encryption of all ePHI at rest (AES-256) and in transit (TLS 1.2 or higher).",
         "source": "main-hipaa-compliance",
         "index": 39
@@ -2092,6 +2087,11 @@
         "text": "Integrity controls to ensure ePHI is not improperly altered or destroyed.",
         "source": "main-hipaa-compliance",
         "index": 44
+      },
+      {
+        "text": "Transmission security measures including encrypted APIs and secure messaging protocols.",
+        "source": "main-hipaa-compliance",
+        "index": 45
       }
     ],
     "baaTitle": {
@@ -2101,14 +2101,14 @@
     },
     "baa": [
       {
-        "text": "Business Associate Agreement (BAA)",
-        "source": "main-hipaa-compliance",
-        "index": 13
-      },
-      {
         "text": "firstpass ai enters into a Business Associate Agreement (BAA) with all Covered Entities and Business Associates that use our platform to process Protected Health Information. The BAA defines our respective obligations regarding the use, disclosure, safeguarding, and breach notification of PHI in accordance with 45 CFR Parts 160 and 164.",
         "source": "main-hipaa-compliance",
         "index": 14
+      },
+      {
+        "text": "To request a BAA or to review our standard BAA template, please contact our compliance team at compliance@vectramind.com. We do not permit use of the firstpass ai platform to process PHI without an executed BAA in place.",
+        "source": "main-hipaa-compliance",
+        "index": 15
       }
     ]
   }

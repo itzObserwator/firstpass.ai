@@ -1407,3 +1407,380 @@
     opacity: 1 !important;
   }
 }
+
+/* Published platform depth. Scoped to supporting pages; homepage styles are unchanged. */
+.experience-page .platform-depth,
+.experience-page .stories-evidence {
+  color: #292633;
+}
+.experience-page .depth-introduction {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  align-items: start;
+  gap: 64px;
+}
+.experience-page .depth-introduction h2,
+.experience-page .platform-depth .exp-heading h2,
+.experience-page .stories-evidence .exp-heading h2 {
+  font-size: clamp(30px, 3.3vw, 48px);
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  font-weight: 400;
+  margin: 0;
+}
+.experience-page .platform-depth p,
+.experience-page .platform-depth dd,
+.experience-page .platform-depth li,
+.experience-page .depth-agent-details p,
+.experience-page .depth-agent-details dd,
+.experience-page .depth-agent-details li,
+.experience-page .stories-evidence p {
+  font-size: 16px;
+  line-height: 1.65;
+  color: #575065;
+}
+.experience-page .depth-introduction p + p {
+  margin-top: 18px;
+}
+.experience-page .depth-source-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 12px;
+  color: #49388e;
+  font-size: 14px;
+  line-height: 1.5;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  gap: 5px;
+}
+.experience-page .depth-source-link:focus-visible,
+.experience-page .depth-table-scroll:focus-visible {
+  outline: 2px solid #5145ed;
+  outline-offset: 4px;
+}
+.experience-page .depth-audiences,
+.experience-page .depth-connectivity {
+  background: linear-gradient(140deg, #f4f2fb, #fcfcfe 65%);
+}
+.experience-page .depth-audience-grid,
+.experience-page .depth-module-grid,
+.experience-page .stories-evidence-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+.experience-page .depth-audience-grid > article,
+.experience-page .depth-module,
+.experience-page .stories-evidence-grid > article {
+  padding: 28px;
+  border: 1px solid #e1ddec;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #fff, #f8f6fd);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 12px 32px #33274b04;
+  min-width: 0;
+  scroll-margin-top: 100px;
+}
+.experience-page .depth-audience-grid h3,
+.experience-page .depth-module > h3,
+.experience-page .depth-flow h3,
+.experience-page .depth-channels h3,
+.experience-page .depth-terminology h3,
+.experience-page .stories-evidence h3 {
+  font-size: 24px;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  font-weight: 450;
+  margin: 0 0 14px;
+}
+.experience-page .depth-data-fabric {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 24px 32px;
+  margin: 0 0 28px;
+  border-block: 1px solid #e2ddec;
+}
+.experience-page .depth-data-fabric img {
+  flex: 0 0 34px;
+}
+.experience-page .depth-data-fabric p {
+  max-width: 700px;
+  margin: 0;
+}
+.experience-page .depth-number,
+.experience-page .depth-flow > li > span {
+  display: block;
+  font-size: 14px;
+  color: #736783;
+  margin-bottom: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.experience-page .depth-disclosure {
+  border-top: 1px solid #e1ddec;
+  margin-top: 24px;
+  scroll-margin-top: 100px;
+}
+.experience-page .depth-disclosure > summary {
+  min-height: 48px;
+  padding: 14px 0;
+  color: #49388e;
+  font-size: 16px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.experience-page .depth-disclosure-body {
+  padding: 12px 0 8px;
+  min-width: 0;
+}
+.experience-page .depth-features {
+  display: grid;
+  gap: 20px;
+  margin: 0;
+}
+.experience-page .depth-features dt,
+.experience-page .depth-agent-workflow strong {
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 550;
+  color: #34303e;
+}
+.experience-page .depth-features dd {
+  margin: 6px 0 0;
+}
+.experience-page .depth-agent-details h4 {
+  font-size: 18px;
+  font-weight: 500;
+  margin: 28px 0 18px;
+  color: #373040;
+}
+.experience-page .depth-agent-details h4:first-child {
+  margin-top: 0;
+}
+.experience-page .depth-agent-details .depth-features {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 40px;
+}
+.experience-page .depth-agent-workflow {
+  padding-left: 24px;
+  display: grid;
+  gap: 18px;
+}
+.experience-page .depth-agent-workflow p {
+  margin: 4px 0 0;
+}
+.experience-page .depth-related-agents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  list-style: none;
+  padding: 0;
+}
+.experience-page .depth-related-agents a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: #49388e;
+}
+.experience-page .depth-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.experience-page .depth-workflow-table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.experience-page .depth-workflow-table caption {
+  text-align: left;
+  color: #373040;
+  margin-bottom: 16px;
+  font-size: 18px;
+}
+.experience-page .depth-workflow-table th,
+.experience-page .depth-workflow-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #e1ddec;
+  vertical-align: top;
+  font-weight: 400;
+}
+.experience-page .depth-workflow-table thead th {
+  color: #49388e;
+  font-weight: 500;
+  background: #f2eefb;
+}
+.experience-page .depth-list {
+  display: grid;
+  gap: 10px;
+  padding-left: 20px;
+  margin: 0;
+}
+.experience-page .depth-channels,
+.experience-page .depth-terminology {
+  padding-top: 48px;
+  max-width: 860px;
+}
+.experience-page .depth-channels > ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  list-style: none;
+  padding: 22px 0 0;
+}
+.experience-page .depth-channels > ul > li {
+  padding-bottom: 5px;
+  border-bottom: 1px solid #d8d1e8;
+  color: #423351;
+}
+.experience-page .depth-terminology > div {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.experience-page .depth-flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.experience-page .depth-flow > li {
+  padding-top: 24px;
+  border-top: 2px solid #d7cdef;
+}
+.experience-page .depth-directory,
+.experience-page .depth-policy-copy {
+  margin-top: 40px;
+}
+.experience-page .depth-directory-grid,
+.experience-page .depth-security-overview .depth-features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px;
+}
+.experience-page .depth-directory-grid h3,
+.experience-page .depth-policy-copy h3 {
+  font-size: 20px;
+  line-height: 1.4;
+  margin-bottom: 16px;
+}
+.experience-page .depth-policy-copy p + p {
+  margin-top: 18px;
+}
+.experience-page .story-perspective-label {
+  color: #605373;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0 0 20px;
+}
+.experience-page .story-frame-founder {
+  border-color: #d9d1ec;
+}
+.experience-page .story-platform-context {
+  margin-top: 24px;
+}
+@media (max-width: 800px) {
+  .experience-page .platform-depth,
+  .experience-page .stories-evidence {
+    padding-block: 52px;
+  }
+  .experience-page .depth-introduction,
+  .experience-page .depth-audience-grid,
+  .experience-page .depth-module-grid,
+  .experience-page .stories-evidence-grid,
+  .experience-page .depth-directory-grid,
+  .experience-page .depth-security-overview .depth-features,
+  .experience-page .depth-agent-details .depth-features {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .experience-page .depth-introduction {
+    gap: 24px;
+  }
+  .experience-page .depth-introduction h2,
+  .experience-page .platform-depth .exp-heading h2,
+  .experience-page .stories-evidence .exp-heading h2 {
+    font-size: 30px;
+    line-height: 1.18;
+  }
+  .experience-page .depth-audience-grid > article,
+  .experience-page .depth-module,
+  .experience-page .stories-evidence-grid > article {
+    padding: 22px;
+    border-radius: 18px;
+  }
+  .experience-page .depth-audience-grid h3,
+  .experience-page .depth-module > h3,
+  .experience-page .depth-channels h3,
+  .experience-page .depth-terminology h3,
+  .experience-page .stories-evidence h3 {
+    font-size: 22px;
+  }
+  .experience-page .depth-data-fabric {
+    padding: 22px 0;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .experience-page .depth-flow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.experience-page .depth-cell-label {
+  display: none;
+}
+@media (max-width: 800px) {
+  .experience-page .depth-workflow-table {
+    display: block;
+    min-width: 0;
+  }
+  .experience-page .depth-workflow-table caption {
+    display: block;
+    width: 100%;
+  }
+  .experience-page .depth-workflow-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .experience-page .depth-workflow-table tbody {
+    display: grid;
+    gap: 18px;
+  }
+  .experience-page .depth-workflow-table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #e1ddec;
+  }
+  .experience-page .depth-workflow-table th,
+  .experience-page .depth-workflow-table td {
+    padding: 0;
+    border: 0;
+    overflow-wrap: anywhere;
+  }
+  .experience-page .depth-workflow-table tbody th,
+  .experience-page .depth-workflow-table tbody td:nth-child(2) {
+    grid-column: 1 / -1;
+  }
+  .experience-page .depth-cell-label {
+    display: block;
+    margin-bottom: 4px;
+    color: #76658c;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+}
