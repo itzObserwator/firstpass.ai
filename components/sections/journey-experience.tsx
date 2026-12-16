@@ -93,8 +93,8 @@ export function JourneyExperience() {
         const transition = ScrollTrigger.create({
           id: 'journey-mobile-handoff',
           trigger: panel.querySelector('.journey-art'),
-          // Let the dashboard be read before its backing plate starts travelling.
-          start: () => `bottom top+=${Math.min(innerHeight * 0.36, 300)}`,
+          // Begin below the mobile header while the whole dashboard is visible.
+          start: 'top top+=84',
           endTrigger: destination.parentElement,
           end: () =>
             `top ${68 + parseFloat(getComputedStyle(destination.parentElement!).top)}px`,
@@ -107,12 +107,15 @@ export function JourneyExperience() {
           const progress = transition.progress;
           const from = origin.getBoundingClientRect();
           const to = destination.parentElement!.getBoundingClientRect();
+          const restingTop = 68 + parseFloat(getComputedStyle(destination.parentElement!).top);
           const arrived = progress >= 0.9999;
           const width = gsap.utils.interpolate(from.width, to.width, progress);
           gsap.set(surface, {
             // Resize about the original centre, keeping the mobile path vertical.
             x: from.left + from.width / 2 - width / 2,
-            y: gsap.utils.interpolate(from.top, to.top, progress),
+            // Keep the travelling plate in view instead of following its source
+            // upward with document scroll before the portrait arrives.
+            y: gsap.utils.interpolate(84, restingTop, progress),
             width,
             height: gsap.utils.interpolate(from.height, to.height, progress),
             borderRadius: gsap.utils.interpolate(23, 28, progress),

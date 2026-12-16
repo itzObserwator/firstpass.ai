@@ -180,9 +180,9 @@ try {
       return [
         document
           .querySelector('.journey-column[data-state="active"] .journey-art')
-          .getBoundingClientRect().bottom +
+          .getBoundingClientRect().top +
           scrollY -
-          Math.min(innerHeight * 0.36, 300),
+          84,
         portrait.getBoundingClientRect().top + scrollY - restingTop,
         restingTop,
       ];
@@ -215,6 +215,10 @@ try {
         'hidden',
       );
       const rect = await travelling.boundingBox();
+      assert.ok(
+        Math.abs(rect.y - (84 + (restingTop - 84) * progress)) < 2,
+        'The mobile plate moves straight down from the visible dashboard to the portrait',
+      );
       assert.ok(
         Math.abs(rect.x + rect.width / 2 - width / 2) < 1,
         `The travelling portrait stays on the vertical centreline at ${width}px`,

@@ -285,8 +285,8 @@
     margin-top: 8px;
   }
   .home-page .journey-experience .branch-image {
-    top: 260px;
-    height: 360px;
+    top: 170px;
+    height: 540px;
     opacity: 0.4;
   }
   .home-page .pillar-card-composition .journey-mobile-arrival {
@@ -602,8 +602,8 @@
     max-width: none !important;
   }
   .home-page .is-mobile-reel .branch-image {
-    top: var(--reel-portrait-top);
-    height: var(--reel-visual-height);
+    top: calc(var(--reel-portrait-top) - var(--reel-visual-height) * 0.25);
+    height: calc(var(--reel-visual-height) * 1.5);
     opacity: 0.4;
   }
   .home-page .is-mobile-reel .pillar-slides {
