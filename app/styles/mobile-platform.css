@@ -1,0 +1,55 @@
+/* Match the mobile homepage's reading rhythm on Platform, including opt-in depth.
+   The compact three-card cover is a visual preview, not long-form body copy. */
+@media (max-width: 800px) {
+  .experience-page[data-page-kind='platform'] :is(.exp-section, .essential-section) {
+    padding-block: 80px;
+  }
+  .experience-page[data-page-kind='platform']
+    :is(.exp-heading, .essential-section-heading, .essential-topic-heading) {
+    margin-bottom: 40px;
+  }
+  .experience-page[data-page-kind='platform'] :is(.exp-section, .essential-section) h2 {
+    line-height: 42px;
+  }
+  .experience-page[data-page-kind='platform']
+    :is(.exp-section, .essential-section)
+    :is(h3, h4) {
+    line-height: 34px;
+  }
+  .experience-page[data-page-kind='platform']
+    :is(.exp-section, .essential-section)
+    :is(p, li, dd),
+  .experience-page[data-page-kind='platform'] .essential-hero-description {
+    line-height: 30px;
+  }
+  .experience-page[data-page-kind='platform']
+    :is(.exp-heading, .essential-section-heading, .essential-topic-heading)
+    > p,
+  .experience-page[data-page-kind='platform'] .essential-hero-description {
+    margin-top: 28px;
+  }
+  .experience-page[data-page-kind='platform'] :is(.exp-section, .essential-section) h3 + p {
+    margin-top: 28px;
+  }
+  .experience-page[data-page-kind='platform'] .depth-introduction {
+    gap: 28px;
+  }
+  .experience-page[data-page-kind='platform']
+    :is(.depth-features, .depth-list, .depth-agent-workflow) {
+    row-gap: 20px;
+  }
+  .experience-page[data-page-kind='platform'] .essential-details-body ul {
+    display: grid;
+    row-gap: 20px;
+  }
+  .experience-shared-footer[data-page-kind='platform'] .contact-reference-grid {
+    padding-block: 80px;
+  }
+  .experience-shared-footer[data-page-kind='platform'] .contact-reference-intro h2 {
+    line-height: 42px;
+  }
+  .experience-shared-footer[data-page-kind='platform'] .contact-reference-intro p {
+    margin-top: 28px;
+    line-height: 30px;
+  }
+}

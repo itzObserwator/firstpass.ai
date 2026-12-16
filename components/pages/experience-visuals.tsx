@@ -431,7 +431,7 @@ export function ConnectedGroups({ section }: { section: EssentialSection }) {
 export function PlatformCover({ section }: { section: EssentialSection }) {
   const icons: IconName[] = ['calendar', 'activity', 'heart'];
   return (
-    <div className="platform-cover" data-scroll-scene="" aria-hidden="true">
+    <div className="platform-cover" data-scroll-scene="">
       <img
         className="cover-wave"
         src="/images/comparison-abstract-waves.svg"
@@ -440,13 +440,18 @@ export function PlatformCover({ section }: { section: EssentialSection }) {
         height="700"
         data-drift=""
       />
-      <div className="cover-platform-mark">
+      <div className="cover-platform-mark" aria-hidden="true">
         <img src="/images/firstpass-logo.svg" width="145" height="33" alt="" />
         <span>ai</span>
       </div>
-      <div className="platform-cover-phases">
+      <div className="platform-cover-phases" role="list" aria-label="Care journey preview">
         {section.cards!.map((card, i) => (
-          <div className={`platform-cover-card cover-phase-${i}`} key={i} data-drift="">
+          <div
+            className={`platform-cover-card cover-phase-${i}`}
+            key={i}
+            data-drift=""
+            role="listitem"
+          >
             <div className="cover-phase-heading">
               <Icon name={icons[i]} size={20} />
               <span>{card.title.text}</span>

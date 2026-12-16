@@ -701,10 +701,11 @@ main dd {
     font-size: 14px;
   }
   .platform-cover .cover-phase-feature {
-    display: none;
+    display: flex;
+    font-size: 14px;
   }
   .platform-cover-card {
-    min-height: 155px;
+    min-height: 0;
   }
   .story-cover-role {
     width: 150px;

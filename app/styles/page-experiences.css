@@ -1018,6 +1018,62 @@
   }
 }
 @media (max-width: 800px) {
+  .experience-page[data-page-kind='platform'] .essential-hero {
+    padding-top: 104px;
+    text-align: left;
+  }
+  .experience-page[data-page-kind='platform'] .essential-hero h1 {
+    max-width: none;
+    margin: 0;
+    font-size: clamp(36px, 9.2vw, 44px);
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+    text-align: left;
+    color: #24222d;
+  }
+  .experience-page[data-page-kind='platform'] .essential-hero h1 > span {
+    color: inherit;
+  }
+  .experience-page[data-page-kind='platform'] .essential-hero-description {
+    max-width: none;
+    margin: 20px 0 0;
+    font-size: 16px;
+    line-height: 27px;
+    letter-spacing: 0;
+    text-align: left;
+    color: #514a60;
+  }
+  .experience-page[data-page-kind='platform'] .essential-hero-actions {
+    display: block;
+    margin-top: 24px;
+  }
+  .experience-page[data-page-kind='platform'] .essential-hero-actions .button {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 20px;
+    font-size: 16px;
+  }
+  .experience-page[data-page-kind='platform'] .essential-hero-actions .button svg {
+    width: 18px;
+    height: 18px;
+    padding: 3px;
+    box-sizing: content-box;
+    border-radius: 50%;
+    background: #fff;
+    color: #5145ff;
+  }
+  .experience-page[data-page-kind='platform'] .essential-hero-actions .essential-text-link,
+  .experience-page[data-page-kind='platform'] .cover-platform-mark {
+    display: none;
+  }
+  .experience-page[data-page-kind='platform'] .platform-cover {
+    margin-top: 32px;
+  }
+  .experience-page[data-page-kind='platform'] .platform-cover-phases {
+    margin-top: 0;
+  }
   .experience-page .essential-shell {
     width: calc(100% - 48px);
   }
@@ -1041,7 +1097,9 @@
     font-size: 34px;
   }
   .platform-cover {
-    height: 350px;
+    height: auto;
+    min-height: 350px;
+    padding-bottom: 28px;
     margin-top: 38px;
   }
   .cover-platform-mark {
@@ -1052,46 +1110,52 @@
     height: auto;
   }
   .platform-cover-phases {
-    gap: 9px;
-    margin-top: 35px;
-    width: calc(100% + 18px);
-    margin-left: -9px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 28px -12px 0;
+    width: calc(100% + 24px);
+    padding: 0 0 20px;
   }
   .platform-cover-card {
-    min-height: 180px;
-    border-radius: 12px;
-    padding: 14px 10px;
+    min-width: 0;
+    border-radius: 16px;
+    padding: 16px 6px;
   }
   .cover-phase-heading {
-    gap: 5px;
+    gap: 10px;
     font-size: 10px;
     line-height: 1.4;
     flex-wrap: wrap;
+    min-height: 68px;
+    align-content: start;
   }
   .cover-phase-heading > svg {
-    width: 15px;
-    height: 15px;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
   }
   .cover-phase-heading i {
     display: none;
   }
   .cover-phase-heading > span {
     width: 100%;
+    text-align: center;
   }
   .cover-phase-feature {
     font-size: 8px;
     line-height: 1.5;
     padding: 8px 0;
+    min-height: 76px;
   }
   .cover-phase-feature > svg {
     display: none;
   }
   .cover-phase-rail {
-    padding-top: 16px;
+    padding: 18px 0 12px;
   }
   .cover-phase-1 {
-    margin-top: 20px;
-    margin-bottom: -20px;
+    margin: 20px 0 -20px;
   }
   .capability-layout {
     display: block;

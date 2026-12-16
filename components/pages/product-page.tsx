@@ -367,7 +367,7 @@ export function ProductPage({ page: definition }: { page: PageDefinition }) {
         </main>
       </ExperienceMotion>
       {visual ? (
-        <div className="closing-reference experience-shared-footer">
+        <div className="closing-reference experience-shared-footer" data-page-kind={page.kind}>
           <div className="section-shell">
             <ContactFooter>
               <BrandFooter copyright={productionCopyright} />
