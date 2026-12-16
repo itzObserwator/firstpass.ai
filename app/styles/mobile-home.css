@@ -2,6 +2,34 @@
   display: contents;
 }
 
+/* Labels stay readable when three metric columns cannot fit on a narrow phone. */
+@media (max-width: 420px) {
+  .home-page .journey-reference .journey-tone-0 .journey-art {
+    height: 476px;
+  }
+  .home-page .journey-overview .journey-metric-strip {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .home-page .journey-overview .journey-small-metric {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .home-page .journey-overview .journey-small-metric + .journey-small-metric {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .home-page .journey-overview .journey-small-metric > span {
+    max-width: 65%;
+  }
+  .home-page .journey-overview .journey-small-metric > strong {
+    flex-shrink: 0;
+    margin: 0;
+  }
+}
+
 /* One mobile editorial system. Desktop composition and scene transforms remain owned
    by their existing styles and scroll timelines. */
 @media (max-width: 800px) {
@@ -48,8 +76,8 @@
     margin: 0;
     font-size: var(--home-heading);
     font-weight: 450;
-    line-height: 1.16;
-    letter-spacing: -0.04em;
+    line-height: 1.24;
+    letter-spacing: -0.025em;
     text-align: left;
     color: var(--home-ink);
     text-wrap: pretty;
@@ -60,21 +88,21 @@
   }
   .home-page .hospital-opening h1 {
     font-size: clamp(32px, 8.7vw, 40px);
-    line-height: 1.08;
+    line-height: 1.16;
     font-weight: 450;
-    letter-spacing: -0.04em;
+    letter-spacing: -0.03em;
   }
   .home-page .hospital-caption h2 {
     font-size: clamp(24px, 6.7vw, 28px);
-    line-height: 1.15;
-    letter-spacing: -0.035em;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
   }
   .home-page .journey-column-heading h3,
   .home-page .pillar-copy h3,
   .home-page .connected-section .readiness-card-heading h3,
   .home-page .readiness-heading h3 {
     font-size: 22px;
-    line-height: 1.25;
+    line-height: 1.3;
     font-weight: 450;
     letter-spacing: -0.025em;
     color: var(--home-ink);
@@ -93,11 +121,12 @@
     color: var(--home-copy);
   }
   .home-page .journey-column-heading {
-    padding: 0 0 16px;
+    padding: 0 0 22px;
+    row-gap: 10px;
   }
   .home-page .journey-column-heading p {
     font-size: 15px;
-    line-height: 1.5;
+    line-height: 1.6;
     color: var(--home-copy);
   }
   .home-page .journey-mobile-tabs {
@@ -182,7 +211,7 @@
       0 10px 30px #40305907;
   }
   .home-page .pillar-agents {
-    margin-top: 18px;
+    margin-top: 24px;
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
@@ -363,7 +392,11 @@
     color: #76618d;
   }
   .home-page .connected-section .readiness-lead {
-    margin: 12px 0 8px;
+    margin: 18px 0 14px;
+  }
+  .home-page .readiness-details ul {
+    gap: 12px;
+    padding-block: 8px 14px;
   }
   .home-page .readiness-details {
     border-top: 1px solid var(--home-rule);
@@ -438,9 +471,9 @@
   .home-page .comparison-table tbody th,
   .home-page .comparison-table tbody td,
   .home-page .comparison-table tbody .comparison-legacy {
-    padding: 14px 8px;
+    padding: 18px 8px;
     font-size: 14px;
-    line-height: 1.5;
+    line-height: 1.6;
     color: var(--home-copy);
     letter-spacing: 0;
     white-space: normal;
