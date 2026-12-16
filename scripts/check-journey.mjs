@@ -189,8 +189,8 @@ try {
     });
     const travelling = mobile.locator('.journey-shared-surface');
     assert.ok(
-      transferEnd - transferStart >= 440,
-      'The mobile handoff has extended scroll travel',
+      transferEnd - transferStart >= 320 && transferEnd - transferStart <= 650,
+      'The mobile handoff has a compact scroll distance without a blank interlude',
     );
     const arrivedCard = mobile.locator('.mobile-reel-portrait .journey-mobile-destination');
     async function seekTransfer(progress) {
@@ -215,6 +215,8 @@ try {
         'hidden',
       );
       const rect = await travelling.boundingBox();
+      if (progress === 0.5)
+        assert.ok(rect.height >= 420, 'The portrait fills the open transition frame');
       assert.ok(
         Math.abs(rect.y - (84 + (restingTop - 84) * progress)) < 2,
         'The mobile plate moves straight down from the visible dashboard to the portrait',
@@ -284,8 +286,8 @@ try {
         Number(getComputedStyle(el, '::before').opacity),
       );
       assert.ok(
-        Math.abs(portrait - Math.max(0, (progress - 0.5) * 2)) < 0.025,
-        'Portrait crossfade follows scroll progress',
+        Math.abs(portrait - Math.min(1, Math.max(0, (progress - 0.08) / 0.62))) < 0.025,
+        'Portrait appears as the dashboard fades instead of leaving an empty plate',
       );
       if (width === 390 && progress === 0.75)
         await mobile.screenshot({ path: '/tmp/firstpass-mobile-handoff-midpoint.png' });

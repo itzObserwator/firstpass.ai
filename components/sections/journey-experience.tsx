@@ -110,17 +110,28 @@ export function JourneyExperience() {
           const restingTop = 68 + parseFloat(getComputedStyle(destination.parentElement!).top);
           const arrived = progress >= 0.9999;
           const width = gsap.utils.interpolate(from.width, to.width, progress);
+          const y = gsap.utils.interpolate(84, restingTop, progress);
+          const height = gsap.utils.interpolate(from.height, to.height, progress);
+          // Let the portrait occupy the open frame during the handoff, then
+          // return to its resting size before the foreground cards appear.
+          const expansion = Math.max(
+            0,
+            Math.min(innerHeight - 180, 640) - Math.max(from.height, to.height),
+          );
           gsap.set(surface, {
             // Resize about the original centre, keeping the mobile path vertical.
             x: from.left + from.width / 2 - width / 2,
             // Keep the travelling plate in view instead of following its source
             // upward with document scroll before the portrait arrives.
-            y: gsap.utils.interpolate(84, restingTop, progress),
+            y,
             width,
-            height: gsap.utils.interpolate(from.height, to.height, progress),
+            height: Math.min(
+              height + Math.sin(Math.PI * progress) * expansion,
+              innerHeight - y - 24,
+            ),
             borderRadius: gsap.utils.interpolate(23, 28, progress),
             autoAlpha: progress > 0 && !arrived ? 1 : 0,
-            '--mobile-portrait-opacity': gsap.utils.clamp(0, 1, (progress - 0.5) / 0.5),
+            '--mobile-portrait-opacity': gsap.utils.clamp(0, 1, (progress - 0.08) / 0.62),
           });
           chapter.style.setProperty(
             '--mobile-outgoing-opacity',

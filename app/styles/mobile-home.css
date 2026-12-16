@@ -581,8 +581,7 @@
   .home-page .is-mobile-reel {
     --reel-visual-height: clamp(200px, calc(100svh - 480px), 330px);
     --reel-portrait-top: calc((100svh - 84px - var(--reel-visual-height)) / 2);
-    /* Spread the handoff across more native scroll travel. */
-    padding-block: calc(28px + clamp(100px, 16svh, 160px)) 40px;
+    padding-block: 28px 40px;
   }
   .home-page .is-mobile-reel > .capability-tab-rail {
     display: none;
@@ -705,6 +704,12 @@
     justify-self: end;
     width: min(calc(100% - 24px), 300px);
     margin: 12px 0 0;
+  }
+}
+
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+  .home-page .is-mobile-connected .journey-section {
+    padding-bottom: 24px;
   }
 }
 
