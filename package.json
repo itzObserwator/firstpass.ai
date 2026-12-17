@@ -20,6 +20,8 @@
     "test:hover-stability": "node scripts/check-hover-stability.mjs",
     "test:journey": "node scripts/check-journey.mjs",
     "test:mobile-reel": "node scripts/check-mobile-reel.mjs",
+    "test:mobile-text": "node scripts/check-mobile-text-reveals.mjs",
+    "test:page-text": "node scripts/check-page-text-reveals.mjs",
     "test:branch": "node scripts/check-logo-wave.mjs",
     "test:dna": "node scripts/check-logo-wave.mjs",
     "test:logo-wave": "node scripts/check-logo-wave.mjs",

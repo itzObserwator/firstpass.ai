@@ -17,21 +17,32 @@ export function ConnectedPlatform() {
   return (
     <section className="section connected-section" id="trust">
       <div className="section-shell">
-        <Reveal className="architecture-heading">
+        <Reveal
+          className="architecture-heading"
+          mobileText
+          mobileTrigger=".intelligence-reveal-anchor"
+        >
           <h2>
             <span>{titleLead}</span>
             <br />
             you {titleTail}
           </h2>
         </Reveal>
-        <IntelligenceNetwork />
+        <div className="intelligence-reveal-anchor">
+          <IntelligenceNetwork />
+        </div>
         <div className="architecture-capabilities readiness-section">
-          <Reveal className="architecture-caption readiness-heading">
+          <Reveal className="architecture-caption readiness-heading" mobileText>
             <h3>{trust.label}</h3>
           </Reveal>
           <div className="trust-groups readiness-cards">
             {trust.groups.map((group, index) => (
-              <Reveal className="readiness-card" delay={index * 0.1} key={group.title}>
+              <Reveal
+                className="readiness-card"
+                delay={index * 0.1}
+                key={group.title}
+                mobileText
+              >
                 <div className="readiness-card-heading">
                   <span className="readiness-icon" aria-hidden="true">
                     <Icon name={groupIcons[index]} size={22} />

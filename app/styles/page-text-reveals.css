@@ -1,0 +1,15 @@
+/* Added only after hydration. No-JS and reduced-motion copy stays readable. */
+@media (prefers-reduced-motion: no-preference) {
+  .experience-root [data-page-text='waiting'] {
+    opacity: 0;
+    transform: translateY(16px);
+    filter: blur(4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .experience-root [data-page-text] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}

@@ -702,7 +702,7 @@ main dd {
   }
   .platform-cover .cover-phase-feature {
     display: flex;
-    font-size: 14px;
+    font-size: 12px;
   }
   .platform-cover-card {
     min-height: 0;

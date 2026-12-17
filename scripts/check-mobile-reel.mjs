@@ -6,6 +6,7 @@ const errors = [];
 try {
   for (const [width, height] of [
     [320, 568],
+    [390, 664],
     [390, 844],
     [768, 1000],
   ]) {
@@ -34,10 +35,12 @@ try {
       'The scene has real scroll travel for all five capabilities',
     );
     let firstPortrait;
+    // Sample each chapter after its entrance finishes, matching the desktop reel's holds.
+    const holdTimes = [0.635, 1.45, 2.45, 3.45, 4.25];
     for (const index of [0, 1, 2, 3, 4, 3, 2, 1, 0]) {
       await page.evaluate(
         (y) => scrollTo({ top: y, behavior: 'instant' }),
-        range.start + range.travel * (index / 4),
+        range.start + range.travel * (holdTimes[index] / 4.25),
       );
       await expect(reel).toHaveAttribute('data-mobile-reel-index', String(index));
       await expect(reel.locator('.pillar-slides')).toHaveCSS('opacity', '1');
@@ -77,6 +80,14 @@ try {
       });
       assert.ok(boxes.metric.bottom < boxes.note.y, 'Floating card text stays separate');
       const portrait = await reel.locator('.mobile-reel-portrait').boundingBox();
+      const chart = await reel
+        .locator('.mobile-reel-portrait .journey-surface-metric')
+        .boundingBox();
+      assert.ok(
+        chart.y >= portrait.y + 8 &&
+          chart.y + chart.height <= portrait.y + portrait.height - 12,
+        'The entire metric and ribbon stay inside the portrait with bottom clearance',
+      );
       assert.ok(
         boxes.metric.bottom <= portrait.y - 8,
         'The upper metric card stays above the portrait without covering the face',
@@ -118,12 +129,68 @@ try {
       if (index === 2)
         await page.screenshot({ path: `/tmp/firstpass-mobile-scroll-reel-${width}.png` });
     }
+    await page.evaluate((y) => scrollTo(0, y), range.start + (range.travel * 0.37) / 4.25);
+    for (const card of await reel
+      .locator('.pillar-slide')
+      .first()
+      .locator('.pillar-float-card, .branch-note-bottom')
+      .all()) {
+      await expect
+        .poll(async () =>
+          Math.abs(Number(await card.evaluate((el) => getComputedStyle(el).opacity)) - 0.875),
+        )
+        .toBeLessThan(0.025);
+      await expect
+        .poll(async () =>
+          Math.abs(
+            (await card.evaluate(
+              (el) => new DOMMatrixReadOnly(getComputedStyle(el).transform).m42,
+            )) - 1,
+          ),
+        )
+        .toBeLessThan(0.2);
+    }
+    // Stop halfway through an entrance: the card must keep the same partial pose,
+    // rather than complete a time-based fade after scrolling has stopped.
+    for (const time of [1.075, 1.025, 1.075]) {
+      await page.evaluate((y) => scrollTo(0, y), range.start + (range.travel * time) / 4.25);
+      const panel = reel.locator('.pillar-slide').nth(1);
+      const fraction = (time - 0.9) / 0.35;
+      const expectedOpacity = 1 - (1 - fraction) ** 2;
+      await expect
+        .poll(async () =>
+          Math.abs(
+            Number(await panel.evaluate((el) => getComputedStyle(el).opacity)) -
+              expectedOpacity,
+          ),
+        )
+        .toBeLessThan(0.025);
+      await page.waitForTimeout(800);
+      const pose = await panel.evaluate((el) => ({
+        opacity: Number(getComputedStyle(el).opacity),
+        y: new DOMMatrixReadOnly(getComputedStyle(el).transform).m42,
+      }));
+      assert.ok(
+        Math.abs(pose.opacity - expectedOpacity) < 0.025,
+        'Both cards hold their scroll-driven partial fade when scrolling stops',
+      );
+      assert.ok(
+        Math.abs(pose.y - 8 * (1 - expectedOpacity)) < 0.3,
+        'The lift follows the desktop easing with travel fitted to mobile gaps',
+      );
+    }
+    await page.evaluate(
+      (y) => scrollTo(0, y),
+      range.start + (range.travel * holdTimes[0]) / 4.25,
+    );
+    await expect(reel).toHaveAttribute('data-mobile-reel-index', '0');
+    await expect(reel.locator('.pillar-slide').first()).toHaveCSS('opacity', '1');
     // Native touch continues to drive the scroll chapter without visible navigation.
     const client = await context.newCDPSession(page);
     await client.send('Input.synthesizeScrollGesture', {
       x: width / 2,
       y: height * 0.7,
-      yDistance: -range.travel * 0.3,
+      yDistance: -range.travel * 0.2,
       speed: 1200,
       gestureSourceType: 'touch',
     });
@@ -136,7 +203,7 @@ try {
   }
   assert.deepEqual(errors, []);
   console.log(
-    'Passed: five synchronized mobile scroll chapters, reverse scroll, fixed portrait, desktop-matched hidden supporting copy, preserved source content/metrics, native touch, no counter or arrow controls, text separation, short-screen fit, reduced-motion cleanup and no overflow at 320/390/768px.',
+    'Passed: desktop-matched scroll-scrubbed entrances, held partial card poses and reversal, five mobile chapters, fixed portrait, preserved source content/metrics, native touch, text separation, short-screen fit, reduced-motion cleanup and no overflow at 320/390/768px.',
   );
 } finally {
   await browser.close();

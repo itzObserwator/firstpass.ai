@@ -48,8 +48,9 @@
   .journey-experience .pillar-copy,
   .journey-experience .pillar-float-card,
   .journey-experience .branch-note-bottom {
-    /* Desktop animation cleanup can restore its inline tilt after resizing. */
-    transform: none !important;
+    /* Reset the resting desktop tilt while allowing the mobile scroll timeline
+       to control translation. Individual hover transforms remain disabled. */
+    transform: none;
     rotate: none !important;
     translate: none !important;
   }

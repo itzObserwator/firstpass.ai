@@ -14,7 +14,28 @@ import { TabRail } from '@/components/shared/tab-rail';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-/** Desktop scroll reel; mobile uses accessible tabs, reduced-motion desktop stays static. */
+/** Both breakpoints share the same scroll choreography; travel fits their card gaps. */
+function populateReel(timeline: gsap.core.Timeline, panels: HTMLElement[], mobile = false) {
+  gsap.set(panels.slice(1), { autoAlpha: 0, y: mobile ? 8 : 35 });
+  const cards = panels.flatMap((panel) => [
+    ...panel.querySelectorAll('.pillar-copy, .pillar-float-card, .branch-note'),
+  ]);
+  if (mobile) gsap.set(cards, { rotation: 0 });
+  timeline.fromTo(
+    cards,
+    { autoAlpha: 0, y: mobile ? 8 : 16 },
+    { autoAlpha: 1, y: 0, duration: 0.5, ease: 'power2.out' },
+    0.12,
+  );
+  panels.forEach((panel, i) => {
+    if (!i) return;
+    timeline
+      .to(panels[i - 1], { autoAlpha: 0, y: mobile ? -8 : -30, duration: 0.25 }, i - 0.35)
+      .to(panel, { autoAlpha: 1, y: 0, duration: 0.35 }, i - 0.1);
+  });
+}
+
+/** Scroll-driven cards on desktop and mobile; reduced motion retains accessible tabs. */
 export function PlatformReel({
   activePillar,
   onPillarChange,
@@ -29,7 +50,6 @@ export function PlatformReel({
       const mm = gsap.matchMedia();
       mm.add('(min-width: 801px) and (prefers-reduced-motion: no-preference)', () => {
         const panels = gsap.utils.toArray<HTMLElement>('.pillar-slide', root.current);
-        gsap.set(panels.slice(1), { autoAlpha: 0, y: 35 });
         const timeline = gsap.timeline({
           scrollTrigger: {
             id: 'pillar-reel',
@@ -40,18 +60,7 @@ export function PlatformReel({
             scrub: 0.7,
           },
         });
-        timeline.fromTo(
-          '.pillar-copy, .pillar-float-card, .branch-note',
-          { autoAlpha: 0, y: 16 },
-          { autoAlpha: 1, y: 0, duration: 0.5, ease: 'power2.out' },
-          0.12,
-        );
-        panels.forEach((panel, i) => {
-          if (!i) return;
-          timeline
-            .to(panels[i - 1], { autoAlpha: 0, y: -30, duration: 0.25 }, i - 0.35)
-            .to(panel, { autoAlpha: 1, y: 0, duration: 0.35 }, i - 0.1);
-        });
+        populateReel(timeline, panels);
       });
       mm.add('(max-width: 800px) and (prefers-reduced-motion: no-preference)', () => {
         const section = root.current!;
@@ -59,7 +68,7 @@ export function PlatformReel({
         const panels = [...section.querySelectorAll<HTMLElement>('.pillar-slide')];
         let current = -1;
         section.classList.add('is-mobile-reel');
-        const select = (index: number, immediate = false) => {
+        const select = (index: number) => {
           if (index === current) return;
           current = index;
           section.dataset.mobileReelIndex = String(index);
@@ -69,29 +78,29 @@ export function PlatformReel({
             panel.inert = !active;
             panel.setAttribute('aria-hidden', String(!active));
             panel.dataset.reelActive = String(active);
-            gsap.to(panel, {
-              autoAlpha: active ? 1 : 0,
-              y: active ? 0 : i < index ? -12 : 12,
-              duration: immediate ? 0 : 0.22,
-              overwrite: true,
-              ease: 'power2.out',
-            });
           });
         };
-        select(0, true);
+        const timeline = gsap.timeline({ paused: true });
+        populateReel(timeline, panels, true);
+        const syncSelection = () =>
+          select(gsap.utils.clamp(0, panels.length - 1, Math.floor(timeline.time() + 0.1)));
+        timeline.eventCallback('onUpdate', syncSelection);
+        syncSelection();
         const trigger = ScrollTrigger.create({
           id: 'mobile-pillar-reel',
           trigger: scene,
           start: 'top 68px',
           end: () => `+=${Math.max(420, innerHeight * 0.7) * (panels.length - 1)}`,
           pin: true,
+          animation: timeline,
+          scrub: 0.7,
           anticipatePin: 1,
           invalidateOnRefresh: true,
-          onUpdate: (self) => select(Math.round(self.progress * (panels.length - 1))),
-          onRefresh: (self) => select(Math.round(self.progress * (panels.length - 1)), true),
+          onRefresh: syncSelection,
         });
         return () => {
           trigger.kill();
+          timeline.kill();
           section.classList.remove('is-mobile-reel');
           delete section.dataset.mobileReelIndex;
           panels.forEach((panel) => {
@@ -99,7 +108,13 @@ export function PlatformReel({
             panel.removeAttribute('aria-hidden');
             delete panel.dataset.reelActive;
           });
-          gsap.set(panels, { clearProps: 'opacity,visibility,transform' });
+          gsap.set(
+            [
+              ...panels,
+              ...section.querySelectorAll('.pillar-copy, .pillar-float-card, .branch-note'),
+            ],
+            { clearProps: 'opacity,visibility,transform' },
+          );
         };
       });
       return () => mm.revert();

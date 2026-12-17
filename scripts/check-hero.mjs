@@ -51,7 +51,7 @@ try {
   await expect
     .poll(async () => Number(await model.getAttribute('data-camera-z')))
     .toBeLessThan(-7.5);
-  await expect(page.locator('.hospital-activity')).toContainText('Patient journey connected');
+  await expect(page.locator('.hospital-activity')).toHaveCount(0);
   await seek(0.94);
   await expect(hero).toHaveAttribute('data-stop', 'diagnostics');
   await expect
@@ -139,14 +139,14 @@ try {
       .toBeLessThan(0.006);
   };
   const tabs = mobile.getByRole('tablist', { name: 'Explore the patient journey' });
-  await tabs.getByRole('tab', { name: /OPD/ }).click();
+  await tabs.getByRole('tab', { name: /Consultation/ }).click();
   await expect(mobileHero).toHaveAttribute('data-stop', 'opd');
   await expect
     .poll(async () => Number(await mobileModel.getAttribute('data-camera-z')), {
       timeout: 15000,
     })
     .toBeLessThan(-7.5);
-  await mobile.getByRole('tab', { name: /OPD/ }).press('ArrowRight');
+  await mobile.getByRole('tab', { name: /Consultation/ }).press('ArrowRight');
   await expect(mobile.getByRole('tab', { name: /Diagnostics/ })).toBeFocused();
   await expect(mobileHero).toHaveAttribute('data-stop', 'diagnostics');
   await expect
@@ -235,7 +235,7 @@ try {
     'static',
   );
   assert.deepEqual(reducedRequests, [], 'Reduced-motion touch does not download models');
-  await reducedMobile.getByRole('tab', { name: /OPD/ }).click();
+  await reducedMobile.getByRole('tab', { name: /Consultation/ }).click();
   await expect(reducedMobile.locator('.hospital-fallback')).toHaveAttribute(
     'src',
     '/images/patient-opd.webp',
@@ -276,7 +276,7 @@ try {
   await nojs.close();
   assert.deepEqual(errors, []);
   console.log(
-    'Passed: detailed hospital model, reception → OPD → diagnostics camera travel, direct journey-card handoff, no extra hero stages, reverse scrolling, five widths, actual forward/reverse touch gestures, responsive mobile 3D and orientation changes, room/keyboard controls, reduced-motion/no-WebGL/no-JavaScript fallbacks.',
+    'Passed: detailed hospital model, reception → consultation → diagnostics camera travel, direct journey-card handoff, no extra hero stages, reverse scrolling, five widths, actual forward/reverse touch gestures, responsive mobile 3D and orientation changes, room/keyboard controls, reduced-motion/no-WebGL/no-JavaScript fallbacks.',
   );
 } finally {
   await browser.close();

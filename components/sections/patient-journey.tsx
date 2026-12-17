@@ -8,6 +8,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { SectionHeading } from '@/components/shared/section-heading';
+import { Reveal } from '@/components/animation/reveal';
 import { Tabs } from 'radix-ui';
 import { Icon, type IconName } from '@/components/shared/icon';
 
@@ -27,6 +28,44 @@ export function PatientJourney({
   onStageChange: (stage: string) => void;
 }) {
   const root = useRef<HTMLElement>(null);
+  useGSAP(
+    () => {
+      const media = gsap.matchMedia();
+      media.add('(max-width: 800px) and (prefers-reduced-motion: no-preference)', () => {
+        const tabs = root.current!.querySelector<HTMLElement>('.journey-mobile-tabs')!;
+        tabs.dataset.revealState = 'waiting';
+        const entrance = gsap.fromTo(
+          tabs.querySelectorAll('button'),
+          { opacity: 0, y: 10 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.65,
+            stagger: 0.07,
+            ease: 'power3.out',
+            onStart: () => {
+              tabs.dataset.revealState = 'revealing';
+            },
+            onComplete: () => {
+              tabs.dataset.revealState = 'ready';
+            },
+            scrollTrigger: { trigger: tabs, start: 'top 65%', once: true },
+          },
+        );
+        const showFocusedTabs = () => {
+          entrance.progress(1);
+          entrance.scrollTrigger?.kill();
+        };
+        tabs.addEventListener('focusin', showFocusedTabs);
+        return () => {
+          tabs.removeEventListener('focusin', showFocusedTabs);
+          delete tabs.dataset.revealState;
+        };
+      });
+      return () => media.revert();
+    },
+    { scope: root },
+  );
   useGSAP(
     () => {
       const media = gsap.matchMedia();
@@ -141,7 +180,11 @@ export function PatientJourney({
   return (
     <section className="section journey-section journey-reference" id="journey" ref={root}>
       <div className="section-shell">
-        <SectionHeading label={journey.label} title={journey.title} />
+        <SectionHeading
+          label={journey.label}
+          title={journey.title}
+          mobileTrigger=".journey-mobile-tabs"
+        />
         <Tabs.Root value={activeStage} onValueChange={onStageChange} asChild>
           <div className="journey-grid">
             <Tabs.List
@@ -157,11 +200,17 @@ export function PatientJourney({
             {journey.stages.map((stage, index) => (
               <Tabs.Content key={stage.title} value={String(index)} forceMount asChild>
                 <article className={`journey-column journey-tone-${index}`}>
-                  <div className="journey-column-heading">
+                  <Reveal
+                    key={`${index}-${activeStage === String(index)}`}
+                    className="journey-column-heading"
+                    mobileText
+                    mobileOnly
+                    mobileTrigger=".journey-mobile-tabs"
+                  >
                     <span className="journey-stage-index">0{index + 1}</span>
                     <h3>{stage.title}</h3>
                     <p>{stage.categories.join(' · ')}</p>
-                  </div>
+                  </Reveal>
                   <div className="journey-art">
                     <JourneySurface
                       metric={index === 1}

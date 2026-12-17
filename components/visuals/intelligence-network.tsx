@@ -5,6 +5,7 @@ import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { site, trust } from '@/content/firstpass';
 import { useMotionPreference } from '@/hooks/use-motion-preference';
+import { Reveal } from '@/components/animation/reveal';
 
 gsap.registerPlugin(useGSAP);
 
@@ -336,7 +337,9 @@ export default function IntelligenceNetwork() {
           </div>
         ))}
       </div>
-      <p className="intelligence-mobile-description">{trust.description}</p>
+      <Reveal className="intelligence-mobile-description" mobileText mobileOnly>
+        <p>{trust.description}</p>
+      </Reveal>
     </div>
   );
 }

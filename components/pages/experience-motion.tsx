@@ -5,6 +5,7 @@ import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useMotionPreference } from '@/hooks/use-motion-preference';
+import { createPageTextReveals } from '@/components/animation/page-text-reveals';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -30,7 +31,10 @@ export function ExperienceMotion({
         { y: 20, opacity: 0, filter: 'blur(5px)' },
         { y: 0, opacity: 1, filter: 'blur(0px)', duration: 0.9, stagger: 0.1 },
       );
+      const clearTextReveals = createPageTextReveals(scope);
       for (const element of scope.querySelectorAll<HTMLElement>('[data-exp-reveal]')) {
+        if (element.matches('[data-page-text]') || element.querySelector('[data-page-text]'))
+          continue;
         gsap.fromTo(
           element,
           { y: 32, opacity: 0, filter: 'blur(4px)' },
@@ -82,6 +86,7 @@ export function ExperienceMotion({
       observer.observe(scope);
       document.fonts.ready.then(refresh);
       return () => {
+        clearTextReveals();
         media.revert();
         observer.disconnect();
         scope.removeEventListener('toggle', refresh, true);

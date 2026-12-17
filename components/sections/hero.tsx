@@ -7,6 +7,7 @@ import { useGSAP } from '@gsap/react';
 import { useMotionPreference } from '@/hooks/use-motion-preference';
 import { site } from '@/content/firstpass';
 import { Icon } from '@/components/shared/icon';
+import { Reveal } from '@/components/animation/reveal';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 const HospitalWalkModel = dynamic(() => import('@/components/visuals/hospital-walk-model'), {
@@ -16,21 +17,18 @@ const stops = [
   {
     name: 'Reception',
     title: 'A connected welcome.',
-    action: 'Reception connected',
     progress: 0.12,
     image: 'reception',
   },
   {
     name: 'Consultation',
     title: 'Every next step, connected.',
-    action: 'Patient journey connected',
     progress: 0.51,
     image: 'opd',
   },
   {
     name: 'Diagnostics',
     title: 'Every next step, connected.',
-    action: 'Patient journey connected',
     progress: 0.94,
     image: 'diagnostics',
   },
@@ -180,12 +178,14 @@ export function Hero() {
           {enabled && <HospitalWalkModel compact={compact} />}
         </div>
         <div className="hospital-opening">
-          <h1 id="hero-title" aria-label={site.hero.title}>
-            <span>The Patient Experience</span>
-            <span>
-              Operating System<sup>™</sup>
-            </span>
-          </h1>
+          <Reveal mobileText mobileOnly>
+            <h1 id="hero-title" aria-label={site.hero.title}>
+              <span>The Patient Experience</span>
+              <span>
+                Operating System<sup>™</sup>
+              </span>
+            </h1>
+          </Reveal>
         </div>
         <div
           className="hospital-caption"
@@ -219,12 +219,6 @@ export function Hero() {
               </button>
             ))}
           </div>
-          <aside className="hospital-activity" aria-label="Firstpass activity preview">
-            <p>
-              <Icon name="check" size={14} />
-              {current.action}
-            </p>
-          </aside>
           <span className="hospital-scroll" aria-hidden="true">
             Scroll to explore <Icon name="down" size={14} />
           </span>
