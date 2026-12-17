@@ -6,6 +6,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { JourneySurface } from '@/components/visuals/journey-surface';
+import { capabilityDemoHref } from '@/content/demo-form';
 import { pillars, site } from '@/content/firstpass';
 import { useReelHover } from '@/hooks/use-reel-hover';
 import { Icon } from '@/components/shared/icon';
@@ -120,7 +121,7 @@ function PillarMetric({
         )}
       </strong>
       <p className="pillar-metric-label">{pillar.metricLabel}</p>
-      <a className="pillar-metric-action" href="/demo">
+      <a className="pillar-metric-action" href={capabilityDemoHref(pillar.title)}>
         {site.cta}
         <span aria-hidden="true">
           <Icon name="plus" size={9} />

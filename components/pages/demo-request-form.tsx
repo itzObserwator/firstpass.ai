@@ -1,6 +1,12 @@
 'use client';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { demoFields, demoForm, demoSizeLabels, type DemoPayload } from '@/content/demo-form';
+import {
+  demoFields,
+  demoForm,
+  demoContextFromSearch,
+  demoSizeLabels,
+  type DemoPayload,
+} from '@/content/demo-form';
 import { site } from '@/content/firstpass';
 import { Icon } from '@/components/shared/icon';
 
@@ -10,8 +16,14 @@ function revealField(control: HTMLElement) {
 
 export function DemoRequestForm() {
   const [state, setState] = useState<'idle' | 'sending' | 'error' | 'success'>('idle');
-  const [ready, setReady] = useState(false);
-  useEffect(() => setReady(true), []);
+  // Read the URL once before enabling the form. Edits and retries keep the user's choice.
+  const [context, setContext] = useState<ReturnType<typeof demoContextFromSearch> | null>(
+    null,
+  );
+  const ready = context !== null;
+  const initialInterest = context?.interest;
+  const initialMessage = context?.message;
+  useEffect(() => setContext(demoContextFromSearch(window.location.search)), []);
   const [error, setError] = useState('');
   const [nameInvalid, setNameInvalid] = useState(false);
   const [emailInvalid, setEmailInvalid] = useState(false);
@@ -80,6 +92,38 @@ export function DemoRequestForm() {
         </a>
       </div>
     );
+  const messageField = (
+    <div className="demo-field demo-field-full">
+      <label htmlFor="demo-message">
+        {initialMessage ? 'Demo focus (optional)' : 'Additional context'}
+      </label>
+      <p className="demo-field-hint" id="demo-message-hint">
+        Please leave out patient information.
+      </p>
+      <textarea
+        id="demo-message"
+        aria-describedby="demo-message-hint"
+        name="message"
+        defaultValue={initialMessage ?? ''}
+        rows={initialMessage ? 2 : 4}
+        maxLength={4000}
+        placeholder="What would you like to see in the demo?"
+      />
+    </div>
+  );
+  const topicField = (
+    <div className="demo-field">
+      <label htmlFor="demo-interest">Demo topic{initialInterest ? ' (optional)' : ''}</label>
+      <select id="demo-interest" name="interest" defaultValue={initialInterest ?? ''}>
+        <option value="">{initialInterest ? 'No preference' : 'Select a topic'}</option>
+        {demoForm.interests.map((interest) => (
+          <option key={interest} value={interest}>
+            {interest === 'Analytics & Dashboards' ? 'Analytics & Visibility' : interest}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
   return (
     <form
       id="demo-form"
@@ -145,6 +189,8 @@ export function DemoRequestForm() {
               </p>
             )}
           </div>
+          {initialInterest && topicField}
+          {initialMessage && messageField}
         </div>
         <details className="demo-optional-fields">
           <summary>
@@ -170,7 +216,7 @@ export function DemoRequestForm() {
                 maxLength={200}
               />
             </div>
-            <div className="demo-field">
+            <div className={initialInterest ? 'demo-field demo-field-full' : 'demo-field'}>
               <label htmlFor="demo-size">Organization size (employees)</label>
               <select id="demo-size" name="orgSize" defaultValue="">
                 <option value="">Select size</option>
@@ -181,33 +227,8 @@ export function DemoRequestForm() {
                 ))}
               </select>
             </div>
-            <div className="demo-field">
-              <label htmlFor="demo-interest">Demo topic</label>
-              <select id="demo-interest" name="interest" defaultValue="">
-                <option value="">Select a topic</option>
-                {demoForm.interests.map((interest) => (
-                  <option key={interest} value={interest}>
-                    {interest === 'Analytics & Dashboards'
-                      ? 'Analytics & Visibility'
-                      : interest}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="demo-field demo-field-full">
-              <label htmlFor="demo-message">Additional context</label>
-              <p className="demo-field-hint" id="demo-message-hint">
-                Please leave out patient information.
-              </p>
-              <textarea
-                id="demo-message"
-                aria-describedby="demo-message-hint"
-                name="message"
-                rows={4}
-                maxLength={4000}
-                placeholder="What would you like to see in the demo?"
-              />
-            </div>
+            {!initialInterest && topicField}
+            {!initialMessage && messageField}
           </div>
         </details>
       </fieldset>

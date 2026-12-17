@@ -266,6 +266,9 @@
   resize: vertical;
   min-height: 118px;
 }
+.demo-field textarea[rows='2'] {
+  min-height: 76px;
+}
 .demo-field select {
   padding-inline: 8px;
 }

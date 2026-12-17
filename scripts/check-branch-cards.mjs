@@ -29,7 +29,7 @@ try {
   await expect(panel.locator('.branch-note p')).toHaveText(pillars[4].detail);
   await expect(panel.locator('.branch-notification-heading')).toHaveText(pillars[4].title);
   await expect(demo).toHaveCount(1);
-  await expect(demo).toHaveAttribute('href', '/demo');
+  await expect(demo).toHaveAttribute('href', '/demo?topic=recall');
   await expect(current).toHaveAttribute('aria-label', `${pillars[4].title} metrics preview`);
   await expect(panel.locator('.pillar-copy')).toHaveCSS('clip-path', 'inset(50%)');
   const anchor = await page.locator('.pillar-surface-anchor').boundingBox();

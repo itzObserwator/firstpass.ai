@@ -1,9 +1,19 @@
 import type { ReactNode } from 'react';
+import { demoTopicHref } from '@/content/demo-form';
 import {
   platformDepth,
   type PublishedFeature,
   type PublishedAgent,
 } from '@/content/platform-depth';
+
+const moduleDemos = new Map([
+  ['journey-intelligence', demoTopicHref('journey')],
+  ['patient-experience', demoTopicHref('feedback')],
+  ['engagement-workflows', demoTopicHref('engagement')],
+  ['ai-agents', demoTopicHref('agents')],
+  ['integrations', demoTopicHref('integrations')],
+  ['analytics', demoTopicHref('analytics')],
+]);
 
 function SourceLink({
   href,
@@ -164,7 +174,15 @@ export function PlatformArchitecture() {
                       See the data flow and connector directory ↓
                     </a>
                   )}
-                  <SourceLink href={module.sourceUrl}>Published module detail</SourceLink>
+                  <div className="depth-actions">
+                    <a
+                      className="depth-demo-link"
+                      href={moduleDemos.get(module.id) ?? '/demo'}
+                    >
+                      Request a demo <span aria-hidden="true">→</span>
+                    </a>
+                    <SourceLink href={module.sourceUrl}>Published module detail</SourceLink>
+                  </div>
                 </div>
               </details>
             </article>
@@ -253,7 +271,12 @@ export function AgentDetail({
             </li>
           ))}
         </ul>
-        <SourceLink href={agent.sourceUrl}>Published agent detail</SourceLink>
+        <div className="depth-actions">
+          <a className="depth-demo-link" href={demoTopicHref('agents')}>
+            Request an AI agent demo <span aria-hidden="true">→</span>
+          </a>
+          <SourceLink href={agent.sourceUrl}>Published agent detail</SourceLink>
+        </div>
       </div>
     </details>
   );
@@ -292,9 +315,14 @@ export function PlatformConnectivity() {
               ))}
             </div>
           </details>
-          <SourceLink href={integrations.sourceUrl}>
-            Published integration directory
-          </SourceLink>
+          <div className="depth-actions">
+            <a className="depth-demo-link" href={demoTopicHref('integrations')}>
+              Request an integration assessment <span aria-hidden="true">→</span>
+            </a>
+            <SourceLink href={integrations.sourceUrl}>
+              Published integration directory
+            </SourceLink>
+          </div>
         </div>
       </section>
       <section className="exp-section platform-depth" id="platform-security">

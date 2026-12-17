@@ -1527,6 +1527,31 @@
   text-underline-offset: 4px;
   gap: 5px;
 }
+.experience-page .depth-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 24px;
+  margin-top: 20px;
+}
+.experience-page .depth-actions .depth-source-link {
+  margin: 0;
+}
+.experience-page .depth-demo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 600;
+  color: #4132bb;
+  text-underline-offset: 4px;
+}
+.experience-page .depth-demo-link:hover {
+  text-decoration: underline;
+}
+.experience-page .depth-demo-link:focus-visible,
 .experience-page .depth-source-link:focus-visible,
 .experience-page .depth-table-scroll:focus-visible {
   outline: 2px solid #5145ed;

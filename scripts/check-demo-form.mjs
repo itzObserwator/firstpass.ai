@@ -1,6 +1,25 @@
 import { chromium, expect } from '@playwright/test';
 import assert from 'node:assert/strict';
-import { demoForm } from '../content/demo-form.ts';
+import { demoForm, demoTopicHref } from '../content/demo-form.ts';
+const topics = {
+  journey: 'Journey Intelligence',
+  engagement: 'Engagement Workflows',
+  agents: 'AI Agents',
+  analytics: 'Analytics & Dashboards',
+  deployment: 'Full Platform Deployment',
+  integrations: 'Integration Assessment',
+};
+const workflows = {
+  access: 'Scheduling and waitlist backfill',
+  communication: 'Patient communication and appointment confirmations',
+  payments: 'Copay collection by text link',
+  feedback: 'Patient feedback and follow-up',
+  recall: 'Patient recall and rebooking',
+};
+const demoPaths = new Set([
+  '/demo',
+  ...Object.keys({ ...topics, ...workflows }).map(demoTopicHref),
+]);
 const base = process.env.PREVIEW_URL || 'http://127.0.0.1:3000';
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const errors = [];
@@ -33,10 +52,14 @@ try {
           .map((el) => el.getAttribute('href')),
       );
     assert.ok(
-      links.length && links.every((href) => href === '/demo'),
+      links.length && links.every((href) => demoPaths.has(href)),
       path + ': all demo CTAs link directly to the local form',
     );
   }
+  await page.goto(base + '/platform#integration-directory', { waitUntil: 'networkidle' });
+  await page.getByRole('link', { name: 'Request an integration assessment' }).click();
+  await expect(page).toHaveURL(base + '/demo?topic=integrations');
+  await expect(page.getByLabel('Demo topic')).toHaveValue('Integration Assessment');
   await page.locator('.nav-actions a').click();
   await expect(page).toHaveURL(base + '/demo');
   await expect(page.getByRole('form')).toBeVisible();
@@ -51,6 +74,8 @@ try {
   const email = page.getByLabel('Work email');
   await expect(page.getByRole('form').getByRole('textbox')).toHaveCount(2);
   await expect(page.getByLabel('Company name')).toBeHidden();
+  await expect(topic).toBeHidden();
+  await expect(topic).toHaveValue('');
   await optional.press('Enter');
   await expect(page.getByLabel('Company name')).toBeVisible();
   await expect(page.getByLabel('Additional context')).toHaveAccessibleDescription(
@@ -81,18 +106,19 @@ try {
   let requests = 0;
   let mode = 'pending';
   let pending;
+  let expectedPayload = {
+    firstName: 'Test User',
+    email: 'test@example.com',
+    organization: 'Test Organization',
+    role: '',
+    orgSize: '2,000 – 10,000',
+    interest: 'Analytics & Dashboards',
+    message: 'Keep details on failure',
+  };
   await page.route('**/api/request-demo', async (route) => {
     requests++;
     assert.equal(route.request().method(), 'POST');
-    assert.deepEqual(route.request().postDataJSON(), {
-      firstName: 'Test User',
-      email: 'test@example.com',
-      organization: 'Test Organization',
-      role: '',
-      orgSize: '2,000 – 10,000',
-      interest: 'Analytics & Dashboards',
-      message: 'Keep details on failure',
-    });
+    assert.deepEqual(route.request().postDataJSON(), expectedPayload);
     if (mode === 'pending')
       await new Promise((resolve) => {
         pending = resolve;
@@ -150,6 +176,75 @@ try {
   await submit.click();
   await expect(page.getByRole('status')).toContainText('Request received.');
   await expect(page.getByRole('status')).toBeFocused();
+  await page.setViewportSize({ width: 320, height: 640 });
+  for (const [slug, interest] of Object.entries(topics)) {
+    const href = demoTopicHref(slug);
+    assert.equal(href, '/demo?topic=' + slug);
+    await page.goto(base + href, { waitUntil: 'domcontentloaded' });
+    await expect(submit).toBeEnabled();
+    await expect(topic).toBeVisible();
+    await expect(topic).toHaveValue(interest);
+    await expect(page.getByLabel('Company name')).toBeHidden();
+    await expect(page.locator('form [required]')).toHaveCount(2);
+    await optional.click();
+    await expect(page.locator('form [name="interest"]')).toHaveCount(1);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
+  for (const [slug, note] of Object.entries(workflows)) {
+    await page.goto(base + demoTopicHref(slug), { waitUntil: 'domcontentloaded' });
+    const focus = page.getByLabel('Demo focus');
+    await expect(focus).toBeVisible();
+    await expect(focus).toHaveValue(note);
+    await expect(focus).toHaveAccessibleDescription('Please leave out patient information.');
+    await expect(topic).toHaveValue('');
+    await expect(page.locator('form [required]')).toHaveCount(2);
+    await optional.click();
+    await expect(page.locator('form [name="message"]')).toHaveCount(1);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
+  for (const query of [
+    'unknown',
+    'constructor',
+    'agents&topic=analytics',
+    'payments&topic=access',
+  ]) {
+    await page.goto(base + '/demo?topic=' + query, { waitUntil: 'domcontentloaded' });
+    await expect(submit).toBeEnabled();
+    await expect(topic).toBeHidden();
+    await expect(topic).toHaveValue('');
+    await expect(page.locator('textarea')).toHaveValue('');
+  }
+  assert.equal(requests, 2, 'Visiting a topic never submits a request');
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const interest of [topics.analytics, topics.agents, '']) {
+    await page.goto(base + demoTopicHref('analytics'), { waitUntil: 'domcontentloaded' });
+    await expect(topic).toHaveValue(topics.analytics);
+    await name.fill('Test User');
+    await email.fill('test@example.com');
+    if (interest !== topics.analytics) await topic.selectOption(interest);
+    expectedPayload = {
+      ...expectedPayload,
+      interest,
+      organization: '',
+      orgSize: '',
+      message: '',
+    };
+    await submit.click();
+    await expect(page.getByRole('status')).toContainText('Request received.');
+  }
+  assert.equal(requests, 5, 'Preselected, changed and cleared topics submitted once each');
+  for (const message of [workflows.payments, 'Payment reminders', '']) {
+    await page.goto(base + demoTopicHref('payments'), { waitUntil: 'domcontentloaded' });
+    const focus = page.getByLabel('Demo focus');
+    await expect(focus).toHaveValue(workflows.payments);
+    await name.fill('Test User');
+    await email.fill('test@example.com');
+    if (message !== workflows.payments) await focus.fill(message);
+    expectedPayload = { ...expectedPayload, interest: '', message };
+    await submit.click();
+    await expect(page.getByRole('status')).toContainText('Request received.');
+  }
+  assert.equal(requests, 8, 'Workflow notes are editable and optional');
   for (const [width, height] of [
     [320, 640],
     [375, 812],
@@ -187,7 +282,7 @@ try {
   }
   assert.deepEqual(errors, []);
   console.log(
-    'Passed: light pages under dark OS preference, direct CTA-to-form navigation, exact option mappings, visible validation, pending/error/retry/success states, optional details retention, and eight layouts. Browser submissions mocked; no external lead sent.',
+    'Passed: light pages under dark OS preference, direct CTA-to-form navigation, editable and removable topic suggestions, exact option mappings, visible validation, pending/error/retry/success states, optional details retention, and eight layouts. Browser submissions mocked; no external lead sent.',
   );
 } finally {
   await browser.close();

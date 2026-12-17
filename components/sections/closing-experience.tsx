@@ -3,7 +3,8 @@
 import { useRef } from 'react';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
-import { closing, future, dashboard, site } from '@/content/firstpass';
+import { buyerJourney } from '@/content/buyer-journey';
+import { closing, dashboard, site } from '@/content/firstpass';
 import { Button } from '@/components/ui/button';
 import { Icon, type IconName } from '@/components/shared/icon';
 import { useMotionPreference } from '@/hooks/use-motion-preference';
@@ -174,10 +175,10 @@ export function ClosingExperience() {
   );
 
   return (
-    <div className="closing-showcase" ref={root} role="region" aria-label={future.title}>
+    <div className="closing-showcase" ref={root} role="region" aria-labelledby="closing-title">
       <div className="closing-reference-heading">
-        <span className="closing-reference-label">{future.label}</span>
-        <h2 className="closing-reference-title" aria-label={closing.title}>
+        <span className="closing-reference-label">Your personalized demo</span>
+        <h2 id="closing-title" className="closing-reference-title" aria-label={closing.title}>
           <span className="closing-line closing-line-first" aria-hidden="true">
             <Words text={firstWord} />
             <NatureCapsule />
@@ -188,8 +189,8 @@ export function ClosingExperience() {
             <NatureCapsule second />
           </span>
         </h2>
-        <p className="closing-reference-description">{future.description}</p>
-        <p className="closing-reference-ending">{future.ending}</p>
+        <p className="closing-reference-description">{buyerJourney.demo}</p>
+        <p className="closing-reference-ending">{buyerJourney.review}</p>
         <div className="closing-reference-actions">
           <Button variant="secondary" asChild>
             <a href="/platform">Explore the platform</a>

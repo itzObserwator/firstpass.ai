@@ -22,9 +22,8 @@ export function StoriesContext() {
           <article data-exp-reveal="">
             <h3>Client feedback</h3>
             <p>
-              Four published comments are attributed to Manager or Director roles and marked
-              “Interviewed by KLAS Research.” Their published role-only attribution is
-              preserved below.
+              Managers and directors interviewed by KLAS Research discuss no-shows,
+              integration, support and cost. The four comments identify each speaker by role.
             </p>
             <a
               className="depth-source-link"
@@ -38,9 +37,8 @@ export function StoriesContext() {
           <article data-exp-reveal="">
             <h3>Founder perspective</h3>
             <p>
-              The statement by Dr. Murali Krishna Vakalapudi, MBBS, Founder &amp; CEO of
-              Vectramind Groups, is a founder perspective. It is identified separately from the
-              client-role feedback.
+              Dr. Murali Krishna Vakalapudi, founder and CEO of Vectramind Groups, describes
+              Vectramind Health’s goal of connecting the steps in a patient’s care.
             </p>
             <a
               className="depth-source-link"

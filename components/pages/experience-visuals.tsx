@@ -575,14 +575,21 @@ function useStoryNavigation(count: number) {
   useLayoutEffect(() => {
     if (!enhanced) return;
     let frame = 0;
-    const restore = () => {
-      const index = storyTopics.findIndex((_, i) => location.hash === '#' + storyId(i));
+    const restore = (event?: Event) => {
+      cancelAnimationFrame(frame);
+      // A previous tab's pending router update can land between a native
+      // fragment navigation and its hashchange event. Honor the requested URL.
+      const hash =
+        event instanceof HashChangeEvent ? new URL(event.newURL).hash : location.hash;
+      const index = storyTopics.findIndex((_, i) => hash === '#' + storyId(i));
+      if (index < 0) return;
       const entry = window.history.state?.firstpassStory;
       const saved = entry?.id === storyId(index) ? entry : null;
-      if (index < 0) return;
+      if (event instanceof HashChangeEvent && !saved) {
+        window.history.replaceState({ firstpassStory: null }, '', hash);
+      }
       setActive(index);
       // Wait for the selected quote to replace the previous one before measuring the link.
-      cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         const panel = document.getElementById(storyId(index));
         const link = panel?.querySelector<HTMLElement>('.story-platform-context');
@@ -619,15 +626,22 @@ function useStoryNavigation(count: number) {
     };
   }, [enhanced, setActive]);
 
-  // On rotation, keep the focused control visible when the stacked layout changes height.
+  // A direct link may leave focus on the body. Keep an in-view quote in
+  // place when switching between the compact tabs and the desktop sequence.
+  const previousMobile = useRef<boolean | null>(null);
   useLayoutEffect(() => {
+    const layout = root.current;
+    if (!enhanced || !layout) return;
+    const previous = previousMobile.current;
+    previousMobile.current = mobile;
+    if (previous === null || previous === mobile) return;
     const focused = document.activeElement;
-    if (!enhanced || !focused || !root.current?.contains(focused)) return;
-    const panel =
-      focused.closest('.story-frame') ??
-      root.current.querySelector('.story-frame[data-active="true"]');
-    if (!mobile) panel?.scrollIntoView({ block: 'center', behavior: 'instant' });
-    focused.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    const inside = focused && layout.contains(focused);
+    const bounds = layout.getBoundingClientRect();
+    if (!inside && (bounds.bottom <= 0 || bounds.top >= innerHeight)) return;
+    const panel = layout.querySelector('.story-frame[data-active="true"]');
+    if (!mobile || !inside) panel?.scrollIntoView({ block: 'center', behavior: 'instant' });
+    if (inside) focused.scrollIntoView({ block: 'nearest', behavior: 'instant' });
   }, [enhanced, mobile, root]);
 
   return state;
@@ -672,13 +686,9 @@ export function StorySequence({
             active={state.active}
             onSelect={(i) => {
               state.setActive(i);
-              // Keep a reload or Back on the selected quote without adding a
-              // history entry for each arrow key press.
-              window.history.replaceState(
-                { ...window.history.state, firstpassStory: null },
-                '',
-                '#' + storyId(i),
-              );
+              // Pass only our own state so Next also updates its canonical URL.
+              // Copying the router's private flags would bypass that update.
+              window.history.replaceState({ firstpassStory: null }, '', '#' + storyId(i));
               if (!state.mobile)
                 document.getElementById(storyId(i))?.scrollIntoView({
                   behavior: 'instant',

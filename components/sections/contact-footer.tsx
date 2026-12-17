@@ -3,7 +3,8 @@
 import { useRef, type ReactNode } from 'react';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
-import { closing, future, site } from '@/content/firstpass';
+import { buyerJourney } from '@/content/buyer-journey';
+import { closing, site } from '@/content/firstpass';
 import { useMotionPreference } from '@/hooks/use-motion-preference';
 
 gsap.registerPlugin(useGSAP);
@@ -175,11 +176,11 @@ export function ContactFooter({ children }: { children?: ReactNode }) {
               a solutions expert
             </span>
           </h2>
-          <p>{future.ending}</p>
+          <p>{buyerJourney.contact}</p>
         </div>
         <div className="contact-reference-column contact-reference-copy">
           <h3>{site.cta}</h3>
-          <p>Tell us which patient workflow you want to see.</p>
+          <p>Start with your name and work email. All other details are optional.</p>
           <a href="/demo">
             {site.cta}
             <ContactArrow />

@@ -38,3 +38,17 @@ These scripts passed during the review. The smoke and audit scripts and the 110 
 The demo form sends the full name in the existing firstName field. Employee counts on a boundary go into the higher range. Display labels and the existing API values are mapped in `content/demo-form.ts`. Verify the name and segmentation in the receiving CRM with an approved test lead before release. Submission checks used mocks. No external lead was sent.
 
 The preview retains noindex. Content checks verify source matching. Security, legal and integration claims still need the product owner's confirmation. Real-device testing, a formal accessibility assessment and production performance measurements remain outside these checks.
+
+## Buyer journey follow-up · 17 December 2026
+
+The goal is to help hospital and clinic teams identify a relevant workflow and request a focused demonstration. The category headline, room sequence, published interview quotes and existing sales endpoint stay in place. The opening summary names scheduling, intake and follow-up. Windows up to 370 px tall omit the extra line to keep the room and controls visible.
+
+The homepage example now opens the form with an editable, optional note. The five examples cover waitlists, appointment confirmations, copays by text, patient feedback and recall. The payment example uses the note field because the sales system has no payments category. A visitor can also choose a different topic or remove the note. A link from the integration directory instead selects the existing Integration Assessment option. Only predefined slugs can supply these suggestions. Generic requests have no defaults. No personal details go into the URL.
+
+The director interview describes a change in the no-show rate without EHR integration. It gives no percentage and establishes no site-wide outcome. The homepage links to that specific Visits quote. Check that returning from the linked workflow, changing orientation and switching to the desktop story sequence preserve the intended story.
+
+### Reproducing the checks
+
+After the build and preview steps above, run `npm run test:buyer` to run the 14 regression scripts in sequence. The test runner writes a copy of its output to `.next/buyer-journey.log`. Use `npm run test:buyer-layouts` for the responsive checks alone. The default server is local. Valid demo submissions in this suite are intercepted and mocked.
+
+The responsive check exercises the five main routes and the payment and integration form variants across the same 22 sizes, for 154 combinations. It checks page width, heading and control bounds, demo button visibility, hospital scene text separation, and room button size. Run the motion tests as well for scroll, keyboard and rotation behavior. A browser test cannot establish whether more qualified prospects will submit a request. Validate delivery to the CRM with an approved test lead before measuring qualified requests by entry point.

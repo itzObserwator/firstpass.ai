@@ -1,3 +1,4 @@
+import { buyerJourney } from '@/content/buyer-journey';
 import { ScrollProvider } from '@/components/animation/scroll-provider';
 import { SiteHeader } from '@/components/sections/site-header';
 import { Hero } from '@/components/sections/hero';
@@ -19,10 +20,7 @@ export default function LandingPage() {
         <Hero />
         <JourneyExperience />
         <aside className="client-story-link" aria-label="Client feedback">
-          <p>
-            A director interviewed by KLAS Research reported fewer missed visits before EHR
-            integration.
-          </p>
+          <p>{buyerJourney.story}</p>
           <a href="/client-stories#story-03">
             Read the director’s account <span aria-hidden="true">→</span>
           </a>

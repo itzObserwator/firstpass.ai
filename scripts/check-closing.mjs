@@ -1,6 +1,7 @@
 import { chromium, expect } from '@playwright/test';
 import assert from 'node:assert/strict';
-import { closing, future, dashboard } from '../content/firstpass.ts';
+import { buyerJourney } from '../content/buyer-journey.ts';
+import { closing, dashboard } from '../content/firstpass.ts';
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const errors = [];
 try {
@@ -34,8 +35,8 @@ try {
   await page.screenshot({ path: '/tmp/firstpass-closing-reveal.png' });
   await expect(root).toHaveAttribute('data-reveal-state', 'ready');
   await expect(root.getByRole('heading', { name: closing.title, exact: true })).toBeVisible();
-  await expect(root.locator('.closing-reference-description')).toHaveText(future.description);
-  await expect(root.locator('.closing-reference-ending')).toHaveText(future.ending);
+  await expect(root.locator('.closing-reference-description')).toHaveText(buyerJourney.demo);
+  await expect(root.locator('.closing-reference-ending')).toHaveText(buyerJourney.review);
   await expect(page.locator('.future-section')).toHaveCount(0);
   await expect(root.getByRole('link', { name: 'Request a demo' })).toHaveAttribute(
     'href',

@@ -102,7 +102,7 @@ try {
       Math.abs(
         await terrain.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m42),
       ) < 1,
-      'Rocks finish exactly at the bottom edge',
+      'Waves finish exactly at the bottom edge',
     );
     await landscape.evaluate((el) =>
       scrollTo({
@@ -121,13 +121,19 @@ try {
   await page.evaluate(() =>
     scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }),
   );
-  const bottom = await footer
-    .locator('.contact-reference-landscape')
-    .evaluate((el) => el.getBoundingClientRect().bottom + scrollY);
-  assert.ok(
-    Math.abs(bottom - (await page.evaluate(() => document.documentElement.scrollHeight))) < 2,
-    'Rock image ends at the physical page bottom',
-  );
+  // A pin refresh can change the document height between Playwright calls.
+  // Compare both edges in one frame, then re-check after the desktop pin returns.
+  const checkBottom = async () => {
+    const gap = await landscape.evaluate((el) =>
+      Math.abs(
+        el.getBoundingClientRect().bottom + scrollY - document.documentElement.scrollHeight,
+      ),
+    );
+    assert.ok(gap < 2, `Footer waves end at the page bottom (gap ${gap}px)`);
+  };
+  await checkBottom();
+  await expect(page.locator('.pin-spacer')).toHaveCount(1);
+  await checkBottom();
   assert.ok(
     await footer
       .locator('.site-footer')

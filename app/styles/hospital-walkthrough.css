@@ -66,6 +66,30 @@ body:has(.hospital-hero) .site-header {
   font-weight: 400;
   text-wrap: balance;
 }
+.hospital-opening .hospital-intro {
+  max-width: 42em;
+  margin: clamp(10px, 1.6svh, 18px) auto 0;
+  color: #413b54;
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.42;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+@media (max-height: 480px) {
+  .hospital-opening .hospital-intro {
+    margin-top: 6px;
+    line-height: 1.25;
+  }
+}
+/* Leave the hospital visible between the category and the room controls. */
+@media (max-height: 370px) {
+  .hospital-opening .hospital-intro {
+    display: none;
+  }
+  .hospital-hero.hero-section {
+    --hospital-fade: 24px;
+  }
+}
 .hospital-opening h1 > span {
   display: block;
 }

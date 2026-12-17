@@ -48,3 +48,53 @@ export const demoFields = [
   'message',
 ] as const;
 export type DemoPayload = Record<(typeof demoFields)[number], string>;
+
+// Only these public URL slugs can preselect an existing request-demo value.
+const demoTopics = {
+  journey: 'Journey Intelligence',
+  engagement: 'Engagement Workflows',
+  agents: 'AI Agents',
+  analytics: 'Analytics & Dashboards',
+  deployment: 'Full Platform Deployment',
+  integrations: 'Integration Assessment',
+} as const satisfies Record<string, (typeof demoForm.interests)[number]>;
+// The five homepage examples have no exact match in the sales system.
+// Offer an editable note instead of assigning an unrelated sales category.
+const workflowNotes = {
+  access: 'Scheduling and waitlist backfill',
+  communication: 'Patient communication and appointment confirmations',
+  payments: 'Copay collection by text link',
+  feedback: 'Patient feedback and follow-up',
+  recall: 'Patient recall and rebooking',
+} as const;
+type DemoTopic = keyof typeof demoTopics | keyof typeof workflowNotes;
+
+export function demoTopicHref(topic: DemoTopic) {
+  return `/demo?topic=${topic}`;
+}
+
+export function demoContextFromSearch(search: string) {
+  const topics = new URLSearchParams(search).getAll('topic');
+  const slug = topics.length === 1 ? topics[0] : '';
+  return {
+    interest: Object.hasOwn(demoTopics, slug)
+      ? demoTopics[slug as keyof typeof demoTopics]
+      : '',
+    message: Object.hasOwn(workflowNotes, slug)
+      ? workflowNotes[slug as keyof typeof workflowNotes]
+      : '',
+  };
+}
+
+const capabilityTopics = new Map<string, keyof typeof workflowNotes>([
+  ['Access', 'access'],
+  ['Engagement', 'communication'],
+  ['Financial experience', 'payments'],
+  ['Experience management', 'feedback'],
+  ['Growth', 'recall'],
+]);
+
+export function capabilityDemoHref(title: string) {
+  const topic = capabilityTopics.get(title);
+  return topic ? demoTopicHref(topic) : '/demo';
+}

@@ -26,6 +26,8 @@
     "test:branch": "node scripts/check-logo-wave.mjs",
     "test:dna": "node scripts/check-logo-wave.mjs",
     "test:logo-wave": "node scripts/check-logo-wave.mjs",
+    "test:buyer-layouts": "node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=spec --test-reporter-destination=.next/buyer-layouts.log scripts/check-buyer-layouts.mjs",
+    "test:buyer": "node --experimental-strip-types --test --test-concurrency=1 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=spec --test-reporter-destination=.next/buyer-journey.log scripts/check-audit.mjs scripts/check-branch-cards.mjs scripts/check-buyer-layouts.mjs scripts/check-closing.mjs scripts/check-content-gaps.mjs scripts/check-demo-submission.mjs scripts/check-demo-form.mjs scripts/check-footer.mjs scripts/check-hero.mjs scripts/check-interactions.mjs scripts/check-mobile-reel.mjs scripts/check-page-experiences.mjs scripts/check-readability.mjs scripts/smoke.mjs",
     "test:audit": "node --experimental-strip-types scripts/check-audit.mjs",
     "test:interactions": "node scripts/check-interactions.mjs",
     "test:tab-rail": "node scripts/check-tab-rail.mjs",

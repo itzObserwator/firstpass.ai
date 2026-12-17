@@ -192,7 +192,9 @@ try {
   for (const width of [801, 812, 833, 896]) {
     await page.setViewportSize({ width, height: 375 });
     await page.goto(origin + '/client-stories#story-03', { waitUntil: 'networkidle' });
-    await expect(page).toHaveURL(origin + '/client-stories#story-03');
+    await expect(page, 'direct story link at ' + width).toHaveURL(
+      origin + '/client-stories#story-03',
+    );
     await expect(stories.nth(2), 'direct story link at ' + width).toHaveAttribute(
       'aria-selected',
       'true',
@@ -211,7 +213,12 @@ try {
     assert.equal(new Set(buttons.map((b) => b.top)).size, 1, 'Five topics fit one row');
     assert.ok(buttons.every((b) => b.height >= 44 && b.width >= 44 && /[a-z]/i.test(b.text)));
   }
+  await page.goto(origin + '/client-stories#story-03', { waitUntil: 'networkidle' });
+  await expect(stories.nth(2)).toHaveAttribute('aria-selected', 'true');
   await page.setViewportSize({ width: 1440, height: 1000 });
+  await expect(page.locator('.story-layout')).not.toHaveClass(/is-compact/);
+  await expect(frames.nth(2)).toBeInViewport();
+  await expect(stories.nth(2)).toHaveAttribute('aria-selected', 'true');
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   for (const route of ['/platform', '/client-stories']) {
     await page.goto(origin + route, { waitUntil: 'networkidle' });

@@ -5,6 +5,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { useMotionPreference } from '@/hooks/use-motion-preference';
+import { buyerJourney } from '@/content/buyer-journey';
 import { site } from '@/content/firstpass';
 import { Icon } from '@/components/shared/icon';
 import { Reveal } from '@/components/animation/reveal';
@@ -162,6 +163,7 @@ export function Hero() {
                 Operating System<sup>™</sup>
               </span>
             </h1>
+            <p className="hospital-intro">{buyerJourney.introduction}</p>
           </Reveal>
         </div>
         <div className="hospital-bottom">

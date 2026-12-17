@@ -46,8 +46,22 @@ try {
       );
     await expect(page.locator('.depth-module')).toHaveCount(6);
     await expect(page.locator('.depth-audience-grid article')).toHaveCount(4);
-    for (const detail of await page.locator('.depth-module > details').all()) {
+    const topics = [
+      'journey',
+      'feedback',
+      'engagement',
+      'agents',
+      'integrations',
+      'analytics',
+    ];
+    for (const [index, detail] of (
+      await page.locator('.depth-module > details').all()
+    ).entries()) {
       await detail.locator('summary').click();
+      await expect(detail.locator('.depth-demo-link')).toHaveAttribute(
+        'href',
+        '/demo?topic=' + topics[index],
+      );
       assert.ok(
         await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
         'Expanded module fits ' + width,
@@ -77,11 +91,19 @@ try {
     const directory = page.locator('#integration-directory');
     await directory.locator('summary').click();
     await expect(directory.locator('li')).toHaveCount(24);
+    await expect(page.locator('#integration-flow .depth-demo-link')).toHaveAttribute(
+      'href',
+      '/demo?topic=integrations',
+    );
     const library = page.getByRole('tablist', { name: 'AI agent library' });
     for (const [i, agent] of data.agents.entries()) {
       await library.getByRole('tab').nth(i).click();
       const detail = page.locator('#' + agent.id);
       if (!(await detail.evaluate((el) => el.open))) await detail.locator('summary').click();
+      await expect(detail.locator('.depth-demo-link')).toHaveAttribute(
+        'href',
+        '/demo?topic=agents',
+      );
       await expect(detail.locator('.depth-features > div')).toHaveCount(
         agent.capabilities.length,
       );
@@ -121,7 +143,11 @@ try {
     await expect(page.locator('.story-frame-founder .story-perspective-label')).toHaveText(
       'Founder perspective',
     );
-    await expect(page.locator('.stories-evidence')).toContainText('role-only attribution');
+    await expect(page.locator('.stories-evidence')).toContainText('each speaker by role');
+    await expect(page.locator('.stories-evidence')).toContainText('KLAS Research');
+    await expect(page.locator('.stories-evidence')).toContainText(
+      'founder and CEO of Vectramind Groups',
+    );
     await expect(page.locator('.story-platform-context')).toHaveCount(5);
     assert.ok(
       await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
