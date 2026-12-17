@@ -7,9 +7,11 @@ import { dashboard } from '@/content/firstpass';
 export function JourneySurface({
   className = '',
   metric = false,
+  stage = 'Intake complete',
 }: {
   className?: string;
   metric?: boolean;
+  stage?: string;
 }) {
   const patternId = `journey-ribbon-${useId().replace(/:/g, '')}`;
   // The reference is a schematic signal ribbon, not a historical chart.
@@ -31,9 +33,12 @@ export function JourneySurface({
     .reverse()
     .map(({ x, lower }) => `L${x},${lower}`)
     .join(' ')} Z`;
-  const activeIndex = stages.findIndex(([stage]) => stage === 'Intake complete');
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-  const selectedIndex = hoveredIndex ?? activeIndex;
+  const activeIndex = Math.max(
+    0,
+    stages.findIndex(([label]) => label === stage),
+  );
+  const [hover, setHover] = useState<{ stage: string; index: number } | null>(null);
+  const selectedIndex = hover?.stage === stage ? hover.index : activeIndex;
   const active = points[selectedIndex];
   const selectedValue = `${stages[selectedIndex][1]}%`;
   const selectedLabel = stages[selectedIndex][0];
@@ -55,9 +60,13 @@ export function JourneySurface({
                 Math.abs(point.x - x) < Math.abs(points[best].x - x) ? index : best,
               0,
             );
-            setHoveredIndex(nearest);
+            setHover((previous) =>
+              previous?.stage === stage && previous.index === nearest
+                ? previous
+                : { stage, index: nearest },
+            );
           }}
-          onPointerLeave={() => setHoveredIndex(null)}
+          onPointerLeave={() => setHover(null)}
         >
           <div className="surface-metric-heading">
             <span />

@@ -31,7 +31,7 @@ assert.equal(data.agents.length, 8);
 assert.equal(data.integrations.directory.flatMap((g) => g.items).length, 24);
 const browser = await chromium.launch({ channel: 'chrome' });
 const errors = [];
-const origin = process.env.PREVIEW_URL || 'http://127.0.0.1:3001';
+const origin = process.env.PREVIEW_URL || 'http://127.0.0.1:3000';
 try {
   const page = await browser.newPage({ reducedMotion: 'reduce' });
   page.on('pageerror', (e) => errors.push(e.message));

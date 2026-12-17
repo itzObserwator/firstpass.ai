@@ -1,104 +1,65 @@
-.hospital-visual {
-  pointer-events: none;
-}
-/* Resolve mobile geometry before hydration to avoid shifting the hero controls. */
-@media (max-width: 800px) and (prefers-reduced-motion: no-preference),
+/* A quarter turn changes the stage height, but preserves the distance to each room. */
+@media (max-width: 1100px) and (prefers-reduced-motion: no-preference),
   (pointer: coarse) and (prefers-reduced-motion: no-preference) {
-  /* Ordinary touch devices get the same scroll-driven hospital, with native page scrolling. */
-  .hospital-hero[data-scroll-mode='animated'] {
+  .hospital-hero.hero-section {
+    height: calc(100svh + 200svmax);
+    min-height: 0;
+  }
+}
+@media (max-width: 800px), (max-height: 600px) {
+  .hospital-hero.hero-section {
     --hospital-heading-top: 100px;
-    height: 300svh;
-    min-height: 0;
-    max-height: none;
   }
-  .hospital-hero[data-scroll-mode='animated'] .hospital-stage {
-    position: sticky;
-    top: 0;
-    height: 100svh;
-    min-height: 0;
-  }
-  .hospital-hero[data-scroll-mode='animated'] .hospital-opening {
-    width: calc(100% - 48px);
-  }
-  .hospital-hero[data-scroll-mode='animated'] .hospital-opening h1 {
-    font-size: clamp(31px, 8.7vw, 43px);
-    line-height: 1.07;
-  }
-  .hospital-hero[data-scroll-mode='animated'] .hospital-caption {
-    top: var(--hospital-heading-top);
-    bottom: auto;
-    width: calc(100% - 48px);
-    opacity: 0;
-    visibility: hidden;
-  }
-  .hospital-hero[data-scroll-mode='animated'] .hospital-caption h2 {
-    font-size: clamp(27px, 7vw, 34px);
-    line-height: 1.15;
-  }
-  .hospital-hero[data-scroll-mode='animated'] .hospital-stage::after {
-    background: linear-gradient(
-      180deg,
-      #fcfcfef2 0%,
-      #fcfcfeb8 22%,
-      #fcfcfe00 42%,
-      #f4f3fb00 67%,
-      #f4f3fbd9 86%,
-      #f4f3fbf5 100%
-    );
-  }
-  .hospital-hero[data-scroll-mode='animated'] .hospital-bottom {
-    inset: auto 24px 24px;
+  .hospital-bottom {
+    padding-inline: clamp(12px, 4vw, 24px);
+    padding-bottom: max(22px, env(safe-area-inset-bottom));
     display: flex;
     flex-direction: column;
-    align-items: stretch;
     gap: 12px;
   }
-  .hospital-hero[data-scroll-mode='animated'] .hospital-stops {
-    width: 100%;
-    justify-content: space-between;
+  .hospital-stops {
+    width: min(100%, 500px);
     padding: 4px;
   }
-  .hospital-hero[data-scroll-mode='animated'] .hospital-stops button {
+  .hospital-stops button {
     flex: 1;
     min-width: 0;
     flex-direction: column;
-    gap: 2px;
-    padding: 9px 3px;
     min-height: 52px;
+    padding: 8px 2px;
+    gap: 2px;
   }
-  .hospital-hero[data-scroll-mode='animated'] .hospital-activity {
-    grid-column: auto;
-    padding: 0;
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 10px;
+}
+@media (max-width: 580px) {
+  .hospital-fallback {
+    object-position: 58% center;
   }
-  .hospital-hero[data-scroll-mode='animated'] .hospital-activity > p {
-    margin: 0;
+}
+/* Wide phones and short desktop windows need the same layout on both sides of 800px. */
+@media (max-height: 600px) {
+  .hospital-hero.hero-section {
+    --hospital-heading-top: 88px;
   }
-  .hospital-hero[data-scroll-mode='animated'] .hospital-scroll {
+  .hospital-hero .hospital-stage .hospital-opening h1 {
+    font-size: clamp(26px, min(8svh, 9vw), 34px);
+    line-height: 1.1;
+  }
+  .hospital-bottom {
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+    gap: 8px;
+  }
+  .hospital-scroll {
     display: none;
   }
-  @media (max-height: 600px) and (prefers-reduced-motion: no-preference) {
-    .hospital-hero {
-      --hospital-heading-top: 84px;
-    }
-    .hospital-hero .hospital-opening h1 {
-      font-size: 30px;
-    }
-    .hospital-hero .hospital-caption h2 {
-      font-size: 26px;
-    }
-    .hospital-hero .hospital-bottom {
-      inset-inline: 16px;
-      bottom: 12px;
-      gap: 8px;
-    }
-    .hospital-hero .hospital-stops button {
-      flex-direction: row;
-      min-height: 44px;
-      padding: 7px;
-    }
+  .hospital-hero .hospital-bottom .hospital-caption h2 {
+    font-size: 16px;
+  }
+}
+@media (min-width: 480px) and (max-height: 600px) {
+  .hospital-hero .hospital-stops button {
+    flex-direction: row;
+    min-height: 44px;
+    padding: 7px;
+    gap: 6px;
   }
 }

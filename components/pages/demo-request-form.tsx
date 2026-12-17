@@ -1,15 +1,38 @@
 'use client';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { demoFields, demoForm, type DemoPayload } from '@/content/demo-form';
+import { demoFields, demoForm, demoSizeLabels, type DemoPayload } from '@/content/demo-form';
+import { site } from '@/content/firstpass';
 import { Icon } from '@/components/shared/icon';
+
+function revealField(control: HTMLElement) {
+  control.closest('.demo-field')?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+}
 
 export function DemoRequestForm() {
   const [state, setState] = useState<'idle' | 'sending' | 'error' | 'success'>('idle');
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
   const [error, setError] = useState('');
+  const [nameInvalid, setNameInvalid] = useState(false);
+  const [emailInvalid, setEmailInvalid] = useState(false);
   const result = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (state === 'success') result.current?.focus();
+    if (state === 'success' || state === 'error') result.current?.focus();
   }, [state]);
+  const showInvalid = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const field = event.target;
+    if (!(field instanceof HTMLInputElement)) return;
+    if (field.name === 'firstName') setNameInvalid(true);
+    if (field.name === 'email') setEmailInvalid(true);
+    setError('');
+    if (field !== event.currentTarget.querySelector('input:invalid')) return;
+    // Wait for both messages to render before positioning the full field under the header.
+    requestAnimationFrame(() => {
+      field.focus({ preventScroll: true });
+      revealField(field);
+    });
+  };
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (state === 'sending') return;
@@ -61,32 +84,46 @@ export function DemoRequestForm() {
     <form
       id="demo-form"
       className="demo-form-card"
+      method="post"
       onSubmit={submit}
-      aria-label="Request a personalized demo"
+      onInvalid={showInvalid}
+      onFocus={(event) => revealField(event.target)}
+      aria-label={demoForm.title}
       aria-busy={state === 'sending'}
     >
       <div className="demo-form-heading">
-        <h2 className="sr-only">Request Demo</h2>
+        <h2 className="sr-only">{site.cta}</h2>
         <p>Fields marked * are required.</p>
       </div>
-      <fieldset disabled={state === 'sending'}>
+      <fieldset disabled={!ready || state === 'sending'}>
         <legend className="sr-only">Your details</legend>
         <div className="demo-form-fields">
           <div className="demo-field">
             <label htmlFor="demo-name">
-              Full Name <span aria-hidden="true">*</span>
+              Full name <span aria-hidden="true">*</span>
             </label>
             <input
               id="demo-name"
               name="firstName"
               autoComplete="name"
               required
+              pattern={String.raw`.*\S.*`}
               maxLength={150}
+              aria-invalid={nameInvalid || undefined}
+              aria-describedby={nameInvalid ? 'demo-name-error' : undefined}
+              onChange={(event) => {
+                if (event.currentTarget.validity.valid) setNameInvalid(false);
+              }}
             />
+            {nameInvalid && (
+              <p className="demo-field-error" id="demo-name-error" role="alert">
+                Enter your full name.
+              </p>
+            )}
           </div>
           <div className="demo-field">
             <label htmlFor="demo-email">
-              Work Email <span aria-hidden="true">*</span>
+              Work email <span aria-hidden="true">*</span>
             </label>
             <input
               id="demo-email"
@@ -94,70 +131,97 @@ export function DemoRequestForm() {
               type="email"
               autoComplete="email"
               required
+              pattern={String.raw`[^\s@]+@[^\s@]+\.[^\s@]+`}
               maxLength={254}
+              aria-invalid={emailInvalid || undefined}
+              aria-describedby={emailInvalid ? 'demo-email-error' : undefined}
+              onChange={(event) => {
+                if (event.currentTarget.validity.valid) setEmailInvalid(false);
+              }}
             />
-          </div>
-          <div className="demo-field">
-            <label htmlFor="demo-company">Company Name</label>
-            <input
-              id="demo-company"
-              name="organization"
-              autoComplete="organization"
-              maxLength={200}
-            />
-          </div>
-          <div className="demo-field">
-            <label htmlFor="demo-role">Your Role</label>
-            <input
-              id="demo-role"
-              name="role"
-              autoComplete="organization-title"
-              maxLength={200}
-            />
-          </div>
-          <div className="demo-field">
-            <label htmlFor="demo-size">Organization Size</label>
-            <select id="demo-size" name="orgSize" defaultValue="">
-              <option value="">Select size</option>
-              {demoForm.sizes.map((size) => (
-                <option key={size}>{size}</option>
-              ))}
-            </select>
-          </div>
-          <div className="demo-field">
-            <label htmlFor="demo-interest">Primary Interest</label>
-            <select id="demo-interest" name="interest" defaultValue="">
-              <option value="">Select area</option>
-              {demoForm.interests.map((interest) => (
-                <option key={interest}>{interest}</option>
-              ))}
-            </select>
-          </div>
-          <div className="demo-field demo-field-full">
-            <label htmlFor="demo-message">
-              Additional Context <span className="demo-optional">(optional)</span>
-            </label>
-            <textarea
-              id="demo-message"
-              name="message"
-              rows={4}
-              maxLength={4000}
-              placeholder="Tell us about your current patient engagement challenges or goals..."
-            />
+            {emailInvalid && (
+              <p className="demo-field-error" id="demo-email-error" role="alert">
+                Enter a work email like name@example.com.
+              </p>
+            )}
           </div>
         </div>
+        <details className="demo-optional-fields">
+          <summary>
+            Add details (optional)
+            <Icon name="down" size={18} />
+          </summary>
+          <div className="demo-form-fields">
+            <div className="demo-field">
+              <label htmlFor="demo-company">Company name</label>
+              <input
+                id="demo-company"
+                name="organization"
+                autoComplete="organization"
+                maxLength={200}
+              />
+            </div>
+            <div className="demo-field">
+              <label htmlFor="demo-role">Your role</label>
+              <input
+                id="demo-role"
+                name="role"
+                autoComplete="organization-title"
+                maxLength={200}
+              />
+            </div>
+            <div className="demo-field">
+              <label htmlFor="demo-size">Organization size (employees)</label>
+              <select id="demo-size" name="orgSize" defaultValue="">
+                <option value="">Select size</option>
+                {demoForm.sizes.map((size) => (
+                  <option key={size} value={size}>
+                    {demoSizeLabels[size]}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="demo-field">
+              <label htmlFor="demo-interest">Demo topic</label>
+              <select id="demo-interest" name="interest" defaultValue="">
+                <option value="">Select a topic</option>
+                {demoForm.interests.map((interest) => (
+                  <option key={interest} value={interest}>
+                    {interest === 'Analytics & Dashboards'
+                      ? 'Analytics & Visibility'
+                      : interest}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="demo-field demo-field-full">
+              <label htmlFor="demo-message">Additional context</label>
+              <p className="demo-field-hint" id="demo-message-hint">
+                Please leave out patient information.
+              </p>
+              <textarea
+                id="demo-message"
+                aria-describedby="demo-message-hint"
+                name="message"
+                rows={4}
+                maxLength={4000}
+                placeholder="What would you like to see in the demo?"
+              />
+            </div>
+          </div>
+        </details>
       </fieldset>
       {error && (
-        <p className="demo-form-error" role="alert">
+        <div className="demo-form-error" ref={result} tabIndex={-1} role="alert">
           {error}
-        </p>
+        </div>
       )}
       <button
         className="button button-primary demo-form-submit"
         type="submit"
-        disabled={state === 'sending'}
+        disabled={!ready || state === 'sending'}
       >
-        {state === 'sending' ? 'Sending…' : 'Request Demo'}
+        {state === 'sending' ? 'Sending…' : site.cta}
         <span className="button-disc" aria-hidden="true">
           {state === 'sending' ? (
             <span className="demo-submit-spinner" />

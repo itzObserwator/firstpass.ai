@@ -10,6 +10,40 @@ gsap.registerPlugin(ScrollTrigger);
 export function ScrollProvider({ children }: { children: ReactNode }) {
   const reduced = useMotionPreference();
   useEffect(() => {
+    // The capability reel adds scroll distance after the browser has resolved
+    // the initial fragment. Restore downstream Home links once the pin exists.
+    if (
+      location.pathname !== '/' ||
+      !/^#(trust|integrations|why|demo|contact)$/.test(location.hash)
+    )
+      return;
+    const hash = location.hash;
+    const target = document.getElementById(hash.slice(1));
+    const navigation = performance.getEntriesByType('navigation')[0] as
+      PerformanceNavigationTiming | undefined;
+    if (!target || navigation?.type === 'back_forward') return;
+    let cancelled = false;
+    let frame = 0;
+    const cancel = () => {
+      cancelled = true;
+      cancelAnimationFrame(frame);
+    };
+    const inputs = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const;
+    for (const event of inputs)
+      window.addEventListener(event, cancel, { once: true, passive: true });
+    void document.fonts.ready.then(() => {
+      if (cancelled) return;
+      frame = requestAnimationFrame(() => {
+        if (!cancelled && location.hash === hash)
+          target.scrollIntoView({ block: 'start', behavior: 'instant' });
+      });
+    });
+    return () => {
+      cancel();
+      for (const event of inputs) window.removeEventListener(event, cancel);
+    };
+  }, []);
+  useEffect(() => {
     let alive = true;
     let revision = 0;
     let destroy = () => {};

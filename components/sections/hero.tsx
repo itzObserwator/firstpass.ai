@@ -16,19 +16,19 @@ const HospitalWalkModel = dynamic(() => import('@/components/visuals/hospital-wa
 const stops = [
   {
     name: 'Reception',
-    title: 'A connected welcome.',
+    title: '9:40 AM visit filled from the waitlist.',
     progress: 0.12,
     image: 'reception',
   },
   {
     name: 'Consultation',
-    title: 'Every next step, connected.',
+    title: 'Medical history ready for review.',
     progress: 0.51,
     image: 'opd',
   },
   {
     name: 'Diagnostics',
-    title: 'Every next step, connected.',
+    title: 'Imaging files uploaded.',
     progress: 0.94,
     image: 'diagnostics',
   },
@@ -47,32 +47,31 @@ export function Hero() {
     el.dataset.walkProgress = progress.toFixed(4);
     el.dispatchEvent(new Event('patient-walk'));
     const next = progress < 0.34 ? 0 : progress < 0.69 ? 1 : 2;
-    el.dataset.room = ['reception', 'opd', 'diagnostics'][next];
+    el.dataset.room = stops[next].image;
     if (stageRef.current !== next) {
       stageRef.current = next;
       setStage(next);
     }
   }, []);
   useEffect(() => {
-    const media = window.matchMedia('(max-width:800px), (pointer:coarse)');
-    const update = () => {
-      setCompact(media.matches);
-      let supported = false;
-      if (!reduced && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        try {
-          const c = document.createElement('canvas'),
-            context = c.getContext('webgl2');
-          supported = Boolean(context);
-          context?.getExtension('WEBGL_lose_context')?.loseContext();
-        } catch {
-          supported = false;
-        }
-      }
-      setEnabled(supported);
-    };
+    const media = window.matchMedia('(max-width:800px), (max-height:600px), (pointer:coarse)');
+    const update = () => setCompact(media.matches);
     update();
     media.addEventListener('change', update);
     return () => media.removeEventListener('change', update);
+  }, []);
+  useEffect(() => {
+    let supported = false;
+    if (!reduced && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      try {
+        const context = document.createElement('canvas').getContext('webgl2');
+        supported = Boolean(context);
+        context?.getExtension('WEBGL_lose_context')?.loseContext();
+      } catch {
+        supported = false;
+      }
+    }
+    setEnabled(supported);
   }, [reduced]);
   useGSAP(
     () => {
@@ -85,34 +84,6 @@ export function Hero() {
             1,
             el.offsetHeight - el.querySelector<HTMLElement>('.hospital-stage')!.offsetHeight,
           );
-        const offset = (fraction: number, desktop: number) =>
-          `top -${compact ? distance() * fraction : desktop}px`;
-        gsap.to('.hospital-opening', {
-          opacity: 0,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: el,
-            start: 'top top',
-            end: () => offset(0.07, 220),
-            invalidateOnRefresh: true,
-            scrub: 0.4,
-          },
-        });
-        gsap.fromTo(
-          '.hospital-caption',
-          { autoAlpha: 0 },
-          {
-            autoAlpha: 1,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: el,
-              start: () => offset(0.075, 240),
-              end: () => offset(0.115, 420),
-              scrub: 0.4,
-              invalidateOnRefresh: true,
-            },
-          },
-        );
         const trigger = ScrollTrigger.create({
           trigger: el,
           start: 'top top',
@@ -125,7 +96,7 @@ export function Hero() {
       });
       return () => media.revert();
     },
-    { scope: root, dependencies: [reduced, compact, publish], revertOnUpdate: true },
+    { scope: root, dependencies: [reduced, publish], revertOnUpdate: true },
   );
   const choose = (index: number) => {
     if (!reduced) {
@@ -149,7 +120,9 @@ export function Hero() {
     else return;
     event.preventDefault();
     choose(next);
-    root.current?.querySelectorAll<HTMLButtonElement>('[role=tab]')[next].focus();
+    root.current
+      ?.querySelectorAll<HTMLButtonElement>('[role=tab]')
+      [next].focus({ preventScroll: true });
   };
   const current = stops[stage];
   return (
@@ -163,7 +136,11 @@ export function Hero() {
       data-stop={current.image}
     >
       <noscript>
-        <style>{`.hospital-hero.hero-section { height:840px; min-height:840px; } .hospital-stage { position:relative; height:100%; } .hospital-caption { top:auto; bottom:150px; opacity:1; visibility:visible; } .hospital-stops { display:none; }`}</style>
+        <style>{`
+          .hospital-hero.hero-section { height: clamp(320px, 100svh, 840px); min-height: 0; }
+          .hospital-hero .hospital-stage { position: relative; height: 100%; }
+          .hospital-hero .hospital-stops, .hospital-hero .hospital-scroll { display: none; }
+        `}</style>
       </noscript>
       <div className="hospital-stage">
         <div className="hospital-visual" aria-hidden="true">
@@ -187,15 +164,17 @@ export function Hero() {
             </h1>
           </Reveal>
         </div>
-        <div
-          className="hospital-caption"
-          id="patient-stage-panel"
-          role="tabpanel"
-          aria-labelledby={`patient-stop-${stage}`}
-        >
-          <h2>{current.title}</h2>
-        </div>
         <div className="hospital-bottom">
+          <div
+            className="hospital-caption"
+            id="patient-stage-panel"
+            role="tabpanel"
+            aria-labelledby={`patient-stop-${stage}`}
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            <h2>{current.title}</h2>
+          </div>
           <div
             className="hospital-stops"
             role="tablist"
@@ -213,9 +192,8 @@ export function Hero() {
                 onKeyDown={(event) => onKeys(event, index)}
                 onClick={() => choose(index)}
               >
-                <span>0{index + 1}</span>
+                <span aria-hidden="true">0{index + 1}</span>
                 <span className="hospital-stop-name">{stop.name}</span>
-                <i />
               </button>
             ))}
           </div>

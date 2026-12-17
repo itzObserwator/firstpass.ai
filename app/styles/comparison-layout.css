@@ -1,0 +1,121 @@
+/* Match the raised column to the product explanation at tablet and desktop sizes. */
+.comparison-reference .comparison-col-feature {
+  width: 23%;
+}
+.comparison-reference .comparison-col-brand {
+  width: 42%;
+}
+.comparison-reference .comparison-col-legacy {
+  width: 35%;
+}
+.comparison-reference .comparison-highlight {
+  left: 23%;
+  width: 42%;
+}
+.comparison-reference .comparison-table tbody .comparison-check {
+  color: #382e72;
+  font-weight: 550;
+}
+.comparison-reference .comparison-table tbody .comparison-legacy {
+  text-align: center;
+}
+.essential-comparison-scroll {
+  min-width: 0;
+  overflow: visible;
+}
+.essential-comparison {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.paired-comparison .comparison-label {
+  display: none;
+}
+
+/* A single semantic table at every size. Show each column name beside its answer
+   on narrow screens, leaving the original headings available to screen readers. */
+@media (max-width: 700px) {
+  .home-page .comparison-reference .comparison-highlight,
+  .home-page .comparison-reference .comparison-sheet,
+  .home-page .comparison-reference .comparison-table tbody th::after,
+  .paired-comparison colgroup {
+    display: none;
+  }
+  .paired-comparison thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .comparison-reference .paired-comparison,
+  .essential-comparison.paired-comparison,
+  .paired-comparison tbody {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+  .paired-comparison tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    overflow: hidden;
+    border: 1px solid #dedce9;
+    border-radius: 16px;
+    background: #fff;
+  }
+  .paired-comparison tbody tr + tr {
+    margin-top: 12px;
+  }
+  .home-page .comparison-reference .paired-comparison tbody tr :is(th, td, .comparison-legacy),
+  .essential-comparison.paired-comparison tbody tr :is(th, td) {
+    display: block;
+    width: 100%;
+    min-height: 0;
+    padding: 9px 16px;
+    text-align: left;
+    font-size: 16px;
+    line-height: 1.45;
+    border: 0;
+    border-radius: 0;
+    color: #474357;
+    overflow-wrap: anywhere;
+  }
+  .paired-comparison tbody tr th[role='rowheader'][scope='row'] {
+    background: #f5f5fa;
+    color: #272336;
+    font-weight: 650;
+    font-size: 17px;
+  }
+  .home-page .comparison-reference .paired-comparison tbody tr td.comparison-check,
+  .essential-comparison.paired-comparison tbody tr td:last-child {
+    background: #edeaff;
+    color: #392f74;
+    font-weight: 550;
+  }
+  .paired-comparison tbody tr td .comparison-label {
+    display: block;
+    margin-bottom: 3px;
+    color: inherit;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+}
+
+@media (max-width: 800px) {
+  .exp-journey .journey-visual-layout.is-enhanced .exp-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: visible;
+    gap: 4px;
+    padding-inline: 0;
+  }
+  .exp-journey .journey-visual-layout .exp-tabs button {
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px 4px;
+    line-height: 1.3;
+    white-space: normal;
+    text-wrap: balance;
+  }
+}

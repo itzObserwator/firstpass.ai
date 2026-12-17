@@ -33,13 +33,10 @@ try {
   for (let i = 0; i < comparison.rows.length; i++) {
     const [dimension, traditional, firstpass] = comparison.rows[i];
     await expect(root.locator('tbody tr').nth(i).locator('th')).toContainText(dimension);
-    await expect(root.locator('tbody tr').nth(i).locator('th')).toContainText(firstpass);
-    await expect(root.locator('tbody tr').nth(i).locator('.comparison-legacy')).toHaveText(
-      'Absent',
-    );
-    await expect(
-      root.locator('tbody tr').nth(i).locator('.comparison-legacy'),
-    ).toHaveAttribute('title', traditional);
+    const answers = root.locator('tbody tr').nth(i).locator('td');
+    await expect(answers.nth(0)).toContainText(firstpass);
+    await expect(answers.nth(1)).toContainText(traditional);
+    await expect(answers.nth(1)).not.toContainText('Absent');
   }
   await expect(root.locator('.comparison-reference-description')).toHaveText(story.statement);
   assert.ok(
@@ -88,20 +85,52 @@ try {
     await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
     'Mobile has no horizontal overflow',
   );
-  const mobileHighlight = await mobile.locator('.comparison-highlight').boundingBox();
-  const mobileCheck = await mobile.locator('.comparison-check').first().boundingBox();
-  assert.ok(
-    Math.abs(
-      mobileHighlight.x + mobileHighlight.width / 2 - mobileCheck.x - mobileCheck.width / 2,
-    ) < 1,
-    'Mobile checkmarks align with the raised brand column',
-  );
   const terrain = await mobile.locator('.comparison-waves').boundingBox();
   assert.ok(
     Math.abs(terrain.x) < 1 && terrain.width >= 389,
     'Abstract waves span the full mobile viewport',
   );
   await mobile.locator('#why').screenshot({ path: '/tmp/firstpass-comparison-mobile.png' });
+  for (const [path, table] of [
+    ['/', '.comparison-table'],
+    ['/platform', '.essential-comparison'],
+  ]) {
+    if (path === '/platform')
+      await mobile.goto((process.env.PREVIEW_URL || 'http://127.0.0.1:3000') + path, {
+        waitUntil: 'networkidle',
+      });
+    const rows = mobile.locator(table + ' tbody tr');
+    await expect(rows).toHaveCount(comparison.rows.length);
+    for (const width of [320, 360, 375, 390, 393, 412, 414, 430, 700, 701, 768]) {
+      await mobile.setViewportSize({ width, height: 844 });
+      const issues = await rows.evaluateAll((rows) =>
+        rows.flatMap((row) => {
+          const box = row.closest('table').parentElement.getBoundingClientRect();
+          return [...row.children]
+            .filter((cell) => {
+              const b = cell.getBoundingClientRect();
+              return (
+                b.width === 0 ||
+                b.left < box.left - 1 ||
+                b.right > box.right + 1 ||
+                cell.scrollWidth > cell.clientWidth + 1 ||
+                b.left < -1 ||
+                b.right > innerWidth + 1
+              );
+            })
+            .map((cell) => cell.innerText);
+        }),
+      );
+      assert.deepEqual(
+        issues,
+        [],
+        path + ' must show both answers without panning at ' + width,
+      );
+      await expect(rows.first().locator('.comparison-label:visible')).toHaveCount(
+        width <= 700 ? 2 : 0,
+      );
+    }
+  }
   assert.deepEqual(errors, []);
   console.log(
     'Passed: staged comparison reveal, delayed traditional column, raised Firstpass column, six sourced comparisons, reverse scrolling, reduced motion, mobile layout, and clean rendering.',

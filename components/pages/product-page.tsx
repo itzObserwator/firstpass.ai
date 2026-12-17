@@ -22,6 +22,8 @@ import { SiteHeader } from '@/components/sections/site-header';
 import { BrandFooter } from '@/components/shared/brand-footer';
 import { Icon } from '@/components/shared/icon';
 import { type PageDefinition, demoDestination } from '@/content/site-pages';
+import { privacyDestination } from '@/content/navigation';
+import { platformDepth } from '@/content/platform-depth';
 import {
   essentialPages,
   productionCopyright,
@@ -50,33 +52,33 @@ function CopyBlocks({ section }: { section: EssentialSection }) {
     const rows = [];
     for (let i = 3; i < blocks.length; i += 3) rows.push(blocks.slice(i, i + 3));
     return (
-      <div
-        className="essential-comparison-scroll"
-        tabIndex={0}
-        role="region"
-        aria-label={section.heading?.text}
-      >
-        <table className="essential-comparison">
+      <div className="essential-comparison-scroll">
+        <table className="essential-comparison paired-comparison" role="table">
           <caption className="sr-only">{section.heading?.text}</caption>
-          <thead>
-            <tr>
+          <thead role="rowgroup">
+            <tr role="row">
               {blocks.slice(0, 3).map((b, i) => (
-                <th scope="col" key={i}>
+                <th role="columnheader" scope="col" key={i}>
                   {b.text}
                 </th>
               ))}
             </tr>
           </thead>
-          <tbody>
+          <tbody role="rowgroup">
             {rows.map((row, i) => (
-              <tr key={i}>
+              <tr role="row" key={i}>
                 {row.map((b, j) =>
                   j === 0 ? (
-                    <th scope="row" key={j}>
+                    <th role="rowheader" scope="row" key={j}>
                       {b.text}
                     </th>
                   ) : (
-                    <td key={j}>{b.text}</td>
+                    <td role="cell" key={j}>
+                      <span className="comparison-label" aria-hidden="true">
+                        {blocks[j].text}
+                      </span>
+                      {b.text}
+                    </td>
                   ),
                 )}
               </tr>
@@ -206,7 +208,7 @@ function PageSection({
             </ul>
           </div>
           <a className="button button-primary" href={demoDestination}>
-            Request Demo
+            Request a demo
             <span aria-hidden="true">↗</span>
           </a>
         </div>
@@ -249,11 +251,55 @@ function PageSection({
   );
 }
 
+function SecurityResources() {
+  return (
+    <nav
+      className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2"
+      aria-label="Security resources"
+    >
+      <a className="essential-text-link" href={platformDepth.security.sourceUrl}>
+        HIPAA policy <span aria-hidden="true">↗</span>
+      </a>
+      <a className="essential-text-link" href={privacyDestination}>
+        Privacy policy <span aria-hidden="true">↗</span>
+      </a>
+      <a className="button button-primary min-h-11 px-5" href={demoDestination}>
+        Request a demo
+        <Icon name="plus" size={13} />
+      </a>
+    </nav>
+  );
+}
+
+function PublishedSafeguards() {
+  return (
+    <section className="essential-section" id="safeguards" aria-labelledby="safeguards-title">
+      <div className="essential-shell">
+        <div className="essential-section-heading">
+          <h2 id="safeguards-title">Safeguards in the published HIPAA policy</h2>
+        </div>
+        <div className="essential-grid">
+          {platformDepth.security.features.map(({ title, description }) => (
+            <article className="essential-card" key={title.index}>
+              <h3>{title.text}</h3>
+              <p>{description.text}</p>
+            </article>
+          ))}
+        </div>
+        <a className="essential-text-link mt-5" href="/platform#platform-security">
+          Technical safeguards and BAA <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+  );
+}
+
 /** Source-selected editorial pages. No Three.js scenes or fabricated product previews. */
 export function ProductPage({ page: definition }: { page: PageDefinition }) {
   const page = essentialPages.find((p) => p.path === definition.path)!;
   if (page.kind === 'demo') return <DemoRequestPage />;
   const policy = page.kind === 'publication';
+  const security = page.path === '/security';
   const platform = page.path === '/platform';
   const stories = page.path === '/client-stories';
   const visual = platform || stories;
@@ -280,15 +326,20 @@ export function ProductPage({ page: definition }: { page: PageDefinition }) {
                   <span aria-current="page">{page.eyebrow}</span>
                 </nav>
               )}
-              <span className="essential-kicker">{page.eyebrow}</span>
+              {!security && <span className="essential-kicker">{page.eyebrow}</span>}
               <h1 id="page-title" aria-label={page.title}>
                 <Title title={page.title} />
               </h1>
-              <p className="essential-hero-description">{page.description}</p>
+              <p className="essential-hero-description">
+                {security
+                  ? `The published HIPAA policy covers ${page.description.toLowerCase()}, audit logging and the ${platformDepth.security.baaTitle.text}.`
+                  : page.description}
+              </p>
+              {security && <SecurityResources />}
               {!policy && (
                 <div className="essential-hero-actions">
                   <a className="button button-primary" href="/demo">
-                    Request Demo
+                    Request a demo
                     <Icon name="plus" size={13} />
                   </a>
                   <a className="essential-text-link" href={`#${page.sections[0].id}`}>
@@ -314,6 +365,7 @@ export function ProductPage({ page: definition }: { page: PageDefinition }) {
               )}
             </HeroShell>
           </section>
+          {security && <PublishedSafeguards />}
           {platform && <PlatformIntroduction />}
           {stories && <StoriesContext />}
           {page.sections.map((section, index) => {
@@ -381,7 +433,7 @@ export function ProductPage({ page: definition }: { page: PageDefinition }) {
             <p>{essentialPages.find((p) => p.kind === 'demo')!.description}</p>
             <div className="essential-footer-actions">
               <a className="button button-primary" href={demoDestination}>
-                Request Demo<span aria-hidden="true">↗</span>
+                Request a demo<span aria-hidden="true">↗</span>
               </a>
               <a className="essential-text-link" href="/platform">
                 Explore the Platform<span aria-hidden="true">→</span>

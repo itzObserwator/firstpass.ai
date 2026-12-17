@@ -2,6 +2,7 @@ import { chromium, expect } from '@playwright/test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const definitions = JSON.parse(fs.readFileSync('content/essential-pages.json', 'utf8'));
+const { security } = JSON.parse(fs.readFileSync('content/platform-depth.json', 'utf8'));
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const origin = process.env.PREVIEW_URL || 'http://127.0.0.1:3000';
 try {
@@ -15,6 +16,32 @@ try {
         await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
         `${definition.path} overflow at ${width}`,
       );
+      if (definition.path === '/platform') {
+        await expect(page.locator('#platform-security')).toHaveCount(1);
+      }
+      if (definition.path === '/security') {
+        await expect(page).toHaveTitle('Enterprise security — firstpass ai');
+        await expect(page.locator('h1')).toHaveAccessibleName('Enterprise security');
+        const resources = page.getByRole('navigation', { name: 'Security resources' });
+        for (const [name, href] of [
+          ['HIPAA policy', security.sourceUrl],
+          ['Privacy policy', 'https://firstpass.ai/#/privacy-policy'],
+          ['Request a demo', '/demo'],
+        ]) {
+          const link = resources.getByRole('link', { name, exact: true });
+          await expect(link).toHaveAttribute('href', href);
+          await expect(link).toBeVisible();
+          assert.ok((await link.boundingBox()).height >= 44, `${name} tap target at ${width}`);
+        }
+        const safeguards = page.locator('#safeguards');
+        for (const { title, description } of security.features) {
+          await expect(safeguards.getByRole('heading', { name: title.text })).toBeVisible();
+          await expect(safeguards).toContainText(description.text);
+        }
+        await expect(
+          safeguards.getByRole('link', { name: /safeguards and BAA/ }),
+        ).toHaveAttribute('href', '/platform#platform-security');
+      }
       for (const detail of await page.locator('.essential-topic').all()) {
         await detail.locator('summary').click();
         assert.ok(

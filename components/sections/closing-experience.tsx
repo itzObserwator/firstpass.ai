@@ -3,7 +3,7 @@
 import { useRef } from 'react';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
-import { closing, future, dashboard } from '@/content/firstpass';
+import { closing, future, dashboard, site } from '@/content/firstpass';
 import { Button } from '@/components/ui/button';
 import { Icon, type IconName } from '@/components/shared/icon';
 import { useMotionPreference } from '@/hooks/use-motion-preference';
@@ -192,14 +192,14 @@ export function ClosingExperience() {
         <p className="closing-reference-ending">{future.ending}</p>
         <div className="closing-reference-actions">
           <Button variant="secondary" asChild>
-            <a href={demoUrl}>{closing.secondary}</a>
+            <a href="/platform">Explore the platform</a>
           </Button>
           <Button asChild>
             <a href={demoUrl}>
               <span className="closing-button-icon">
                 <Icon name="plus" size={13} />
               </span>
-              {closing.primary}
+              {site.cta}
             </a>
           </Button>
         </div>

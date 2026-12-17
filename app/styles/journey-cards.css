@@ -55,6 +55,42 @@
 .journey-small-metric {
   min-width: 0;
 }
+/* Wrapped labels share a baseline for their values. Narrow phones use rows. */
+@media (min-width: 421px) {
+  .journey-metric-strip .journey-small-metric {
+    display: flex;
+    flex-direction: column;
+  }
+  .journey-metric-strip .journey-small-metric > span {
+    flex: 1;
+  }
+  .journey-overview {
+    container-type: inline-size;
+  }
+  /* A three-column desktop card can be narrower than a phone. */
+  @container (max-width: 307px) {
+    .journey-overview .journey-metric-strip {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+    .journey-overview .journey-metric-strip .journey-small-metric {
+      flex-direction: row;
+      align-items: center;
+      gap: 8px;
+      border: 0;
+      padding: 0;
+    }
+    .journey-overview .journey-small-metric > span {
+      min-height: 0;
+    }
+    .journey-overview .journey-small-metric > strong {
+      margin-top: 0;
+    }
+    .journey-reference .journey-overview .journey-preparation-chart {
+      padding-top: 20px;
+    }
+  }
+}
 .journey-small-metric + .journey-small-metric {
   border-left: 1px solid #ffffff1f;
   padding-left: 10px;
@@ -229,6 +265,17 @@
   margin-top: 7px;
 }
 @media (min-width: 801px) and (max-width: 1100px) {
+  /* The three cards share one row at narrow desktop widths. Leave room
+     for the wrapped chart labels before reducing the type size. */
+  .journey-reference .journey-metrics {
+    padding-top: 20px;
+  }
+  .journey-reference .journey-feedback-network {
+    height: 108px;
+  }
+  .journey-reference .journey-overview .journey-preparation-track {
+    height: 76px;
+  }
   .journey-reference .journey-metric-card {
     padding: 21px 15px 15px;
     left: 3%;

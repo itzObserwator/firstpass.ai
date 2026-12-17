@@ -29,6 +29,8 @@ import './styles/tab-rail.css';
 import './styles/mobile-home.css';
 import './styles/mobile-platform.css';
 import './styles/page-text-reveals.css';
+import './styles/story-navigation.css';
+import './styles/comparison-layout.css';
 
 export const metadata: Metadata = {
   title: 'firstpass ai — The Patient Experience Operating System™',

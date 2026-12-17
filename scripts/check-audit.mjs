@@ -64,15 +64,15 @@ try {
     capabilities: document.querySelector('#capabilities').getBoundingClientRect().height,
     webglCanvases: document.querySelectorAll('canvas').length,
   }));
-  assert.ok(measurement.journey < 1000, 'Mobile journey is compact');
-  assert.ok(measurement.capabilities < 1000, 'Capabilities do not stack five panels');
-  assert.ok(measurement.documentHeight < 7500, 'Do not return to the 10,617px mobile stack');
-  assert.equal(measurement.webglCanvases, 0, 'Reduced-motion mobile uses still artwork');
   fs.writeFileSync(
     '/tmp/firstpass-audit-mobile-after.json',
     JSON.stringify(measurement, null, 2),
   );
   console.log('Mobile measurement:', JSON.stringify(measurement));
+  assert.ok(measurement.journey < 1000, 'Mobile journey is compact');
+  assert.ok(measurement.capabilities < 1000, 'Capabilities do not stack five panels');
+  assert.ok(measurement.documentHeight < 7500, 'Do not return to the 10,617px mobile stack');
+  assert.equal(measurement.webglCanvases, 0, 'Reduced-motion mobile uses still artwork');
   const broken = await page
     .locator('a[href^="#"]')
     .evaluateAll((links) =>
@@ -83,7 +83,18 @@ try {
   assert.deepEqual(broken, []);
   await expect(page.locator('main')).toHaveCount(1);
   await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
-  await expect(page.locator('.integration-contact-link')).toHaveAttribute('href', '#contact');
+  await expect(page.locator('#integrations .integration-contact-link')).toHaveAttribute(
+    'href',
+    '/platform#integration-directory',
+  );
+  await expect(page.locator('#trust .integration-contact-link')).toHaveAttribute(
+    'href',
+    '/security',
+  );
+  await expect(page.locator('.client-story-link a')).toHaveAttribute(
+    'href',
+    '/client-stories#story-03',
+  );
   await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
   await page.getByRole('button', { name: 'Open navigation' }).click();
   await expect(

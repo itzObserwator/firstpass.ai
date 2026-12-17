@@ -1,0 +1,73 @@
+/* Keep all five topics together, including at 320px and in phone landscape. */
+.story-layout.is-enhanced .exp-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(44px, 1fr));
+  gap: 4px;
+  max-width: 360px;
+}
+.story-layout .exp-tabs button {
+  width: auto;
+  height: auto;
+  min-height: 62px;
+  border-radius: 9px;
+}
+.story-layout .exp-tabs button > span > span {
+  display: block;
+  letter-spacing: -0.025em;
+}
+.story-layout .exp-tabs button[aria-selected='true'] {
+  background: #e2deff;
+  border-color: #7161c4;
+  box-shadow: inset 0 -2px #7161c4;
+  color: #3c306f;
+}
+.story-layout .exp-tabs button:focus-visible {
+  position: relative;
+  z-index: 1;
+}
+.story-layout.is-compact {
+  display: block;
+  max-width: 740px;
+}
+.story-layout.is-compact .story-spine {
+  position: static;
+  margin-bottom: 24px;
+  text-align: center;
+}
+.story-layout.is-compact .story-spine h2 {
+  font-size: 34px;
+  margin-bottom: 20px;
+}
+.story-layout.is-compact .story-spine-visual,
+.story-layout.is-compact .story-frame[data-active='false'] {
+  display: none;
+}
+.story-layout.is-compact .exp-tabs {
+  margin-inline: auto;
+}
+.story-layout.is-compact .story-spine > a {
+  margin-top: 8px;
+}
+/* Desktop scroll animation also matches narrow windows with a mouse. */
+.story-layout.is-compact .story-frame {
+  transform: none !important;
+  opacity: 1 !important;
+}
+.story-platform-context,
+.story-spine a,
+.story-layout .exp-tabs button {
+  scroll-margin-block: 100px 20px;
+}
+.story-report p {
+  margin-block: 8px 0;
+  color: var(--reading-ink);
+  max-width: 49ch;
+}
+@media (max-width: 480px) {
+  .story-report {
+    text-align: center;
+  }
+  .story-report-mark {
+    display: none;
+  }
+}

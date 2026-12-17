@@ -17,7 +17,7 @@ try {
     });
     const page = await context.newPage();
     page.on('pageerror', (error) => errors.push(error.message));
-    await page.goto(process.env.PREVIEW_URL || 'http://127.0.0.1:3001', {
+    await page.goto(process.env.PREVIEW_URL || 'http://127.0.0.1:3000', {
       waitUntil: 'networkidle',
     });
     const reel = page.locator('#capabilities');
@@ -48,6 +48,9 @@ try {
       await expect(panel).toHaveCSS('opacity', '1');
       await expect(panel.locator('.pillar-copy')).toHaveCSS('clip-path', 'inset(50%)');
       await expect(panel.locator('h3')).toHaveText(pillars[index].title);
+      await expect(reel.locator('.mobile-reel-portrait .surface-metric-heading')).toHaveText(
+        ['Booked', 'Checked in', 'Paid', 'Feedback given', 'Booked'][index],
+      );
       await expect(panel.locator('.pillar-copy > p')).toHaveText(pillars[index].description);
       await expect(panel.locator('.pillar-agents > span')).toHaveCount(
         pillars[index].agents.length,
@@ -196,6 +199,14 @@ try {
     });
     await expect(reel).toHaveAttribute('data-mobile-reel-index', '1');
     await expect(reel.locator('.mobile-reel-navigation')).toHaveCount(0);
+    // A hardware keyboard can reveal the same controls without a permanent touch overlay.
+    await reel.locator('[role="tab"][aria-selected="true"]').focus();
+    await expect(reel.locator('.capability-tab-rail')).toBeVisible();
+    await page.keyboard.press('End');
+    await expect(reel).toHaveAttribute('data-mobile-reel-index', '4');
+    await page.keyboard.press('Tab');
+    await expect(reel.locator('#pillar-4 .pillar-metric-action')).toBeFocused();
+    await expect(reel.locator('.capability-tab-rail')).toBeHidden();
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await expect(reel).not.toHaveClass(/is-mobile-reel/);
     await expect(reel.getByRole('tablist')).toBeVisible();

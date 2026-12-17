@@ -4,7 +4,6 @@ import { useRef } from 'react';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { comparison, site, story } from '@/content/firstpass';
-import { Icon } from '@/components/shared/icon';
 import { useMotionPreference } from '@/hooks/use-motion-preference';
 
 gsap.registerPlugin(useGSAP);
@@ -57,7 +56,7 @@ export function Comparison() {
           0.35,
         )
         .fromTo(
-          '.comparison-feature, .comparison-check svg',
+          '.comparison-feature, .comparison-check',
           { opacity: 0, y: 8 },
           { opacity: 1, y: 0, duration: 0.45, stagger: 0.025 },
           0.65,
@@ -123,45 +122,46 @@ export function Comparison() {
           <div className="comparison-sheet" aria-hidden="true" />
           <div className="comparison-highlight" aria-hidden="true" />
           <div className="comparison-table-wrap">
-            <table className="comparison-table">
+            <table className="comparison-table paired-comparison" role="table">
               <caption className="sr-only">Platform comparison preview</caption>
               <colgroup>
                 <col className="comparison-col-feature" />
                 <col className="comparison-col-brand" />
                 <col className="comparison-col-legacy" />
               </colgroup>
-              <thead>
-                <tr>
-                  <th scope="col" className="comparison-feature-heading">
+              <thead role="rowgroup">
+                <tr role="row">
+                  <th role="columnheader" scope="col" className="comparison-feature-heading">
                     Dimension
                   </th>
-                  <th scope="col" className="comparison-brand-heading">
+                  <th role="columnheader" scope="col" className="comparison-brand-heading">
                     <span>
                       <img src="/images/firstpass-mark.svg" alt="" width="15" height="21" />
                       {site.name}
                     </span>
                   </th>
-                  <th scope="col" className="comparison-legacy">
+                  <th role="columnheader" scope="col" className="comparison-legacy">
                     Traditional approach
                   </th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody role="rowgroup">
                 {comparison.rows.map(([dimension, traditional, firstpass]) => (
-                  <tr key={dimension}>
-                    <th scope="row" className="comparison-feature">
-                      <span className="sr-only">{dimension}: </span>
-                      {firstpass}
+                  <tr role="row" key={dimension}>
+                    <th role="rowheader" scope="row" className="comparison-feature">
+                      {dimension}
                     </th>
-                    <td className="comparison-check">
-                      <Icon name="check" size={19} />
-                      <span className="sr-only">{firstpass}</span>
+                    <td role="cell" className="comparison-check">
+                      <span className="comparison-label" aria-hidden="true">
+                        {site.name}
+                      </span>
+                      {firstpass}
                     </td>
-                    <td
-                      className="comparison-legacy comparison-availability"
-                      title={traditional}
-                    >
-                      <span>Absent</span>
+                    <td role="cell" className="comparison-legacy">
+                      <span className="comparison-label" aria-hidden="true">
+                        Traditional approach
+                      </span>
+                      {traditional}
                     </td>
                   </tr>
                 ))}

@@ -162,3 +162,30 @@
     line-height: 1.5;
   }
 }
+
+/* The mobile animation keeps its native touch interaction. A keyboard or
+   screen reader can still reach the same selection as the desktop tabs. */
+@media (max-width: 800px) {
+  .home-page .journey-experience .is-mobile-reel > .capability-tab-rail {
+    display: block;
+    position: absolute;
+    top: 0;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    margin: 0;
+  }
+  .home-page .journey-experience .is-mobile-reel > .capability-tab-rail:focus-within {
+    position: fixed;
+    inset: calc(76px + var(--reel-portrait-top, 0px)) 0 auto;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    padding: 4px 10px;
+    z-index: 5;
+    background: #fcfcfe;
+  }
+  .home-page .is-mobile-reel .capability-tab-rail .tab-rail-controls {
+    display: none;
+  }
+}

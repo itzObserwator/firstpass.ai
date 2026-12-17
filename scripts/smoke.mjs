@@ -79,7 +79,8 @@ try {
   await page.screenshot({ path: '/tmp/firstpass-redesign-comparison.png' });
   assert.equal(
     await page
-      .getByRole('link', { name: /Schedule a personalized demo/ })
+      .locator('.closing-reference-actions')
+      .getByRole('link', { name: 'Request a demo', exact: true })
       .getAttribute('href'),
     '/demo',
   );
@@ -99,13 +100,17 @@ try {
   await page.getByRole('button', { name: 'Open navigation' }).click();
   await page
     .getByRole('navigation', { name: 'Main navigation' })
-    .getByRole('link', { name: 'AI Agents', exact: true })
+    .getByRole('link', { name: 'Platform', exact: true })
     .click();
+  await expect(page).toHaveURL(origin + '/platform');
+  await expect(page.getByRole('tablist', { name: 'AI agent library' })).toBeVisible();
   assert.equal(
     await page.getByRole('button', { name: 'Open navigation' }).getAttribute('aria-expanded'),
     'false',
   );
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(origin + '/#why', { waitUntil: 'networkidle' });
+  await expect(page.locator('#comparison-title')).toBeInViewport({ ratio: 1 });
   await page.goto(origin, { waitUntil: 'networkidle' });
   await page.waitForTimeout(1300);
   await page.screenshot({ path: '/tmp/firstpass-redesign-mobile.png' });

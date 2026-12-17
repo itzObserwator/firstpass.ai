@@ -6,7 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { JourneySurface } from '@/components/visuals/journey-surface';
 import { PatientJourney } from './patient-journey';
-import { PlatformReel } from './platform-reel';
+import { PlatformReel, desktopReel, mobileReel } from './platform-reel';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -14,11 +14,10 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 export function JourneyExperience() {
   const root = useRef<HTMLDivElement>(null);
   const [activeStage, setActiveStage] = useState('0');
-  const [activePillar, setActivePillar] = useState('0');
   useGSAP(
     () => {
       const media = gsap.matchMedia();
-      media.add('(min-width: 801px) and (prefers-reduced-motion: no-preference)', () => {
+      media.add(desktopReel, () => {
         const chapter = root.current!;
         const origin = chapter.querySelector<HTMLElement>('.journey-surface-origin')!;
         const destination = chapter.querySelector<HTMLElement>(
@@ -77,7 +76,7 @@ export function JourneyExperience() {
           gsap.set(destination, { clearProps: 'all' });
         };
       });
-      media.add('(max-width: 800px) and (prefers-reduced-motion: no-preference)', () => {
+      media.add(mobileReel, () => {
         const chapter = root.current!;
         const panel = chapter.querySelector<HTMLElement>(`.journey-tone-${activeStage}`)!;
         const origin = panel.querySelector<HTMLElement>('.journey-art-background')!;
@@ -170,13 +169,13 @@ export function JourneyExperience() {
       });
       return () => media.revert();
     },
-    { scope: root, dependencies: [activeStage, activePillar], revertOnUpdate: true },
+    { scope: root, dependencies: [activeStage], revertOnUpdate: true },
   );
   return (
     <div id="platform" className="journey-experience" ref={root} data-handoff="0">
       <JourneySurface className="journey-shared-surface" metric />
       <PatientJourney activeStage={activeStage} onStageChange={setActiveStage} />
-      <PlatformReel activePillar={activePillar} onPillarChange={setActivePillar} />
+      <PlatformReel />
     </div>
   );
 }

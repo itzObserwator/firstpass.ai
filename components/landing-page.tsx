@@ -18,6 +18,15 @@ export default function LandingPage() {
       <main id="main" className="home-page">
         <Hero />
         <JourneyExperience />
+        <aside className="client-story-link" aria-label="Client feedback">
+          <p>
+            A director interviewed by KLAS Research reported fewer missed visits before EHR
+            integration.
+          </p>
+          <a href="/client-stories#story-03">
+            Read the director’s account <span aria-hidden="true">→</span>
+          </a>
+        </aside>
         <ConnectedPlatform />
         <Integrations />
         <Comparison />

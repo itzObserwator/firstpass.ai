@@ -51,7 +51,7 @@
   .home-page .connected-section,
   .home-page .ecosystem-section,
   .home-page .comparison-reference {
-    padding-block: 80px;
+    padding-block: 44px;
   }
   .home-page .connected-section,
   .home-page .ecosystem-section {
@@ -76,7 +76,7 @@
     margin: 0;
     font-size: var(--home-heading);
     font-weight: 450;
-    line-height: 42px;
+    line-height: 1.22;
     letter-spacing: -0.025em;
     text-align: left;
     color: var(--home-ink);
@@ -116,7 +116,7 @@
   .home-page .closing-reference-description,
   .home-page .contact-reference-intro p {
     font-size: 16px;
-    line-height: 30px;
+    line-height: 1.6;
     letter-spacing: 0;
     color: var(--home-copy);
   }
@@ -375,7 +375,7 @@
     border: 0;
   }
   .home-page .connected-section .trust-groups.readiness-cards > .readiness-card {
-    padding: 22px 20px 8px;
+    padding: 16px 18px 6px;
     border: 1px solid #e3dfed;
     border-radius: 18px;
     background: linear-gradient(140deg, #ffffffed, #f2f0faad);
@@ -394,7 +394,7 @@
     color: #76618d;
   }
   .home-page .connected-section .readiness-lead {
-    margin: 28px 0 24px;
+    margin: 12px 0;
   }
   .home-page .readiness-details ul {
     gap: 20px;
@@ -496,7 +496,7 @@
     opacity: 0.7;
   }
   .home-page .closing-reference {
-    padding-top: 80px;
+    padding-top: 44px;
     background: linear-gradient(180deg, #f7f8f9, #f1eff6 42%, #fcfcfe 81%);
   }
   .home-page .closing-reference-heading {
@@ -530,7 +530,7 @@
     display: none;
   }
   .home-page .contact-reference-grid {
-    padding: 48px 0;
+    padding: 32px 0;
     gap: 32px;
   }
   .home-page .contact-reference-intro p {

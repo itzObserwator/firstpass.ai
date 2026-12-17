@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { site } from '@/content/firstpass';
 import { pageNavigation } from '@/content/navigation';
 import { usePathname } from 'next/navigation';
@@ -11,6 +11,8 @@ export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const menu = useRef<HTMLElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > 30);
     update();
@@ -18,12 +20,57 @@ export function SiteHeader() {
     return () => window.removeEventListener('scroll', update);
   }, []);
   useEffect(() => {
-    const close = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setOpen(false);
+    if (!open) return;
+    menu.current?.querySelector('a')?.focus({ preventScroll: true });
+    const escape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      setOpen(false);
+      toggle.current?.focus({ preventScroll: true });
     };
-    window.addEventListener('keydown', close);
-    return () => window.removeEventListener('keydown', close);
-  }, []);
+    const leave = (event: Event) => {
+      const target = event.target;
+      if (
+        target instanceof Node &&
+        !menu.current?.contains(target) &&
+        !toggle.current?.contains(target)
+      )
+        setOpen(false);
+    };
+    const mobile = window.matchMedia('(max-width: 800px)');
+    const close = () => setOpen(false);
+    mobile.addEventListener('change', close);
+    document.addEventListener('keydown', escape);
+    document.addEventListener('focusin', leave);
+    document.addEventListener('pointerdown', leave);
+    return () => {
+      mobile.removeEventListener('change', close);
+      document.removeEventListener('keydown', escape);
+      document.removeEventListener('focusin', leave);
+      document.removeEventListener('pointerdown', leave);
+    };
+  }, [open]);
+  // Opening the mobile menu places its links after the toggle in tab order.
+  const navigation = (
+    <nav
+      ref={menu}
+      className={open ? 'main-nav is-open' : 'main-nav'}
+      aria-label="Main navigation"
+      id="main-navigation"
+    >
+      {pageNavigation.map(([label, href]) => (
+        <a
+          href={href}
+          key={label}
+          aria-current={
+            pathname === href || pathname.startsWith(`${href}/`) ? 'page' : undefined
+          }
+          onClick={() => setOpen(false)}
+        >
+          {label}
+        </a>
+      ))}
+    </nav>
+  );
   return (
     <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="nav-shell">
@@ -31,24 +78,7 @@ export function SiteHeader() {
           <img src="/images/firstpass-logo.svg" alt="firstpass ai" width="150" height="34" />
           <span>ai</span>
         </a>
-        <nav
-          className={open ? 'main-nav is-open' : 'main-nav'}
-          aria-label="Main navigation"
-          id="main-navigation"
-        >
-          {pageNavigation.map(([label, href]) => (
-            <a
-              href={href}
-              key={label}
-              aria-current={
-                pathname === href || pathname.startsWith(`${href}/`) ? 'page' : undefined
-              }
-              onClick={() => setOpen(false)}
-            >
-              {label}
-            </a>
-          ))}
-        </nav>
+        {!open && navigation}
         <div className="nav-actions">
           <Button asChild size="sm">
             <a href="/demo">
@@ -59,6 +89,8 @@ export function SiteHeader() {
             </a>
           </Button>
           <button
+            ref={toggle}
+            type="button"
             className="mobile-menu"
             aria-label={open ? 'Close navigation' : 'Open navigation'}
             aria-expanded={open}
@@ -68,6 +100,7 @@ export function SiteHeader() {
             <Icon name={open ? 'close' : 'menu'} />
           </button>
         </div>
+        {open && navigation}
       </div>
     </header>
   );

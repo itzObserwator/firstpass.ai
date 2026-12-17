@@ -139,3 +139,42 @@
     font-size: 20px;
   }
 }
+
+/* Bridge the product preview to the existing, attributed client story. */
+.client-story-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  width: min(1080px, calc(100% - 40px));
+  margin: 32px auto;
+  padding: clamp(20px, 3vw, 36px);
+  border: 1px solid #e3dfed;
+  border-radius: 20px;
+  background: #f6f5fc;
+}
+.client-story-link p {
+  flex: 1 1 32rem;
+  max-width: 56ch;
+  font-size: clamp(16px, 1.45vw, 20px);
+  line-height: 1.5;
+  text-wrap: pretty;
+  color: #343047;
+}
+.client-story-link a,
+.connected-section .readiness-section > .integration-contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 16px;
+  font-weight: 550;
+  line-height: 1.5;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: #4c3ba4;
+}
+.connected-section .readiness-section > .integration-contact-link {
+  margin-top: 16px;
+}

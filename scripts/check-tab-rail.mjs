@@ -1,7 +1,7 @@
 import { chromium, expect } from '@playwright/test';
 import assert from 'node:assert/strict';
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
-const base = process.env.PREVIEW_URL || 'http://127.0.0.1:3001';
+const base = process.env.PREVIEW_URL || 'http://127.0.0.1:3000';
 const errors = [];
 try {
   const page = await browser.newPage({

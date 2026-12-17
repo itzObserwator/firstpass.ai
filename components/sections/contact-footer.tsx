@@ -179,7 +179,7 @@ export function ContactFooter({ children }: { children?: ReactNode }) {
         </div>
         <div className="contact-reference-column contact-reference-copy">
           <h3>{site.cta}</h3>
-          <p>{closing.primary}</p>
+          <p>Tell us which patient workflow you want to see.</p>
           <a href="/demo">
             {site.cta}
             <ContactArrow />

@@ -37,8 +37,14 @@ try {
   await expect(root.locator('.closing-reference-description')).toHaveText(future.description);
   await expect(root.locator('.closing-reference-ending')).toHaveText(future.ending);
   await expect(page.locator('.future-section')).toHaveCount(0);
-  for (const label of [closing.primary, closing.secondary])
-    await expect(root.getByRole('link', { name: label })).toHaveAttribute('href', '/demo');
+  await expect(root.getByRole('link', { name: 'Request a demo' })).toHaveAttribute(
+    'href',
+    '/demo',
+  );
+  await expect(root.getByRole('link', { name: 'Explore the platform' })).toHaveAttribute(
+    'href',
+    '/platform',
+  );
   assert.deepEqual(
     await root.locator('.closing-reference-feed article h3').allTextContents(),
     dashboard.feed.slice(0, 4).map((row) => row[0]),
@@ -87,7 +93,11 @@ try {
       await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
       `No overflow at ${width}px`,
     );
-    await expect(mobile.getByRole('link', { name: closing.primary })).toBeVisible();
+    await expect(
+      mobile
+        .locator('#contact .contact-reference-column')
+        .getByRole('link', { name: 'Request a demo' }),
+    ).toBeVisible();
     if (width === 390)
       await mobile.locator('#demo').screenshot({ path: '/tmp/firstpass-closing-mobile.png' });
     await mobile.close();

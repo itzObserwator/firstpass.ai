@@ -13,6 +13,31 @@ async function seek(page, locator) {
   );
   await page.waitForTimeout(1000);
 }
+async function expectDestination(target) {
+  await expect(target).toBeFocused();
+  await expect
+    .poll(() =>
+      target.evaluate((el) => {
+        const { top, bottom } = el.getBoundingClientRect();
+        return (
+          top >= document.querySelector('.site-header').getBoundingClientRect().bottom &&
+          bottom <= innerHeight
+        );
+      }),
+    )
+    .toBe(true);
+}
+async function expectAgent(page, id, name) {
+  await expect(page).toHaveURL(origin + '/platform#' + id);
+  await expect(page.getByRole('tab', { name, exact: true })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  );
+  await expect(page.locator('#' + id)).toHaveAttribute('open', '');
+  const heading = page.locator('.agent-panel:visible h3');
+  await expect(heading).toHaveText(name);
+  await expectDestination(heading);
+}
 try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   page.on('pageerror', (e) => errors.push(e.message));
@@ -40,6 +65,25 @@ try {
   const agents = page.getByRole('tablist', { name: 'AI agent library' });
   await agents.getByRole('tab').last().click();
   await expect(page.locator('.agent-panel:visible h3')).toHaveText('Growth Agent');
+  await expect(page).toHaveURL(origin + '/platform#agent-growth');
+  await page.locator('#agent-growth summary').click();
+  const reputation = page.locator('#agent-growth a[href="#agent-reputation"]');
+  const [otherTab] = await Promise.all([
+    page.context().waitForEvent('page'),
+    reputation.click({ modifiers: ['ControlOrMeta'] }),
+  ]);
+  await otherTab.waitForURL(origin + '/platform#agent-reputation');
+  await otherTab.close();
+  await expect(page).toHaveURL(origin + '/platform#agent-growth');
+  await reputation.click();
+  await expectAgent(page, 'agent-reputation', 'Reputation Agent');
+  await page.goBack();
+  await expectAgent(page, 'agent-growth', 'Growth Agent');
+  await page.goForward();
+  await expectAgent(page, 'agent-reputation', 'Reputation Agent');
+  await page.goto(origin + '/platform#agent-intake');
+  await page.reload({ waitUntil: 'networkidle' });
+  await expectAgent(page, 'agent-intake', 'Digital Intake Agent');
   await agents.getByRole('tab').last().press('Home');
   await expect(page.locator('.agent-panel:visible h3')).toHaveText('Patient Access Agent');
   await seek(page, page.locator('#integrations .essential-card').last());
@@ -55,11 +99,31 @@ try {
   await expect(frames.nth(3)).toHaveCSS('opacity', '1');
   await seek(page, frames.nth(1));
   await expect(page.locator('.story-layout')).toHaveAttribute('data-active', '1');
-  await expect(page.getByRole('link', { name: 'View report', exact: true })).toHaveAttribute(
-    'href',
-    'https://vectramind.com/KLAS_Research_FirstLook_Report_2026/',
-  );
+  await expect(
+    page.getByRole('link', { name: 'Open KLAS report form', exact: true }),
+  ).toHaveAttribute('href', 'https://vectramind.com/KLAS_Research_FirstLook_Report_2026/');
   await page.screenshot({ path: '/tmp/firstpass-stories-scroll-verified.png' });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const stories = page.getByRole('tablist', { name: 'Client stories' }).getByRole('tab');
+  const report = page.locator('.story-spine a');
+  await stories.nth(1).press('Home');
+  for (let i = 0; i < 4; i++) await page.keyboard.press('ArrowRight');
+  for (let i = 4; i >= 0; i--) {
+    if (i < 4) await page.keyboard.press('ArrowLeft');
+    await expect(stories.nth(i)).toBeFocused();
+    await expect(stories.nth(i), 'desktop story keyboard selection ' + i).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+    await page.keyboard.press('Tab');
+    await expect(report).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(frames.nth(i).locator('a')).toBeFocused();
+    await page.keyboard.press('Shift+Tab');
+    await expect(report).toBeFocused();
+    await page.keyboard.press('Shift+Tab');
+    await expect(stories.nth(i)).toBeFocused();
+  }
   for (const width of [320, 390, 768]) {
     await page.setViewportSize({ width, height: 844 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -89,9 +153,63 @@ try {
       await tab.click();
       await expect(page.locator('.story-frame:visible')).toHaveCount(1);
       await expect(page.locator('.story-frame:visible')).toHaveCSS('opacity', '1');
+      await expect(page.locator('.story-frame:visible')).toHaveAttribute(
+        'id',
+        await tab.getAttribute('aria-controls'),
+      );
+      assert.ok(await tab.evaluate((el) => el.scrollWidth <= el.clientWidth + 1));
     }
     await tabs.getByRole('tab').last().press('Home');
     await expect(tabs.getByRole('tab').first()).toHaveAttribute('aria-selected', 'true');
+    if (width === 390) {
+      await page.goto(origin + '/client-stories#stories', { waitUntil: 'networkidle' });
+      for (const i of [3, 2]) {
+        await stories.nth(i).click();
+        const link = frames.nth(i).locator('a');
+        await link.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+        const top = await link.evaluate((el) => el.getBoundingClientRect().top);
+        const destination = await link.getAttribute('href');
+        await link.click();
+        await page.waitForURL(origin + destination);
+        if (destination.endsWith('#integration-directory')) {
+          await expect(page.locator('#integration-directory')).toHaveAttribute('open', '');
+          await expectDestination(page.locator('#integration-directory summary'));
+        }
+        await page.goBack();
+        await expect(stories.nth(i), 'Back from ' + destination).toHaveAttribute(
+          'aria-selected',
+          'true',
+        );
+        await expect(link).toBeFocused();
+        await expect
+          .poll(() =>
+            link.evaluate((el, y) => Math.abs(el.getBoundingClientRect().top - y), top),
+          )
+          .toBeLessThan(3);
+      }
+    }
+  }
+  for (const width of [801, 812, 833, 896]) {
+    await page.setViewportSize({ width, height: 375 });
+    await page.goto(origin + '/client-stories#story-03', { waitUntil: 'networkidle' });
+    await expect(page).toHaveURL(origin + '/client-stories#story-03');
+    await expect(stories.nth(2), 'direct story link at ' + width).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+    await expect(frames.nth(2)).toBeInViewport();
+    await stories.last().click();
+    await expect(page).toHaveURL(origin + '/client-stories#story-05');
+    await expect(page.locator('.story-frame:visible')).toHaveCount(1);
+    await expect(frames.last()).toBeVisible();
+    const buttons = await stories.evaluateAll((els) =>
+      els.map((el) => {
+        const { top, width, height } = el.getBoundingClientRect();
+        return { top, width, height, text: el.innerText };
+      }),
+    );
+    assert.equal(new Set(buttons.map((b) => b.top)).size, 1, 'Five topics fit one row');
+    assert.ok(buttons.every((b) => b.height >= 44 && b.width >= 44 && /[a-z]/i.test(b.text)));
   }
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.emulateMedia({ reducedMotion: 'no-preference' });
@@ -124,6 +242,7 @@ try {
   await expect(nojs.locator('.agent-panel:visible')).toHaveCount(8);
   await nojs.goto(origin + '/client-stories');
   await expect(nojs.locator('blockquote:visible')).toHaveCount(5);
+  await expect(nojs.locator('.story-platform-context:not([tabindex="-1"])')).toHaveCount(5);
   assert.deepEqual(errors, []);
   assert.deepEqual(models, []);
   console.log(

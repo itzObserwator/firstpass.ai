@@ -1,9 +1,13 @@
 export const storyTopics = [
-  { label: 'Platform scope', href: '/platform#platform-overview' },
-  { label: 'Integration workflow', href: '/platform#integration-flow' },
-  { label: 'Patient engagement workflows', href: '/platform#module-engagement-workflows' },
-  { label: 'Connector directory', href: '/platform#integration-directory' },
-  { label: 'Platform comparison', href: '/platform#comparison' },
+  { topic: 'Vision', label: 'Platform scope', href: '/platform#platform-overview' },
+  { topic: 'Service', label: 'Integration workflow', href: '/platform#integration-flow' },
+  {
+    topic: 'Visits',
+    label: 'Patient engagement workflows',
+    href: '/platform#module-engagement-workflows',
+  },
+  { topic: 'EMR', label: 'Connector directory', href: '/platform#integration-directory' },
+  { topic: 'Cost', label: 'Platform comparison', href: '/platform#comparison' },
 ];
 
 /** Describe the published attribution without turning anonymous feedback into named case studies. */
@@ -44,7 +48,7 @@ export function StoriesContext() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Read the linked KLAS report ↗
+              Get the KLAS report (form required) <span aria-hidden="true">↗</span>
             </a>
           </article>
         </div>

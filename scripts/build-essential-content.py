@@ -30,8 +30,10 @@ for c in platform['sections'][3]['cards']:
 platform['sections'].insert(1, section('journey',118,collapsible=True,detailLabel='Patient journey',
     cards=[{**card(stage['titleIndex']), 'features':[{'title':unit(f['titleIndex']), 'description':unit(f['descriptionIndex'])} for f in stage['features']]} for stage in beta['journey']],
     blocks=[unit(1),unit(137),unit(138)]))
-security = page('/security','publication',169,170,'Security')
-security['sections'] = [section('readiness',171,blocks=[unit(i) for i in range(172,177)]),section('connections',177,blocks=[unit(i) for i in range(178,183)]),section('intelligence',183,blocks=[unit(i) for i in range(184,189)])]
+# Keep integration and AI lists on Platform. Use the security and access copy
+# for this page's introduction instead of repeating it in the readiness list.
+security = page('/security','publication',174,176,'Security')
+security['sections'] = [section('readiness',171,blocks=[unit(i) for i in [172,173,175]])]
 demo = page('/demo','demo',275,beta['heroDescriptionIndex'],'Request a Demo')
 demo['sections'] = [section('demo-details',274,items=[unit(i) for i in [84,90,99,107,113]])]
 stories_source = json.loads((root/'content/live/testimonials-current-source.json').read_text())

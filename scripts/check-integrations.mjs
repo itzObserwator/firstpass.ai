@@ -15,8 +15,8 @@ try {
   );
   await page.waitForTimeout(1200);
   await expect(root.locator('.ecosystem-title-line')).toHaveText([
-    'Fits into the systems',
-    'you already run.',
+    'Explore EHR and',
+    'practice management connections.',
   ]);
   assert.deepEqual(
     await root
@@ -25,7 +25,13 @@ try {
     trust.integrations,
   );
   await expect(root.locator('.ecosystem-caption')).toHaveText(trust.integrationsLabel);
-  await expect(root.locator('.ecosystem-description')).toHaveText(trust.description);
+  await expect(root.locator('.ecosystem-description')).toContainText(
+    'Check your system and workflow',
+  );
+  await expect(root.locator('.integration-contact-link')).toHaveAttribute(
+    'href',
+    '/platform#integration-directory',
+  );
   const provider = root.locator('.ecosystem-provider').nth(2);
   const outgoing = root.locator('.ecosystem-brand-item');
   const incoming = root.locator('.ecosystem-provider-4');

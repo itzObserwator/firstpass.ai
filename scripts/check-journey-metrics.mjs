@@ -9,7 +9,9 @@ try {
   });
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  await page.goto('http://127.0.0.1:3000', { waitUntil: 'networkidle' });
+  await page.goto(process.env.PREVIEW_URL || 'http://127.0.0.1:3000', {
+    waitUntil: 'networkidle',
+  });
   const cards = page.locator('.journey-metric-card');
   await expect(cards).toHaveCount(3);
   const first = cards.nth(0),
@@ -17,6 +19,15 @@ try {
     after = cards.nth(2);
   await expect(first.locator('.journey-small-metric').first()).toContainText(
     dashboard.metrics[0][1],
+  );
+  await page.evaluate(() => document.fonts.ready);
+  const heights = await first
+    .locator('.journey-small-metric > strong')
+    .evaluateAll((values) => values.map((value) => value.getBoundingClientRect().top));
+  assert.equal(heights.length, 3);
+  assert.ok(
+    Math.max(...heights) - Math.min(...heights) < 1,
+    'Before care values share a baseline at 1440px',
   );
   for (const [index, [label, value]] of dashboard.journey.slice(0, 3).entries()) {
     await expect(first.locator('.journey-preparation-step').nth(index)).toContainText(
@@ -59,10 +70,11 @@ try {
           .nth(index)
           .click();
       const card = cards.nth(index);
-      assert.ok(
-        await card.evaluate((el) => el.scrollHeight <= el.clientHeight + 1),
-        `Card contents fit at ${width}px`,
-      );
+      await expect
+        .poll(() => card.evaluate((el) => el.scrollHeight - el.clientHeight), {
+          message: `Card ${index + 1} content overflow at ${width}px`,
+        })
+        .toBeLessThanOrEqual(1);
     }
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page

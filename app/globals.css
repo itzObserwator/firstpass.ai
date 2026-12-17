@@ -350,6 +350,11 @@ h2 {
 .mobile-menu {
   display: none;
 }
+@media (max-width: 344px) {
+  .site-header .nav-actions .button-disc {
+    display: none;
+  }
+}
 
 /* HERO — reference composition: oversized center type, product, natural foreground. */
 .hero-section {
@@ -2231,22 +2236,31 @@ h2 {
     display: flex;
     position: absolute;
     top: 73px;
+    max-height: calc(100dvh - 100%);
+    overflow-y: auto;
     left: 0;
     right: 0;
     flex-direction: column;
     align-items: stretch;
-    padding: 25px;
-    gap: 25px;
+    padding: 14px 24px;
+    gap: 12px;
     background: #fcfcfe;
     border-bottom: 1px solid #d9d7ec;
     box-shadow: 0 15px 25px #27263507;
   }
   .main-nav > a {
     font-size: 13px;
+    min-height: 44px;
+  }
+  .site-header .main-nav.is-open:has(:focus-visible) {
+    animation: none;
   }
   .mobile-menu {
     display: grid;
     place-items: center;
+    flex: 0 0 44px;
+    width: 44px;
+    min-height: 44px;
     border: 0;
     background: transparent;
     color: #544f8e;

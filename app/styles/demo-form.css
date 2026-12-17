@@ -3,12 +3,12 @@
   position: relative;
   isolation: isolate;
   overflow: clip;
-  padding: 116px 0 80px;
+  padding: 104px 0 80px;
   background: #fcfcfe;
 }
 .demo-request-intro {
   text-align: center;
-  margin: 0 auto 42px;
+  margin: 0 auto 30px;
 }
 .demo-request-intro h1 {
   margin: 0;
@@ -45,15 +45,15 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 38px;
-  padding: 40px 32px;
+  gap: 26px;
+  padding: 28px 32px;
   background:
     radial-gradient(ellipse at 50% 0, #fff9, transparent 65%),
     linear-gradient(155deg, #efecffb3, #e9e4fb99 60%, #f7f5ff80);
   border-right: 1px solid #e4dff0;
 }
 .demo-care-visual {
-  padding: 6px 0 22px;
+  padding: 6px 0;
 }
 .demo-brand-capsule {
   position: relative;
@@ -63,7 +63,7 @@
   justify-content: center;
   gap: 11px;
   width: min(280px, 90%);
-  min-height: 94px;
+  min-height: 76px;
   margin: 0 auto;
   overflow: hidden;
   border-radius: 70px;
@@ -95,7 +95,7 @@
 .demo-care-connections {
   display: block;
   width: 100%;
-  height: 68px;
+  height: 54px;
   overflow: visible;
 }
 .demo-care-connections path {
@@ -142,7 +142,7 @@
   align-items: center;
   gap: 13px;
   margin: 0;
-  padding: 13px 14px;
+  padding: 8px 14px;
   border: 1px solid #ffffffa6;
   border-radius: 16px;
   background: #ffffff70;
@@ -171,7 +171,7 @@
   color: #30283e;
 }
 .demo-form-heading p {
-  margin: 0 0 26px;
+  margin: 0 0 18px;
   font-size: 14px;
   color: #625b71;
   line-height: 1.5;
@@ -184,11 +184,37 @@
 }
 .demo-form-fields {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px 18px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.demo-optional-fields {
+  margin-top: 16px;
+}
+.demo-optional-fields > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  gap: 8px;
+  color: #5145ed;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+}
+.demo-optional-fields > summary::-webkit-details-marker {
+  display: none;
+}
+.demo-optional-fields[open] > summary svg {
+  transform: rotate(180deg);
+}
+.demo-optional-fields .demo-form-fields {
+  margin-top: 16px;
+  gap: 18px;
 }
 .demo-field {
   min-width: 0;
+  scroll-margin-block: 8px;
 }
 .demo-field-full {
   grid-column: 1 / -1;
@@ -204,9 +230,17 @@
 .demo-field label > span {
   color: #5145ed;
 }
-.demo-field label .demo-optional {
+.demo-field .demo-field-hint,
+.demo-field .demo-field-error {
+  margin: 6px 0 0;
+  color: #8a3026;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.demo-field .demo-field-hint {
+  margin: 0 0 8px;
   color: #625b71;
-  font-weight: 400;
 }
 .demo-field input,
 .demo-field select,
@@ -214,8 +248,9 @@
   display: block;
   width: 100%;
   min-height: 50px;
+  scroll-margin-top: 38px;
   padding: 12px 14px;
-  border: 1px solid #d9d3e9;
+  border: 1px solid #9489a8;
   border-radius: 12px;
   background: #ffffffc9;
   color: #30283e;
@@ -231,8 +266,11 @@
   resize: vertical;
   min-height: 118px;
 }
+.demo-field select {
+  padding-inline: 8px;
+}
 .demo-field textarea::placeholder {
-  color: #777080;
+  color: #6e6677;
   opacity: 1;
 }
 .demo-field input:focus-visible,
@@ -245,7 +283,7 @@
 .demo-request-page .demo-form-submit {
   width: 100%;
   justify-content: space-between;
-  margin-top: 26px;
+  margin-top: 16px;
   min-height: 52px;
   font-size: 16px;
   cursor: pointer;
@@ -257,7 +295,7 @@
 .demo-form-card .demo-form-privacy {
   margin: 16px 0 0;
   color: #625b71;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.6;
 }
 .demo-form-privacy a {
@@ -311,16 +349,17 @@
 .demo-request-footer {
   padding-top: 8px;
 }
+@media (min-width: 1151px), (min-width: 601px) and (max-width: 800px) {
+  .demo-optional-fields .demo-form-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 @media (max-width: 1000px) and (min-width: 801px) {
   .demo-request-aside {
     padding: 32px 22px;
   }
   .demo-form-card {
     padding: 30px 24px;
-  }
-  .demo-form-fields {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 18px;
   }
   .demo-includes.essential-copy li {
     padding: 12px;
@@ -379,12 +418,25 @@
   }
 }
 @media (max-width: 540px) {
+  .demo-request-page {
+    padding-top: 94px;
+  }
+  .demo-request-intro {
+    margin-bottom: 22px;
+  }
+  .demo-request-intro .essential-hero-description {
+    margin-top: 14px;
+    line-height: 1.5;
+  }
   .demo-form-fields {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 18px;
+    gap: 14px;
   }
   .demo-form-card {
-    padding: 24px 18px;
+    padding: 20px 18px;
+  }
+  .demo-optional-fields,
+  .demo-request-page .demo-form-submit {
+    margin-top: 10px;
   }
   .demo-request-aside {
     padding: 30px 18px;

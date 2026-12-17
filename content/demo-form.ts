@@ -28,6 +28,16 @@ export const demoForm = {
     'Integration Assessment',
   ],
 } as const;
+// These display labels clarify the boundaries without changing the values the
+// published demo service accepts. Each threshold starts its own range.
+export const demoSizeLabels: Record<(typeof demoForm.sizes)[number], string> = {
+  'Under 500 employees': 'Under 500',
+  '500 – 2,000': '500–1,999',
+  '2,000 – 10,000': '2,000–9,999',
+  '10,000 – 50,000': '10,000–49,999',
+  '50,000+': '50,000+',
+};
+
 export const demoFields = [
   'firstName',
   'email',

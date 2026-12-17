@@ -2,7 +2,7 @@
 
 import { useRef, useEffect } from 'react';
 import { gsap } from 'gsap';
-import { trust, site, closing } from '@/content/firstpass';
+import { trust, site } from '@/content/firstpass';
 import { useMotionPreference } from '@/hooks/use-motion-preference';
 
 const marks = ['Epic', 'O', 'athena', 'eCW', 'NextGen', 'MEDITECH', 'Veradigm', 'ModMed'];
@@ -16,7 +16,6 @@ const orbitItems = [
 export function Integrations() {
   const root = useRef<HTMLElement>(null);
   const reduced = useMotionPreference();
-  const [titleLead, titleTail] = trust.title.split(' you ');
   useEffect(() => {
     const section = root.current;
     if (!section) return;
@@ -148,10 +147,10 @@ export function Integrations() {
           <span className="ecosystem-eyebrow">{trust.groups[1].title}</span>
           <h2 id="ecosystem-title">
             <span className="ecosystem-title-line">
-              <span>{titleLead}</span>
+              <span>Explore EHR and</span>
             </span>
             <span className="ecosystem-title-line">
-              <span>you {titleTail}</span>
+              <span>practice management connections.</span>
             </span>
           </h2>
         </div>
@@ -203,10 +202,13 @@ export function Integrations() {
         </div>
         <div className="ecosystem-copy">
           <p className="ecosystem-caption">{trust.integrationsLabel}</p>
-          <p className="ecosystem-description">{trust.description}</p>
+          <p className="ecosystem-description">
+            Check your system and workflow with the Firstpass team before planning an
+            integration.
+          </p>
         </div>
-        <a className="integration-contact-link" href="#contact">
-          {closing.secondary}
+        <a className="integration-contact-link" href="/platform#integration-directory">
+          View the integration directory
           <span aria-hidden="true"> ↗</span>
         </a>
       </div>

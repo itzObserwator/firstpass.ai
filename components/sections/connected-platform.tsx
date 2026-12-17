@@ -64,6 +64,9 @@ export function ConnectedPlatform() {
               </Reveal>
             ))}
           </div>
+          <a className="integration-contact-link" href="/security">
+            Review security and data handling <span aria-hidden="true">→</span>
+          </a>
         </div>
       </div>
     </section>

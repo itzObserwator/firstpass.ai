@@ -1,6 +1,14 @@
 'use client';
 
-import { useEffect, useId, useRef, useState, type CSSProperties } from 'react';
+import {
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from 'react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import gsap from 'gsap';
 import { Icon, agentIcons, type IconName } from '@/components/shared/icon';
@@ -11,19 +19,19 @@ import { AgentDetail } from './platform-depth';
 import { storyTopics } from './stories-context';
 gsap.registerPlugin(ScrollTrigger);
 
-function useChapters(count: number, scroll = false) {
+function useChapters(count: number, scroll = false, compactQuery = '(max-width: 800px)') {
   const root = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const [enhanced, setEnhanced] = useState(false);
   const [mobile, setMobile] = useState(false);
   useEffect(() => {
-    const media = matchMedia('(max-width: 800px)');
+    const media = matchMedia(compactQuery);
     const update = () => setMobile(media.matches);
     update();
     setEnhanced(true);
     media.addEventListener('change', update);
     return () => media.removeEventListener('change', update);
-  }, []);
+  }, [compactQuery]);
   useEffect(() => {
     if (!enhanced || mobile || !scroll || !root.current) return;
     const triggers = [...root.current.querySelectorAll('[data-chapter-step]')].map(
@@ -48,12 +56,14 @@ function ChapterTabs({
   onSelect,
   name,
   prefix,
+  panelId,
 }: {
-  labels: string[];
+  labels: ReactNode[];
   active: number;
   onSelect: (i: number) => void;
   name: string;
   prefix: string;
+  panelId?: (i: number) => string;
 }) {
   const tabs = (
     <div className="exp-tabs" role="tablist" aria-label={name}>
@@ -63,7 +73,7 @@ function ChapterTabs({
           key={i}
           role="tab"
           id={`${prefix}-tab-${i}`}
-          aria-controls={`${prefix}-panel-${i}`}
+          aria-controls={panelId ? panelId(i) : `${prefix}-panel-${i}`}
           aria-selected={active === i}
           tabIndex={active === i ? 0 : -1}
           onClick={() => onSelect(i)}
@@ -296,7 +306,61 @@ export function JourneySequence({ section }: { section: EssentialSection }) {
 export function AgentConstellation({ section }: { section: EssentialSection }) {
   const cards = section.cards!;
   const state = useChapters(cards.length);
+  const { active, enhanced, setActive } = state;
+  const [destination, setDestination] = useState('');
   const prefix = useId();
+
+  // Platform fragments can point into a hidden tab or a closed disclosure.
+  useLayoutEffect(() => {
+    if (!enhanced) return;
+    const restore = () =>
+      setDestination(location.hash || window.history.state?.firstpassAgent || '');
+    restore();
+    window.addEventListener('popstate', restore);
+    window.addEventListener('hashchange', restore);
+    return () => {
+      window.removeEventListener('popstate', restore);
+      window.removeEventListener('hashchange', restore);
+    };
+  }, [enhanced]);
+
+  useLayoutEffect(() => {
+    if (!destination) return;
+    const index = platformDepth.agents.findIndex((agent) => '#' + agent.id === destination);
+    if (index < 0 && destination !== '#integration-directory') return;
+    if (index >= 0 && active !== index) {
+      setActive(index);
+      return;
+    }
+    const detail = document.getElementById(destination.slice(1));
+    if (!(detail instanceof HTMLDetailsElement)) return;
+    detail.open = true;
+    const target =
+      index < 0
+        ? detail.querySelector('summary')
+        : detail.closest('article')?.querySelector('h3');
+    const frame = requestAnimationFrame(() => {
+      target?.focus({ preventScroll: true });
+      target?.scrollIntoView({ block: 'start', behavior: 'instant' });
+      setDestination('');
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [active, destination, setActive]);
+
+  const selectAgent = (index: number, reveal = false) => {
+    const hash = '#' + platformDepth.agents[index].id;
+    if (hash !== location.hash) {
+      if (!location.hash) {
+        const firstpassAgent = '#' + platformDepth.agents[active].id;
+        window.history.replaceState({ ...window.history.state, firstpassAgent }, '');
+      }
+      window.history.pushState(null, '', hash);
+    }
+    setActive(index);
+    // Ordinary tab activation keeps keyboard focus on the tab.
+    setDestination(reveal ? hash : '');
+  };
+
   return (
     <section className="exp-section exp-agent-section" id={section.id}>
       <div className="essential-shell">
@@ -313,7 +377,7 @@ export function AgentConstellation({ section }: { section: EssentialSection }) {
           <ChapterTabs
             labels={cards.map((c) => c.title.text)}
             active={state.active}
-            onSelect={state.setActive}
+            onSelect={selectAgent}
             name="AI agent library"
             prefix={prefix}
           />
@@ -349,7 +413,7 @@ export function AgentConstellation({ section }: { section: EssentialSection }) {
                 <span className="exp-index" aria-hidden="true">
                   0{i + 1} / 08
                 </span>
-                <h3>{card.title.text}</h3>
+                <h3 tabIndex={-1}>{card.title.text}</h3>
                 <p>{card.description!.text}</p>
                 <AgentDetail
                   agent={platformDepth.agents[i]}
@@ -357,22 +421,7 @@ export function AgentConstellation({ section }: { section: EssentialSection }) {
                     const index = platformDepth.agents.findIndex(
                       (agent) => '#' + agent.id === href,
                     );
-                    if (index < 0) return;
-                    state.setActive(index);
-                    requestAnimationFrame(() => {
-                      const detail = document.getElementById(
-                        platformDepth.agents[index].id,
-                      ) as HTMLDetailsElement | null;
-                      if (detail) {
-                        detail.open = true;
-                        detail.scrollIntoView({
-                          block: 'center',
-                          behavior: matchMedia('(prefers-reduced-motion: reduce)').matches
-                            ? 'instant'
-                            : 'smooth',
-                        });
-                      }
-                    });
+                    if (index >= 0) selectAgent(index, true);
                   }}
                 />
               </article>
@@ -517,6 +566,73 @@ export function StoryCover({ section }: { section: EssentialSection }) {
   );
 }
 
+const storyId = (i: number) => `story-${String(i + 1).padStart(2, '0')}`;
+
+function useStoryNavigation(count: number) {
+  const state = useChapters(count, true, '(max-width: 899px), (max-height: 699px)');
+  const { enhanced, setActive, mobile, root } = state;
+
+  useLayoutEffect(() => {
+    if (!enhanced) return;
+    let frame = 0;
+    const restore = () => {
+      const index = storyTopics.findIndex((_, i) => location.hash === '#' + storyId(i));
+      const entry = window.history.state?.firstpassStory;
+      const saved = entry?.id === storyId(index) ? entry : null;
+      if (index < 0) return;
+      setActive(index);
+      // Wait for the selected quote to replace the previous one before measuring the link.
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const panel = document.getElementById(storyId(index));
+        const link = panel?.querySelector<HTMLElement>('.story-platform-context');
+        if (saved && link) {
+          const header = document.querySelector('.site-header')?.getBoundingClientRect();
+          const top = Math.max(
+            (header?.bottom ?? 0) + 8,
+            Math.min(saved.top, innerHeight - link.offsetHeight - 8),
+          );
+          link.focus({ preventScroll: true });
+          window.scrollBy({
+            top: link.getBoundingClientRect().top - top,
+            behavior: 'instant',
+          });
+          window.history.replaceState({ ...window.history.state, firstpassStory: null }, '');
+        } else {
+          panel?.scrollIntoView({ block: 'start', behavior: 'instant' });
+        }
+      });
+    };
+    // The browser can restore a cached document without remounting React.
+    const onPageShow = (event: PageTransitionEvent) => {
+      if (event.persisted) restore();
+    };
+    restore();
+    window.addEventListener('pageshow', onPageShow);
+    window.addEventListener('popstate', restore);
+    window.addEventListener('hashchange', restore);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('pageshow', onPageShow);
+      window.removeEventListener('popstate', restore);
+      window.removeEventListener('hashchange', restore);
+    };
+  }, [enhanced, setActive]);
+
+  // On rotation, keep the focused control visible when the stacked layout changes height.
+  useLayoutEffect(() => {
+    const focused = document.activeElement;
+    if (!enhanced || !focused || !root.current?.contains(focused)) return;
+    const panel =
+      focused.closest('.story-frame') ??
+      root.current.querySelector('.story-frame[data-active="true"]');
+    if (!mobile) panel?.scrollIntoView({ block: 'center', behavior: 'instant' });
+    focused.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+  }, [enhanced, mobile, root]);
+
+  return state;
+}
+
 export function StorySequence({
   section,
   reportUrl,
@@ -525,12 +641,12 @@ export function StorySequence({
   reportUrl?: string | null;
 }) {
   const quotes = section.quotes!;
-  const state = useChapters(quotes.length, true);
+  const state = useStoryNavigation(quotes.length);
   const prefix = useId();
   return (
     <section id={section.id} className="exp-section story-sequence">
       <div
-        className={`essential-shell story-layout ${state.enhanced ? 'is-enhanced' : ''}`}
+        className={`essential-shell story-layout ${state.enhanced ? 'is-enhanced' : ''} ${state.mobile ? 'is-compact' : ''}`}
         ref={state.root}
         data-active={state.active}
       >
@@ -548,20 +664,30 @@ export function StorySequence({
             />
           </div>
           <ChapterTabs
-            labels={quotes.map((_, i) => `0${i + 1}`)}
+            labels={storyTopics.map(({ topic }, i) => (
+              <span key={topic}>
+                0{i + 1} <span>{topic}</span>
+              </span>
+            ))}
             active={state.active}
             onSelect={(i) => {
               state.setActive(i);
+              // Keep a reload or Back on the selected quote without adding a
+              // history entry for each arrow key press.
+              window.history.replaceState(
+                { ...window.history.state, firstpassStory: null },
+                '',
+                '#' + storyId(i),
+              );
               if (!state.mobile)
-                document.getElementById(`${prefix}-panel-${i}`)?.scrollIntoView({
-                  behavior: matchMedia('(prefers-reduced-motion: reduce)').matches
-                    ? 'instant'
-                    : 'smooth',
+                document.getElementById(storyId(i))?.scrollIntoView({
+                  behavior: 'instant',
                   block: 'center',
                 });
             }}
             name="Client stories"
             prefix={prefix}
+            panelId={storyId}
           />
           {reportUrl && (
             <a
@@ -570,7 +696,7 @@ export function StorySequence({
               target="_blank"
               rel="noopener noreferrer"
             >
-              KLAS Research<span aria-hidden="true">↗</span>
+              KLAS report (form required)<span aria-hidden="true">↗</span>
             </a>
           )}
         </aside>
@@ -581,7 +707,7 @@ export function StorySequence({
               key={i}
               data-chapter-step=""
               data-active={state.active === i}
-              id={`${prefix}-panel-${i}`}
+              id={storyId(i)}
               role={state.mobile ? 'tabpanel' : undefined}
               aria-labelledby={state.mobile ? `${prefix}-tab-${i}` : undefined}
             >
@@ -614,6 +740,20 @@ export function StorySequence({
               <a
                 className="depth-source-link story-platform-context"
                 href={storyTopics[i].href}
+                tabIndex={state.enhanced && state.active !== i ? -1 : undefined}
+                onClick={(event) => {
+                  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                  // Store this visit on its own history entry, including Next's router state.
+                  const firstpassStory = {
+                    id: storyId(i),
+                    top: event.currentTarget.getBoundingClientRect().top,
+                  };
+                  window.history.replaceState(
+                    { ...window.history.state, firstpassStory },
+                    '',
+                    '#' + storyId(i),
+                  );
+                }}
               >
                 Explore {storyTopics[i].label.toLowerCase()}
                 <span aria-hidden="true"> →</span>
@@ -630,14 +770,15 @@ export function StorySequence({
           </div>
           <div>
             <span className="essential-kicker">KLAS Research</span>
-            <h3>Read the published report</h3>
+            <h3>Get the KLAS Research report</h3>
+            <p>Vectramind requires a contact form before you can download the report.</p>
             <a
               className="essential-text-link"
               href={reportUrl}
               target="_blank"
               rel="noopener noreferrer"
             >
-              View report<span aria-hidden="true">↗</span>
+              Open KLAS report form<span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>

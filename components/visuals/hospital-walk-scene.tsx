@@ -139,7 +139,7 @@ export default function HospitalWalkScene({
       gl.domElement.removeEventListener('webglcontextlost', lost);
     };
   }, [gl, invalidate, onFailure]);
-  useFrame((_, delta) => {
+  useFrame(({ size }, delta) => {
     if (first.current) {
       const root = gl.domElement.closest('.hero-section') as HTMLElement;
       target.current = Number(root.dataset.walkProgress || 0);
@@ -161,7 +161,12 @@ export default function HospitalWalkScene({
     let t = THREE.MathUtils.clamp((p - a.p) / (b.p - a.p), 0, 1);
     t = t * t * (3 - 2 * t);
     camera.position.set(...a.at).lerp(new THREE.Vector3(...b.at), t);
-    camera.lookAt(new THREE.Vector3(...a.look).lerp(new THREE.Vector3(...b.look), t));
+    const look = new THREE.Vector3(...a.look).lerp(new THREE.Vector3(...b.look), t);
+    // Pan toward the reception sign only while a tall, narrow camera crops the desk.
+    // Ease back onto the original path before the turn into Consultation.
+    const portrait = 1 - THREE.MathUtils.smoothstep(size.width / size.height, 0.46, 0.78);
+    look.x -= 1.85 * portrait * (1 - THREE.MathUtils.smoothstep(p, 0, 0.23));
+    camera.lookAt(look);
     const host = gl.domElement.closest('.hospital-model') as HTMLElement;
     host.dataset.cameraZ = camera.position.z.toFixed(3);
     host.dataset.cameraX = camera.position.x.toFixed(3);

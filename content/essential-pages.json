@@ -1148,13 +1148,13 @@
   {
     "path": "/security",
     "kind": "publication",
-    "title": "Fits into the systems you already run.",
-    "description": "firstpass ai integrates seamlessly into existing healthcare ecosystems.",
+    "title": "Enterprise security",
+    "description": "Role-based access controls",
     "eyebrow": "Security",
     "source": "beta-home",
     "sourceUrl": "https://firstpass.ai/beta/#top",
-    "titleIndex": 169,
-    "descriptionIndex": 170,
+    "titleIndex": 174,
+    "descriptionIndex": 176,
     "image": "signal",
     "sections": [
       {
@@ -1180,105 +1180,9 @@
             "tag": "LI"
           },
           {
-            "text": "Enterprise security",
-            "source": "beta-home",
-            "index": 174,
-            "tag": "LI"
-          },
-          {
             "text": "Compliance frameworks",
             "source": "beta-home",
             "index": 175,
-            "tag": "LI"
-          },
-          {
-            "text": "Role-based access controls",
-            "source": "beta-home",
-            "index": 176,
-            "tag": "LI"
-          }
-        ]
-      },
-      {
-        "id": "connections",
-        "heading": {
-          "text": "Open & connected",
-          "source": "beta-home",
-          "index": 177,
-          "tag": "H3"
-        },
-        "description": null,
-        "blocks": [
-          {
-            "text": "EHR integration",
-            "source": "beta-home",
-            "index": 178,
-            "tag": "LI"
-          },
-          {
-            "text": "Practice management integration",
-            "source": "beta-home",
-            "index": 179,
-            "tag": "LI"
-          },
-          {
-            "text": "Communication channels",
-            "source": "beta-home",
-            "index": 180,
-            "tag": "LI"
-          },
-          {
-            "text": "Payment platforms",
-            "source": "beta-home",
-            "index": 181,
-            "tag": "LI"
-          },
-          {
-            "text": "Third-party applications",
-            "source": "beta-home",
-            "index": 182,
-            "tag": "LI"
-          }
-        ]
-      },
-      {
-        "id": "intelligence",
-        "heading": {
-          "text": "AI native",
-          "source": "beta-home",
-          "index": 183,
-          "tag": "H3"
-        },
-        "description": null,
-        "blocks": [
-          {
-            "text": "Intelligent automation",
-            "source": "beta-home",
-            "index": 184,
-            "tag": "LI"
-          },
-          {
-            "text": "Workflow orchestration",
-            "source": "beta-home",
-            "index": 185,
-            "tag": "LI"
-          },
-          {
-            "text": "Conversational AI",
-            "source": "beta-home",
-            "index": 186,
-            "tag": "LI"
-          },
-          {
-            "text": "Agent-based operations",
-            "source": "beta-home",
-            "index": 187,
-            "tag": "LI"
-          },
-          {
-            "text": "Continuous optimization",
-            "source": "beta-home",
-            "index": 188,
             "tag": "LI"
           }
         ]

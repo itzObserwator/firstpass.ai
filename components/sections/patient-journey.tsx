@@ -71,10 +71,11 @@ export function PatientJourney({
       const media = gsap.matchMedia();
       media.add('(min-width: 801px) and (prefers-reduced-motion: no-preference)', () => {
         const timeline = gsap.timeline({
-          onUpdate: () =>
+          onUpdate: () => {
             root.current?.dispatchEvent(
               new Event('journey-surface-update', { bubbles: true }),
-            ),
+            );
+          },
           scrollTrigger: {
             trigger: root.current!.querySelector('.journey-grid'),
             start: 'top 88%',

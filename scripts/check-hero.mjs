@@ -216,6 +216,44 @@ try {
       })
       .toBeLessThan(-18);
   }
+  for (const [width, height] of [
+    [320, 568],
+    [360, 640],
+    [360, 800],
+    [375, 667],
+    [375, 812],
+    [390, 844],
+    [393, 852],
+    [412, 915],
+    [414, 896],
+    [430, 932],
+    [390, 800],
+    [390, 801],
+  ]) {
+    await mobile.setViewportSize({ width, height });
+    await mobile.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+    await expect(mobileHero).toHaveAttribute('data-stop', 'reception');
+    for (const tab of await tabs.getByRole('tab').all())
+      await expect(tab).toBeInViewport({ ratio: 1 });
+    await tabs.getByRole('tab', { name: /Consultation/ }).click();
+    await expect
+      .poll(async () =>
+        Math.abs(Number(await mobileHero.getAttribute('data-walk-progress')) - 0.51),
+      )
+      .toBeLessThan(0.01);
+    await mobile.setViewportSize({ width: height, height: width });
+    await expect
+      .poll(() =>
+        mobileHero.evaluate((el) => el.querySelector('.hospital-stage').offsetHeight),
+      )
+      .toBe(width);
+    for (const tab of await tabs.getByRole('tab').all())
+      await expect(tab).toBeInViewport({ ratio: 1 });
+    await expect(tabs.getByRole('tab', { name: /Consultation/ })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+  }
   await touch.close();
   const reducedTouch = await browser.newContext({
     viewport: { width: 390, height: 844 },

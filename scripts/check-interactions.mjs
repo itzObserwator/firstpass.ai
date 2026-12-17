@@ -1,7 +1,7 @@
 import { chromium, expect } from '@playwright/test';
 import assert from 'node:assert/strict';
 
-const base = process.env.PREVIEW_URL || 'http://127.0.0.1:3001';
+const base = process.env.PREVIEW_URL || 'http://127.0.0.1:3000';
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const errors = [];
 try {
@@ -44,10 +44,46 @@ try {
   });
   mobile.on('pageerror', (error) => errors.push(error.message));
   await mobile.goto(base + '/demo', { waitUntil: 'networkidle' });
+  const toggle = mobile.locator('.mobile-menu');
+  const panel = mobile.getByRole('navigation', { name: 'Main navigation' });
+  const links = panel.getByRole('link');
+  const name = mobile.getByLabel('Full name');
+  const bounds = await toggle.boundingBox();
+  assert.ok(bounds.width >= 44 && bounds.height >= 44, 'Menu is a 44px touch target');
   await mobile.getByRole('button', { name: 'Open navigation' }).tap();
-  await expect(mobile.getByRole('navigation', { name: 'Main navigation' })).toBeVisible();
+  await expect(panel).toBeVisible();
   await mobile.getByRole('button', { name: 'Close navigation' }).tap();
-  await mobile.getByLabel('Full Name').tap();
+  await expect(panel).toBeHidden();
+  await mobile.evaluate(() => window.scrollTo({ top: 311, behavior: 'instant' }));
+  await toggle.press('Enter');
+  await expect(links.first()).toBeFocused();
+  await mobile.keyboard.press('Tab');
+  await expect(links.nth(1)).toBeFocused();
+  await expect(panel).toHaveCSS('opacity', '1');
+  await mobile.keyboard.press('Escape');
+  await expect(panel).toBeHidden();
+  await expect(toggle).toBeFocused();
+  await toggle.press('Enter');
+  await expect(links.first()).toBeFocused();
+  await mobile.keyboard.press('Shift+Tab');
+  await expect(toggle).toBeFocused();
+  const count = await links.count();
+  for (let i = 0; i < count; i++) {
+    await mobile.keyboard.press('Tab');
+    await expect(links.nth(i)).toBeFocused();
+  }
+  await mobile.keyboard.press('Tab');
+  await expect(panel).toBeHidden();
+  await expect(name).toBeFocused();
+  await expect(name).toBeInViewport({ ratio: 1 });
+  await expect
+    .poll(async () => (await name.boundingBox()).y)
+    .toBeGreaterThanOrEqual((await mobile.locator('.site-header').boundingBox()).height);
+  await toggle.tap();
+  await expect(panel).toBeVisible();
+  await mobile.touchscreen.tap(12, 560);
+  await expect(panel).toBeHidden();
+  await name.tap();
   await expect(mobile.locator('.demo-field').first().locator('label')).toHaveCSS(
     'color',
     'rgb(81, 69, 237)',
@@ -65,7 +101,7 @@ try {
       body: '{"success":true}',
     });
   });
-  await mobile.getByRole('button', { name: 'Request Demo', exact: true }).tap();
+  await mobile.getByRole('button', { name: 'Request a demo', exact: true }).tap();
   await expect(mobile.getByRole('button', { name: 'Sending' })).toBeDisabled();
   await expect(mobile.locator('.demo-submit-spinner')).toHaveCSS(
     'animation-name',
