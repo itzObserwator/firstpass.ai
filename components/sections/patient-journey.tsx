@@ -179,7 +179,12 @@ export function PatientJourney({
     { scope: root, dependencies: [activeStage], revertOnUpdate: true },
   );
   return (
-    <section className="section journey-section journey-reference" id="journey" ref={root}>
+    <section
+      className="section journey-section journey-reference"
+      id="journey"
+      tabIndex={-1}
+      ref={root}
+    >
       <div className="section-shell">
         <SectionHeading
           label={journey.label}

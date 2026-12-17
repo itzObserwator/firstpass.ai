@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { Lightformer } from '@react-three/drei/core/Lightformer';
 import { HospitalEnvironment } from './hospital-environment';
@@ -68,6 +68,20 @@ export default function HospitalWalkScene({
   onFailure: () => void;
 }) {
   const { camera, scene, invalidate, gl } = useThree();
+  // The model and lights are static. Only the visitor's camera moves. This
+  // effect mounts after the GLB resolves and runs again when a resize changes
+  // the lighting preset. Other resizes keep the same light-space shadow maps.
+  useLayoutEffect(() => {
+    const shadows = gl.shadowMap;
+    const previous = shadows.autoUpdate;
+    shadows.autoUpdate = false;
+    shadows.needsUpdate = true;
+    invalidate();
+    return () => {
+      shadows.autoUpdate = previous;
+      shadows.needsUpdate = true;
+    };
+  }, [gl, compact, invalidate]);
   useEffect(() => {
     let cancelled = false;
     // Compile while the still image is visible. Parallel shader compilation avoids
@@ -121,6 +135,8 @@ export default function HospitalWalkScene({
   const target = useRef(0),
     current = useRef(0),
     first = useRef(true);
+  const end = useMemo(() => new THREE.Vector3(), []);
+  const look = useMemo(() => new THREE.Vector3(), []);
   useEffect(() => {
     const root = gl.domElement.closest('.hero-section') as HTMLElement;
     const update = () => {
@@ -160,8 +176,8 @@ export default function HospitalWalkScene({
       b = poses[i + 1];
     let t = THREE.MathUtils.clamp((p - a.p) / (b.p - a.p), 0, 1);
     t = t * t * (3 - 2 * t);
-    camera.position.set(...a.at).lerp(new THREE.Vector3(...b.at), t);
-    const look = new THREE.Vector3(...a.look).lerp(new THREE.Vector3(...b.look), t);
+    camera.position.set(...a.at).lerp(end.set(...b.at), t);
+    look.set(...a.look).lerp(end.set(...b.look), t);
     // Pan toward the reception sign only while a tall, narrow camera crops the desk.
     // Ease back onto the original path before the turn into Consultation.
     const portrait = 1 - THREE.MathUtils.smoothstep(size.width / size.height, 0.46, 0.78);

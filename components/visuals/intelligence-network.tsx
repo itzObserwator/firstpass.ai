@@ -77,17 +77,18 @@ export default function IntelligenceNetwork() {
         scope.dataset.renderProgress = timeline.progress().toFixed(3);
       });
       const seek = gsap.quickTo(timeline, 'progress', { duration: 0.45, ease: 'power2.out' });
+      let previousProgress = -1;
       const syncEntrance = () => {
         const progress = gsap.utils.clamp(
           0,
           1,
           (innerHeight * 0.65 - scope.getBoundingClientRect().top) / (innerHeight * 0.43),
         );
+        if (progress === previousProgress) return;
+        previousProgress = progress;
         scope.dataset.entryProgress = progress.toFixed(3);
         seek(progress);
       };
-      window.addEventListener('scroll', syncEntrance, { passive: true });
-      window.addEventListener('resize', syncEntrance);
       syncEntrance();
       // Project the entire plane, not just its outline. Nodes, depth markers,
       // labels, and every connecting edge share the same moving coordinates.
@@ -156,18 +157,15 @@ export default function IntelligenceNetwork() {
         );
         scope.dataset.motionTime = time.toFixed(2);
       };
-      let visible = false;
       let elapsed = 0;
-      let last = performance.now();
+      let last = 0;
       const tick = () => {
         const now = performance.now();
         const dt = Math.min((now - last) / 1000, 0.05);
         last = now;
-        if (!visible) return;
         elapsed += dt;
         renderPlane(elapsed);
       };
-      gsap.ticker.add(tick);
       const rotation = gsap.to('.intelligence-core-symbol', {
         rotation: 360,
         svgOrigin: '530 210',
@@ -176,14 +174,28 @@ export default function IntelligenceNetwork() {
         repeat: -1,
         paused: true,
       });
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          visible = entry.isIntersecting;
-          rotation.paused(!visible);
-          syncEntrance();
-        },
-        { threshold: 0.05 },
-      );
+      const stopTracking = () => {
+        window.removeEventListener('scroll', syncEntrance);
+        window.removeEventListener('resize', syncEntrance);
+        gsap.ticker.remove(tick);
+      };
+      // Only measure the diagram while it is in view. Sync at both edges so
+      // a jump or reverse scroll still restores the right entrance pose.
+      let disposed = false;
+      const observer = new IntersectionObserver((entries) => {
+        if (disposed) return;
+        const entry = entries[entries.length - 1];
+        syncEntrance();
+        rotation.paused(!entry.isIntersecting);
+        if (entry.isIntersecting) {
+          last = performance.now();
+          window.addEventListener('scroll', syncEntrance, { passive: true });
+          window.addEventListener('resize', syncEntrance);
+          gsap.ticker.add(tick);
+        } else {
+          stopTracking();
+        }
+      });
       observer.observe(scope);
       const move = (event: PointerEvent) => {
         if (event.pointerType === 'touch') return;
@@ -207,10 +219,9 @@ export default function IntelligenceNetwork() {
       scope.addEventListener('pointermove', move);
       scope.addEventListener('pointerleave', leave);
       return () => {
-        window.removeEventListener('scroll', syncEntrance);
-        window.removeEventListener('resize', syncEntrance);
+        disposed = true;
         observer.disconnect();
-        gsap.ticker.remove(tick);
+        stopTracking();
         renderPlane(0);
         scope.removeEventListener('pointermove', move);
         scope.removeEventListener('pointerleave', leave);

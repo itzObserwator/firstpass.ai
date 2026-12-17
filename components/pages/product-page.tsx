@@ -5,6 +5,7 @@ import {
   PlatformIntroduction,
   PlatformArchitecture,
   PlatformConnectivity,
+  PlatformSections,
 } from './platform-depth';
 import { StoriesContext } from './stories-context';
 import {
@@ -314,6 +315,7 @@ export function ProductPage({ page: definition }: { page: PageDefinition }) {
       <ExperienceMotion enabled={visual}>
         <main
           id="main"
+          tabIndex={-1}
           className={`essential-page ${policy ? 'essential-publication' : ''} ${visual ? 'experience-page' : ''}`}
           data-page-kind={page.kind}
         >
@@ -342,8 +344,11 @@ export function ProductPage({ page: definition }: { page: PageDefinition }) {
                     Request a demo
                     <Icon name="plus" size={13} />
                   </a>
-                  <a className="essential-text-link" href={`#${page.sections[0].id}`}>
-                    Explore
+                  <a
+                    className="essential-text-link"
+                    href={platform ? '#platform-sections' : `#${page.sections[0].id}`}
+                  >
+                    {platform ? 'Explore the platform' : 'Read the stories'}
                     <Icon name="down" size={14} />
                   </a>
                 </div>
@@ -365,6 +370,7 @@ export function ProductPage({ page: definition }: { page: PageDefinition }) {
               )}
             </HeroShell>
           </section>
+          {platform && <PlatformSections />}
           {security && <PublishedSafeguards />}
           {platform && <PlatformIntroduction />}
           {stories && <StoriesContext />}

@@ -16,7 +16,7 @@ export default function LandingPage() {
       </a>
       <div id="top" />
       <SiteHeader />
-      <main id="main" className="home-page">
+      <main id="main" tabIndex={-1} className="home-page">
         <Hero />
         <JourneyExperience />
         <aside className="client-story-link" aria-label="Client feedback">

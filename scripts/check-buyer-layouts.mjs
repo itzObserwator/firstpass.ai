@@ -76,6 +76,11 @@ try {
         const intro = document.querySelector('.hospital-intro');
         if (intro) {
           const top = document.querySelector('h1').getBoundingClientRect();
+          if (
+            top.height >
+            parseFloat(getComputedStyle(document.querySelector('h1')).lineHeight) * 2 + 1
+          )
+            failures.push('hero title exceeds two lines');
           const copy = intro.getBoundingClientRect();
           const caption = document.querySelector('.hospital-caption').getBoundingClientRect();
           if (innerHeight > 370 && !copy.height) failures.push('missing hospital summary');
@@ -83,6 +88,9 @@ try {
             failures.push('overlapping hero text');
           for (const tab of document.querySelectorAll('.hospital-stops button')) {
             const r = tab.getBoundingClientRect();
+            const label = tab.querySelector('.hospital-stop-name').getBoundingClientRect();
+            if (label.left < r.left || label.right > r.right)
+              failures.push(tab.textContent.trim() + ' outside room control');
             if (r.bottom > innerHeight + 1 || r.height < 44)
               failures.push([tab.textContent.trim(), r.top, r.bottom, r.height].join(' '));
           }

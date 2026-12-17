@@ -30,6 +30,15 @@ export function Reveal({
       cleanup();
       const textMode = mobileText && mobile.matches && Boolean(node.closest('.home-page'));
       if (mobileOnly && !textMode) return;
+      // The opening title is painted on the server. Never replay a hidden
+      // first frame over text that a visitor may already be reading.
+      if (textMode && node.querySelector('h1')) {
+        node.dataset.textReveal = 'ready';
+        cleanup = () => {
+          delete node.dataset.textReveal;
+        };
+        return;
+      }
       const targets = textMode
         ? [...node.querySelectorAll<HTMLElement>('h1, h2, h3, p')]
         : [node];

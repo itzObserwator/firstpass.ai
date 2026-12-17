@@ -10,6 +10,8 @@ const checks = {
     ['.pillar-copy p', 16],
     ['.ecosystem-description', 16],
     ['.ecosystem-caption', 16],
+    ['.comparison-reference-description', 16],
+    ['.pillar-metric-action', 14],
     ['.contact-reference-grid p', 16],
     ['.hospital-stop-name', 14],
   ],
@@ -134,6 +136,23 @@ try {
         contrast(rgb, [231, 233, 239]) >= 4.5,
         `${path}: primary text contrast on the light-grey palette`,
       );
+      if (path === '/') {
+        const [ink, backdrop] = await page
+          .locator('.comparison-reference-description')
+          .evaluate((el) =>
+            [
+              getComputedStyle(el).color,
+              getComputedStyle(el.closest('#why')).backgroundColor,
+            ].map((value) =>
+              value
+                .match(/[\d.]+/g)
+                .slice(0, 3)
+                .map(Number),
+            ),
+          );
+        assert.ok(contrast(ink, backdrop) >= 4.5, 'Comparison introduction contrast');
+        await expect(page.locator('.ecosystem-description')).toBeVisible();
+      }
       if (path === '/' && width === 390) {
         // Reduced motion uses a plain visible container instead of waiting for a fade.
         await expect(page.locator('.architecture-heading')).toHaveCSS('opacity', '1');

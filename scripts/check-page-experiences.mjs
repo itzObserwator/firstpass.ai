@@ -20,7 +20,7 @@ async function expectDestination(target) {
       target.evaluate((el) => {
         const { top, bottom } = el.getBoundingClientRect();
         return (
-          top >= document.querySelector('.site-header').getBoundingClientRect().bottom &&
+          top >= document.querySelector('.site-header').getBoundingClientRect().bottom + 8 &&
           bottom <= innerHeight
         );
       }),

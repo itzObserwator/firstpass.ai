@@ -143,9 +143,14 @@ export function ClosingExperience() {
           0.8,
         );
       scope.dataset.revealState = 'waiting';
+      // A keyboard user may reach the links long before the timed CTA reveal.
+      const showFocusedActions = () => {
+        started = true;
+        timeline.progress(1).pause();
+      };
       const sync = () => {
         const box = scope.getBoundingClientRect();
-        if (box.top > innerHeight * 0.96) {
+        if (box.top > innerHeight * 0.96 && !scope.contains(document.activeElement)) {
           started = false;
           timeline.pause(0);
           scope.dataset.revealState = 'waiting';
@@ -157,6 +162,8 @@ export function ClosingExperience() {
       };
       const observer = new IntersectionObserver(sync, { threshold: [0, 0.1, 0.3, 0.6] });
       observer.observe(scope);
+      scope.addEventListener('focusin', showFocusedActions);
+      if (scope.contains(document.activeElement)) showFocusedActions();
       window.addEventListener('scroll', sync, { passive: true });
       const resize = () => {
         timeline.invalidate();
@@ -167,6 +174,8 @@ export function ClosingExperience() {
       sync();
       return () => {
         observer.disconnect();
+        scope.removeEventListener('focusin', showFocusedActions);
+        delete scope.dataset.revealState;
         window.removeEventListener('scroll', sync);
         window.removeEventListener('resize', resize);
       };

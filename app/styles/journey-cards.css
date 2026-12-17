@@ -15,7 +15,7 @@
   flex-direction: column;
   border-color: #ffffff52;
   color: #fff;
-  background: linear-gradient(150deg, #4f6885db, #34517dbd 70%, #42618ac9);
+  background: linear-gradient(150deg, #375577ed, #2d4776db 70%, #354d78e0);
   box-shadow:
     inset 0 1px 0 #ffffff40,
     0 22px 50px #2433571a;
@@ -23,10 +23,10 @@
   -webkit-backdrop-filter: blur(24px);
 }
 .journey-reference .journey-metric-card-1 {
-  background: linear-gradient(155deg, #6f64a387, #211e3be8 58%, #10121bf5);
+  background: linear-gradient(155deg, #4c4583dc, #211e3be8 58%, #10121bf5);
 }
 .journey-reference .journey-metric-card-2 {
-  background: linear-gradient(150deg, #67596ee8, #7b7184c7 65%, #665d72d4);
+  background: linear-gradient(150deg, #5b4a68f0, #594c6de6 65%, #403952e8);
 }
 .journey-reference .journey-metric-card .glass-card-heading {
   color: #fff;

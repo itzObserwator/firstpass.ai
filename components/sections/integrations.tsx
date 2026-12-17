@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useEffect } from 'react';
+import { useRef, useEffect, useState } from 'react';
 import { gsap } from 'gsap';
 import { trust, site } from '@/content/firstpass';
 import { useMotionPreference } from '@/hooks/use-motion-preference';
@@ -16,9 +16,13 @@ const orbitItems = [
 export function Integrations() {
   const root = useRef<HTMLElement>(null);
   const reduced = useMotionPreference();
+  const [showNames, setShowNames] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const animated = mounted && !reduced && !showNames;
   useEffect(() => {
     const section = root.current;
-    if (!section) return;
+    if (!section || !animated) return;
     const arc = section.querySelector<HTMLElement>('.ecosystem-arc')!;
     const items = [...section.querySelectorAll<HTMLElement>('.ecosystem-orbit-item')];
     const eyebrow = section.querySelector<HTMLElement>('.ecosystem-eyebrow')!;
@@ -52,6 +56,7 @@ export function Integrations() {
           0.65,
         );
       const seek = gsap.quickTo(entrance, 'progress', { duration: 0.75, ease: 'power2.out' });
+      let previousStep = -1;
       const position = () => {
         const mobile = window.matchMedia('(max-width: 760px)').matches;
         const cycle = 3.2,
@@ -63,17 +68,20 @@ export function Integrations() {
           ((elapsed % cycle) - (cycle - travel)) / travel,
         );
         const step = turn + gsap.parseEase('power3.inOut')(fraction);
-        const spacing = mobile ? width * 0.08 : width * 0.082;
-        const capsuleWidth = mobile ? Math.min(228, window.innerWidth - 56) : 364;
-        const capsuleHeight = mobile ? 76 : 110;
-        const expansion = mobile ? capsuleWidth / 2 - 12 : 182;
+        // Do not rewrite every badge for the 2.65s hold between advances.
+        if (step === previousStep || !width) return;
+        previousStep = step;
+        const spacing = mobile ? Math.max(62, width * 0.08) : Math.max(84, width * 0.082);
+        const capsuleWidth = mobile ? Math.min(228, window.innerWidth - 150) : 364;
+        const capsuleHeight = mobile ? 68 : 110;
+        const expansion = mobile ? capsuleWidth / 2 - 20 : 158;
         items.forEach((item, index) => {
           const slot = ((index - 4 - step + items.length * 100 + 4.5) % items.length) - 4.5;
           const distance = Math.abs(slot);
           const active = distance < 1 ? Math.pow(Math.cos((distance * Math.PI) / 2), 2) : 0;
           const x = slot * spacing + Math.sign(slot) * expansion * (1 - active);
           const y = capsuleHeight / 2 + Math.pow(x / (width * 0.5), 2) * (mobile ? 115 : 154);
-          const diameter = (mobile ? 54 : 88) - Math.min(4, distance) * (mobile ? 4 : 9);
+          const diameter = mobile ? 56 : 84 - Math.min(4, distance) * 3;
           const opacity = gsap.utils.clamp(0, 1, (4.5 - distance) / 0.45);
           item.style.transform = `translate3d(${x}px,${y}px,0) translate(-50%,-50%)`;
           item.style.width = `${diameter + (capsuleWidth - diameter) * active}px`;
@@ -98,34 +106,50 @@ export function Integrations() {
         if (Math.abs(progress - previousProgress) > 0.001) {
           previousProgress = progress;
           section.dataset.entryProgress = progress.toFixed(3);
-          reduced ? entrance.progress(1) : seek(progress);
+          seek(progress);
         }
       };
       const resize = new ResizeObserver(() => {
         width = arc.clientWidth;
+        previousStep = -1;
         position();
         syncEntrance();
       });
       resize.observe(arc);
       const observer = new IntersectionObserver(([entry]) => {
         visible = entry.isIntersecting;
+        if (visible) {
+          last = performance.now();
+          gsap.ticker.add(tick);
+          window.addEventListener('scroll', syncEntrance, { passive: true });
+        } else {
+          gsap.ticker.remove(tick);
+          window.removeEventListener('scroll', syncEntrance);
+        }
         syncEntrance();
       });
       observer.observe(section);
+      const pointer = window.matchMedia('(hover: hover) and (pointer: fine)');
       const tick = () => {
         const now = performance.now(),
           dt = Math.min((now - last) / 1000, 0.05);
         last = now;
-        if (visible && !reduced && !section.matches(':focus-within')) {
+        if (visible && !(pointer.matches && arc.matches(':hover'))) {
           elapsed += dt;
           position();
         }
       };
-      window.addEventListener('scroll', syncEntrance, { passive: true });
-      gsap.ticker.add(tick);
+      // When returning from the list, keep the explanation and controls visible.
+      const revealOnFocus = () => {
+        seek.tween.pause();
+        entrance.progress(1);
+      };
+      section.addEventListener('focusin', revealOnFocus);
       position();
       syncEntrance();
+      if (section.matches(':focus-within')) revealOnFocus();
       return () => {
+        section.removeEventListener('focusin', revealOnFocus);
         resize.disconnect();
         observer.disconnect();
         gsap.ticker.remove(tick);
@@ -133,12 +157,13 @@ export function Integrations() {
       };
     }, section);
     return () => ctx.revert();
-  }, [reduced]);
+  }, [animated]);
 
   return (
     <section
       className="section ecosystem-section"
       id="integrations"
+      data-view={animated ? 'orbit' : 'names'}
       ref={root}
       aria-labelledby="ecosystem-title"
     >
@@ -200,6 +225,24 @@ export function Integrations() {
             })}
           </ul>
         </div>
+        {mounted && !reduced && (
+          <button
+            type="button"
+            className="ecosystem-view"
+            onClick={() => setShowNames((current) => !current)}
+          >
+            <svg
+              viewBox="0 0 16 16"
+              width="16"
+              height="16"
+              aria-hidden="true"
+              fill="currentColor"
+            >
+              <path d={showNames ? 'M4 2L14 8 4 14Z' : 'M3 2h3v12H3zM10 2h3v12h-3z'} />
+            </svg>
+            {showNames ? 'Play animation' : 'Pause and show names'}
+          </button>
+        )}
         <div className="ecosystem-copy">
           <p className="ecosystem-caption">{trust.integrationsLabel}</p>
           <p className="ecosystem-description">
@@ -209,7 +252,7 @@ export function Integrations() {
         </div>
         <a className="integration-contact-link" href="/platform#integration-directory">
           View the integration directory
-          <span aria-hidden="true"> ↗</span>
+          <span aria-hidden="true">→</span>
         </a>
       </div>
     </section>

@@ -72,6 +72,8 @@ try {
   const topic = page.getByLabel('Demo topic');
   const name = page.getByLabel('Full name');
   const email = page.getByLabel('Work email');
+  await expect(page.getByRole('heading', { name: 'Your details' })).toBeVisible();
+  await expect(page.getByRole('group', { name: 'Your details' })).toBeVisible();
   await expect(page.getByRole('form').getByRole('textbox')).toHaveCount(2);
   await expect(page.getByLabel('Company name')).toBeHidden();
   await expect(topic).toBeHidden();
@@ -157,8 +159,11 @@ try {
   await size.selectOption({ label: '2,000–9,999' });
   await topic.selectOption({ label: 'Analytics & Visibility' });
   await page.getByLabel('Additional Context').fill('Keep details on failure');
-  await optional.click();
+  await optional.press('Space');
   await expect(page.getByLabel('Additional context')).toBeHidden();
+  await expect(optional).toContainText('4 fields included');
+  await page.keyboard.press('Tab');
+  await expect(submit).toBeFocused();
   await submit.click();
   await expect(page.getByRole('button', { name: 'Sending' })).toBeDisabled();
   await expect.poll(() => typeof pending).toBe('function');
@@ -167,8 +172,11 @@ try {
   pending();
   await expect(page.getByRole('form').getByRole('alert')).toContainText('could not be sent');
   await expect(page.getByRole('form').getByRole('alert')).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(submit).toBeFocused();
   await expect(page.getByLabel('Full Name')).toHaveValue('Test User');
   await optional.click();
+  await expect(optional.locator('.demo-details-count')).toBeHidden();
   await expect(size).toHaveValue('2,000 – 10,000');
   await expect(topic).toHaveValue('Analytics & Dashboards');
   await expect(page.getByLabel('Additional Context')).toHaveValue('Keep details on failure');
@@ -176,6 +184,7 @@ try {
   await submit.click();
   await expect(page.getByRole('status')).toContainText('Request received.');
   await expect(page.getByRole('status')).toBeFocused();
+  await expect(page.getByRole('status')).toHaveAccessibleName('Request received.');
   await page.setViewportSize({ width: 320, height: 640 });
   for (const [slug, interest] of Object.entries(topics)) {
     const href = demoTopicHref(slug);
@@ -195,6 +204,11 @@ try {
     const focus = page.getByLabel('Demo focus');
     await expect(focus).toBeVisible();
     await expect(focus).toHaveValue(note);
+    await page.evaluate(() => document.fonts.ready);
+    assert.ok(
+      await focus.evaluate((el) => el.scrollHeight <= el.clientHeight + 1),
+      `The full ${slug} note should fit at 320px without scrolling inside the field`,
+    );
     await expect(focus).toHaveAccessibleDescription('Please leave out patient information.');
     await expect(topic).toHaveValue('');
     await expect(page.locator('form [required]')).toHaveCount(2);
@@ -258,6 +272,20 @@ try {
     await page.setViewportSize({ width, height });
     await page.goto(base + '/demo', { waitUntil: 'networkidle' });
     await page.evaluate(() => document.fonts.ready);
+    const privacy = page.locator('.demo-form-privacy a');
+    assert.equal(
+      await privacy.evaluate((link) => link.getClientRects().length),
+      1,
+      `The Privacy Policy link should stay together at ${width}px`,
+    );
+    if (width === 320) {
+      await checkInvalid(name, 'Enter your full name.');
+      await name.fill('Test User');
+      await checkInvalid(email, 'Enter a work email like name@example.com.');
+      await email.fill('test@example.com');
+      await expect(page.getByRole('form').getByRole('alert')).toHaveCount(0);
+      await page.goto(base + '/demo', { waitUntil: 'networkidle' });
+    }
     if (width === 390) await expect(submit).toBeInViewport({ ratio: 1 });
     if (width <= 800) {
       const menu = await page.locator('.mobile-menu').boundingBox();

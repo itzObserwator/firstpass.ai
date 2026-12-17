@@ -130,6 +130,11 @@ export function ContactFooter({ children }: { children?: ReactNode }) {
       };
       scope.dataset.revealState = 'waiting';
       let playing = false;
+      // Only settle the links and text. The decorative wave keeps its own timing.
+      const showFocusedContent = () => {
+        playing = true;
+        timeline.progress(1).pause();
+      };
       const sync = () => {
         syncWaves();
         const rect = scope.getBoundingClientRect();
@@ -137,7 +142,11 @@ export function ContactFooter({ children }: { children?: ReactNode }) {
           playing = true;
           scope.dataset.revealState = 'revealing';
           timeline.play();
-        } else if (playing && rect.top > innerHeight) {
+        } else if (
+          playing &&
+          rect.top > innerHeight &&
+          !scope.contains(document.activeElement)
+        ) {
           playing = false;
           timeline.pause(0);
           scope.dataset.revealState = 'waiting';
@@ -148,6 +157,8 @@ export function ContactFooter({ children }: { children?: ReactNode }) {
       observer.observe(landscape);
       const resize = new ResizeObserver(sync);
       resize.observe(scope);
+      scope.addEventListener('focusin', showFocusedContent);
+      if (scope.contains(document.activeElement)) showFocusedContent();
       terrain.addEventListener('load', sync);
       window.addEventListener('resize', sync);
       window.addEventListener('scroll', sync, { passive: true });
@@ -155,6 +166,10 @@ export function ContactFooter({ children }: { children?: ReactNode }) {
       return () => {
         observer.disconnect();
         resize.disconnect();
+        scope.removeEventListener('focusin', showFocusedContent);
+        delete scope.dataset.revealState;
+        delete landscape.dataset.revealState;
+        delete landscape.dataset.revealProgress;
         terrain.removeEventListener('load', sync);
         window.removeEventListener('resize', sync);
         window.removeEventListener('scroll', sync);

@@ -9,7 +9,7 @@ export function BrandFooter({ copyright = site.footer }: { copyright?: string })
           <img src="/images/firstpass-logo.svg" alt="firstpass ai" width="150" height="34" />
           <span>ai</span>
         </a>
-        <nav aria-label="Footer">
+        <nav id="footer-navigation" aria-label="Footer" tabIndex={-1}>
           {footerNavigation.map(([label, href]) => (
             <a href={href} key={label}>
               {label}

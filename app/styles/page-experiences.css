@@ -46,10 +46,36 @@
 .experience-page .essential-hero-actions {
   margin-top: 25px;
 }
+.experience-page .platform-sections {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--exp-line);
+}
+.platform-sections a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border-radius: 8px;
+  font-size: var(--reading-small);
+  font-weight: 550;
+  line-height: 1.4;
+  color: #49388e;
+  text-decoration: underline;
+  text-decoration-color: #c4bde2;
+  text-underline-offset: 5px;
+}
+.platform-sections a:is(:focus-visible, :hover) {
+  background-color: var(--brand-blue-soft);
+  color: var(--brand-blue-hover);
+  text-decoration-color: currentColor;
+}
 .exp-section {
   padding: 90px 0;
   position: relative;
-  scroll-margin-top: 100px;
+  scroll-margin-top: 16px;
 }
 .exp-heading {
   max-width: 850px;
@@ -136,7 +162,7 @@
   margin-bottom: -28px;
 }
 .cover-phase-2 {
-  background: linear-gradient(150deg, #67596ef2, #7b7184de 65%, #665d72f0);
+  background: linear-gradient(150deg, #67596ef2, #665a70f2 65%, #584e63f0);
 }
 .cover-phase-heading {
   display: flex;
@@ -279,7 +305,7 @@
   border-radius: 10px;
   background: #f9f9fc;
   border: 1px solid #eeedf3;
-  color: #a6a1b3;
+  color: var(--reading-secondary);
   transition:
     color 0.4s,
     background 0.4s,
@@ -366,7 +392,7 @@
   font-weight: 400;
   line-height: 1.1;
   letter-spacing: -0.057em;
-  color: #9a96a7;
+  color: #767080;
   margin: 20px 0;
 }
 .capability-step[data-active='true'] h3 {
@@ -397,6 +423,7 @@
   background: #e9e5ff;
   border-color: #d3caff;
   color: #6151ac;
+  box-shadow: inset 0 -2px #7161c4;
 }
 .exp-tabs button:focus-visible {
   outline: 2px solid #5145ff;
@@ -483,8 +510,9 @@
 }
 .journey-context summary {
   padding: 22px 0;
-  color: #777282;
-  font-size: 14px;
+  color: var(--reading-secondary);
+  font-size: 16px;
+  letter-spacing: -0.015em;
 }
 /* Agent library: quiet ruled selectors beside the open connected-system visual. */
 .exp-agent-section {
@@ -598,6 +626,12 @@
 .agent-panel .exp-index {
   display: block;
   margin-bottom: 25px;
+}
+/* Fragment links focus these controls directly. Leave space for the
+   keyboard ring and fractional-pixel rounding below the sticky header. */
+.agent-panel.essential-card h3,
+.depth-directory > summary {
+  scroll-margin-top: 20px;
 }
 .agent-panel.essential-card h3 {
   font-size: 30px;
@@ -864,7 +898,7 @@
   border: 1px solid #fff9;
   border-radius: 18px;
   box-shadow: 0 18px 45px #22283f08;
-  scroll-margin-top: 120px;
+  scroll-margin-top: 24px;
 }
 .story-frame::before {
   content: '';
@@ -986,13 +1020,13 @@
   .capability-layout {
     gap: 45px;
   }
-  .signal-node {
-    width: 118px;
-    padding: 11px 8px;
+  .capability-visual .signal-node {
+    width: 146px;
+    padding: 9px 7px;
     gap: 6px;
   }
-  .signal-node > span {
-    font-size: 9px;
+  .capability-visual .signal-node > span {
+    font-size: 13px;
   }
   .story-layout {
     gap: 45px;
@@ -1018,6 +1052,9 @@
   }
 }
 @media (max-width: 800px) {
+  .experience-page .platform-sections {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
   .experience-page[data-page-kind='platform'] .essential-hero {
     padding-top: 104px;
     text-align: left;
@@ -1122,7 +1159,7 @@
     border-radius: 16px;
     padding: 12px 8px;
     display: grid;
-    grid-template-rows: 52px 24px repeat(3, auto);
+    grid-template-rows: auto 24px repeat(3, 1fr);
   }
   .cover-phase-heading {
     gap: 6px;
@@ -1131,6 +1168,7 @@
     flex-wrap: wrap;
     min-height: 0;
     align-content: start;
+    justify-content: center;
   }
   .cover-phase-heading > svg {
     width: 18px;
@@ -1150,6 +1188,7 @@
     padding: 6px 0;
     min-height: 0;
     align-items: center;
+    justify-content: center;
   }
   .cover-phase-feature > span {
     min-width: 0;
@@ -1276,9 +1315,6 @@
   .journey-context {
     margin-top: 28px;
   }
-  .journey-context summary {
-    font-size: 13px;
-  }
   .agent-constellation {
     display: flex;
     flex-direction: column;
@@ -1340,51 +1376,56 @@
   .experience-page .essential-topic-label {
     font-size: 9px;
   }
+  /* Give the roles their own row so they never paint over the logo. */
   .story-cover {
-    height: 330px;
-    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 10px;
+    max-width: 410px;
+    margin: 32px auto 0;
+    padding-bottom: 30px;
+    height: auto;
   }
   .story-cover-sign {
-    top: 14px;
-    width: 150px;
-    height: 205px;
-    margin-left: -75px;
+    position: static;
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 170px;
+    height: auto;
+    padding: 20px;
+    margin: 0;
     border-radius: 20px;
   }
   .story-cover-sign > span {
-    font-size: 125px;
-    height: 86px;
+    font-size: 100px;
+    height: 58px;
   }
   .story-cover-sign > img {
     width: 105px;
   }
   .story-cover-sign > small {
-    font-size: 8px;
-    margin-top: 16px;
+    margin-top: 10px;
   }
-  .story-cover-role {
-    padding: 12px;
-    font-size: 10px;
-    gap: 7px;
-    width: 135px;
-    border-radius: 10px;
+  .story-cover .story-cover-role {
+    position: static;
+    flex-direction: column;
+    padding: 14px 8px;
+    gap: 6px;
+    width: auto;
+    text-align: center;
+    line-height: 1.4;
+    font-weight: 550;
+    border-radius: 14px;
   }
   .story-cover-role > svg {
-    width: 16px;
-    height: 16px;
+    width: 20px;
+    height: 20px;
+    color: #7161a5;
   }
   .story-cover-role small {
-    font-size: 8px;
-    line-height: 1.5;
-    margin-top: 5px;
-  }
-  .role-left {
-    top: 135px;
-    right: calc(50% + 9px);
-  }
-  .role-right {
-    top: 215px;
-    left: calc(50% - 5px);
+    font-weight: 450;
+    margin-top: 4px;
+    text-wrap: balance;
   }
   .story-cover-signals {
     display: none;
@@ -1567,6 +1608,17 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
+}
+.experience-page .stories-evidence-grid > article {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.experience-page .stories-evidence-grid > article p {
+  flex: 1;
+}
+/* Opening a long workflow should not stretch its shorter neighbour. */
+.experience-page .depth-module-grid {
   align-items: start;
 }
 .experience-page .depth-audience-grid > article,
@@ -1580,7 +1632,7 @@
     inset 0 1px 0 #fff,
     0 12px 32px #33274b04;
   min-width: 0;
-  scroll-margin-top: 100px;
+  scroll-margin-top: 16px;
 }
 .experience-page .depth-audience-grid h3,
 .experience-page .depth-module > h3,
@@ -1621,15 +1673,41 @@
 .experience-page .depth-disclosure {
   border-top: 1px solid #e1ddec;
   margin-top: 24px;
-  scroll-margin-top: 100px;
+  scroll-margin-top: 16px;
 }
 .experience-page .depth-disclosure > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   min-height: 48px;
   padding: 14px 0;
   color: #49388e;
   font-size: 16px;
+  font-weight: 500;
   line-height: 1.5;
+  list-style: none;
   cursor: pointer;
+}
+.experience-page .depth-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+.experience-page .depth-disclosure > summary::after {
+  content: '';
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin: 0 4px 4px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.experience-page .depth-disclosure[open] > summary::after {
+  transform: rotate(225deg);
+  margin-block: 4px 0;
+}
+.experience-page .depth-disclosure > summary:is(:hover, :focus-visible) {
+  color: var(--brand-blue-hover);
 }
 .experience-page .depth-disclosure-body {
   padding: 12px 0 8px;
@@ -1667,6 +1745,18 @@
   padding-left: 24px;
   display: grid;
   gap: 18px;
+  list-style: decimal;
+}
+.experience-page .depth-agent-workflow > li {
+  padding: 0 0 0 6px;
+  border: none;
+}
+.experience-page .depth-agent-workflow > li::marker {
+  font-weight: 550;
+  color: #49388e;
+}
+.experience-page .depth-agent-workflow > li::before {
+  content: none;
 }
 .experience-page .depth-agent-workflow p {
   margin: 4px 0 0;
@@ -1719,8 +1809,12 @@
 .experience-page .depth-list {
   display: grid;
   gap: 10px;
+  list-style-type: disc;
   padding-left: 20px;
   margin: 0;
+}
+.experience-page .depth-list li::marker {
+  color: #7161a5;
 }
 .experience-page .depth-channels,
 .experience-page .depth-terminology {
@@ -1837,7 +1931,9 @@
 .experience-page .depth-cell-label {
   display: none;
 }
-@media (max-width: 800px) {
+/* Keep the mobile fields through laptop widths. A 560px table fits the two-column
+   grid at 80px gutters + 20px gap + 2 × (560px table + 58px card inset). */
+@media (width < 1336px) {
   .experience-page .depth-workflow-table {
     display: block;
     min-width: 0;

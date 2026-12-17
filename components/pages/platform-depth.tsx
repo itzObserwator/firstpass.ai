@@ -42,6 +42,24 @@ export function PublishedFeatures({ features }: { features: PublishedFeature[] }
   );
 }
 
+export function PlatformSections() {
+  return (
+    <nav
+      className="essential-shell platform-sections"
+      aria-label="Platform sections"
+      id="platform-sections"
+      tabIndex={-1}
+    >
+      <a href="#capabilities">Capabilities</a>
+      <a href="#platform-architecture">Modules</a>
+      <a href="#agents">AI agents</a>
+      <a href="#integration-flow">Integrations</a>
+      <a href="#platform-security">Security</a>
+      <a href="#comparison">Comparison</a>
+    </nav>
+  );
+}
+
 export function PlatformIntroduction() {
   const { overview, audiences } = platformDepth;
   return (
@@ -119,38 +137,46 @@ export function PlatformArchitecture() {
                       aria-label="Automated journey workflow"
                       tabIndex={0}
                     >
-                      <table className="depth-workflow-table">
+                      <table className="depth-workflow-table" role="table">
                         <caption>Automated Journey Workflow</caption>
-                        <thead>
-                          <tr>
-                            <th scope="col">Trigger</th>
-                            <th scope="col">Action</th>
-                            <th scope="col">Channel</th>
-                            <th scope="col">Timing</th>
+                        <thead role="rowgroup">
+                          <tr role="row">
+                            <th scope="col" role="columnheader">
+                              Trigger
+                            </th>
+                            <th scope="col" role="columnheader">
+                              Action
+                            </th>
+                            <th scope="col" role="columnheader">
+                              Channel
+                            </th>
+                            <th scope="col" role="columnheader">
+                              Timing
+                            </th>
                           </tr>
                         </thead>
-                        <tbody>
+                        <tbody role="rowgroup">
                           {module.workflow.map((step) => (
-                            <tr key={step.trigger.text}>
-                              <th scope="row">
+                            <tr key={step.trigger.text} role="row">
+                              <th scope="row" role="rowheader">
                                 <span className="depth-cell-label" aria-hidden="true">
                                   Trigger
                                 </span>
                                 {step.trigger.text}
                               </th>
-                              <td>
+                              <td role="cell">
                                 <span className="depth-cell-label" aria-hidden="true">
                                   Action
                                 </span>
                                 {step.action.text}
                               </td>
-                              <td>
+                              <td role="cell">
                                 <span className="depth-cell-label" aria-hidden="true">
                                   Channel
                                 </span>
                                 {step.channel.text}
                               </td>
-                              <td>
+                              <td role="cell">
                                 <span className="depth-cell-label" aria-hidden="true">
                                   Timing
                                 </span>
@@ -177,6 +203,7 @@ export function PlatformArchitecture() {
                   <div className="depth-actions">
                     <a
                       className="depth-demo-link"
+                      aria-label={`Request a demo of ${module.title.text}`}
                       href={moduleDemos.get(module.id) ?? '/demo'}
                     >
                       Request a demo <span aria-hidden="true">→</span>

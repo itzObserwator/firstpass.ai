@@ -133,6 +133,7 @@ function PillarMetric({
 
 export function PlatformReel() {
   const root = useRef<HTMLElement>(null);
+  const desktopSpacer = useRef<HTMLDivElement>(null);
   const [activePillar, setActivePillar] = useState('0');
   const stage = capabilityStages[pillars[Number(activePillar)].title];
   const seek = useRef<((index: number) => void) | null>(null);
@@ -143,6 +144,7 @@ export function PlatformReel() {
       mm.add({ mobile: mobileReel, desktop: desktopReel }, ({ conditions }) => {
         const mobile = !!conditions?.mobile;
         const section = root.current!;
+        const spacer = mobile ? undefined : desktopSpacer.current!;
         const scene = section.querySelector<HTMLElement>('.branch-scene')!;
         const panels = [...section.querySelectorAll<HTMLElement>('.pillar-slide')];
         const mode = mobile ? 'is-mobile-reel' : 'is-desktop-reel';
@@ -170,25 +172,23 @@ export function PlatformReel() {
         };
         timeline.eventCallback('onUpdate', syncSelection);
         syncSelection();
-        // ScrollTrigger temporarily detaches pinned elements during refresh.
-        // Reattach keyboard focus only when the browser dropped it to the body.
+        // Only the mobile scene uses a temporary spacer. Its tablist is
+        // outside the pin, but the scene's demo link may need focus restored.
         let focused: HTMLElement | null = null;
-        let restoringFocus = false;
         const rememberFocus = () => {
           const el = document.activeElement;
-          focused = el instanceof HTMLElement && section.contains(el) ? el : null;
+          focused = el instanceof HTMLElement && scene.contains(el) ? el : null;
         };
         const restoreFocus = () => {
           if (focused?.isConnected && document.activeElement === document.body) {
-            restoringFocus = true;
             focused.focus({ preventScroll: true });
-            restoringFocus = false;
           }
           focused = null;
         };
-        ScrollTrigger.addEventListener('refreshInit', rememberFocus);
-        ScrollTrigger.addEventListener('refresh', restoreFocus);
-        let focusFrame = 0;
+        if (mobile) {
+          ScrollTrigger.addEventListener('refreshInit', rememberFocus);
+          ScrollTrigger.addEventListener('refresh', restoreFocus);
+        }
         let measuredWidth = innerWidth;
         let measuredHeight = innerHeight;
         const trigger = ScrollTrigger.create({
@@ -199,6 +199,9 @@ export function PlatformReel() {
             ? () => `+=${Math.max(420, innerHeight * 0.7) * (panels.length - 1)}`
             : '+=2400',
           pin: true,
+          // A desktop refresh can run inside a tab's focus event after a
+          // resize. Reuse the parent so GSAP never removes the focused tab.
+          pinSpacer: spacer,
           animation: timeline,
           scrub: 0.7,
           anticipatePin: mobile ? 1 : 0,
@@ -212,20 +215,10 @@ export function PlatformReel() {
         // Jump to a fully revealed hold. Finish the scrub immediately so a
         // keyboard selection never races the preceding scroll animation.
         seek.current = (index) => {
-          if (restoringFocus) return;
           // A key press can arrive before the debounced resize refresh. Recompute
           // the pin position before jumping, especially at the last tab.
           if (measuredWidth !== innerWidth || measuredHeight !== innerHeight) {
             ScrollTrigger.refresh();
-            // Radix can select on pointer down, before the browser has moved
-            // focus. If the refresh interrupted that step, finish it after paint.
-            cancelAnimationFrame(focusFrame);
-            focusFrame = requestAnimationFrame(() => {
-              if (document.activeElement !== document.body || current !== index) return;
-              section
-                .querySelectorAll<HTMLButtonElement>('[role="tab"]')
-                [index]?.focus({ preventScroll: true });
-            });
           }
           const time = Math.min(index ? index + 0.45 : 0.635, timeline.duration());
           const progress = time / timeline.duration();
@@ -242,12 +235,14 @@ export function PlatformReel() {
           syncSelection();
         };
         return () => {
-          cancelAnimationFrame(focusFrame);
-          ScrollTrigger.removeEventListener('refreshInit', rememberFocus);
-          ScrollTrigger.removeEventListener('refresh', restoreFocus);
+          if (mobile) {
+            ScrollTrigger.removeEventListener('refreshInit', rememberFocus);
+            ScrollTrigger.removeEventListener('refresh', restoreFocus);
+          }
           seek.current = null;
           stopMeasuring?.();
           trigger.kill();
+          spacer?.classList.remove('pin-spacer', 'pin-spacer-pillar-reel');
           timeline.kill();
           section.classList.remove(mode);
           delete section.dataset.mobileReelIndex;
@@ -269,7 +264,7 @@ export function PlatformReel() {
     },
     { scope: root },
   );
-  return (
+  const reel = (
     <Tabs.Root
       value={activePillar}
       onValueChange={(value) => {
@@ -365,4 +360,5 @@ export function PlatformReel() {
       </section>
     </Tabs.Root>
   );
+  return <div ref={desktopSpacer}>{reel}</div>;
 }

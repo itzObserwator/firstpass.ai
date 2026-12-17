@@ -267,7 +267,7 @@
 /* Final reference scene, 35–37s: open contact columns, mossy waterline below. */
 .contact-reference {
   position: relative;
-  scroll-margin-top: 110px;
+  scroll-margin-top: 16px;
   isolation: isolate;
 }
 .contact-reference-rule {

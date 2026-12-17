@@ -95,3 +95,15 @@ Shared controls, disclosures and demo states now have finite feedback animations
 ## Requested mobile scroll chapter — 16 December 2026
 
 The user explicitly requested the desktop capability scroll sequence on mobile, replacing the separate capability pills/copy block with content inside the portrait-card scene. Normal-motion mobile therefore now uses one pinned, scroll-driven five-step chapter, with previous/next buttons for keyboard navigation. This is a deliberate exception to the earlier tab-only normal-motion layout and short normal-motion document goal. Reduced motion retains selectable compact panels; no-JavaScript content remains readable. The reduced-motion audit budgets still apply. See [mobile implementation and checks](mobile-home-design.md#mobile-scroll-reel--16-december-2026).
+
+## Typography and buyer journey review — 17 December 2026
+
+The homepage keeps the hospital walkthrough. **Explore workflows** jumps to the patient journey. The Platform page has six direct section links. The integration animation can be paused to read all eight names. Reduced motion and JavaScript-disabled pages display the names immediately. The comparison introduction uses 16px Inter. Its desktop text and background colours give a contrast ratio of 9.15 to 1, up from 3.01 to 1.
+
+To reproduce the local checks, build with `npm run build` and run `npm run preview:local`. Use Chrome and run the following in a second terminal.
+
+- `npm run test:buyer` covers the audit, 22 mobile screen sizes across seven routes and form states, touch gestures, keyboard selection, focus after resize, demo validation and simulated delivery.
+- `npm run test:detail` covers the five pages at 13 widths, Inter loading, overlap, section jumps, animation, motion preferences, static fallbacks and resource budgets. The two layout matrices share some screen sizes.
+- `npm run test:tab-rail` checks touch and keyboard access to horizontally scrolling capability tabs. `npm run test:pages` checks current and retired routes.
+
+Before launch, test the deployed preview on physical iOS and Android devices, check it with a screen reader and verify that an authorized test lead reaches the intended sales destination. The local tests mock submission. The preview remains excluded from indexing.

@@ -9,7 +9,7 @@ export default function NotFound() {
         Skip to content
       </a>
       <SiteHeader />
-      <main id="main" className="essential-page">
+      <main id="main" tabIndex={-1} className="essential-page">
         <section className="essential-hero">
           <div className="essential-shell">
             <span className="essential-kicker">404 · firstpass ai</span>

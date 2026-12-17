@@ -27,9 +27,12 @@ export function DemoRequestForm() {
   const [error, setError] = useState('');
   const [nameInvalid, setNameInvalid] = useState(false);
   const [emailInvalid, setEmailInvalid] = useState(false);
+  const [includedDetails, setIncludedDetails] = useState(0);
   const result = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (state === 'success' || state === 'error') result.current?.focus();
+    if (!result.current || (state !== 'success' && state !== 'error')) return;
+    result.current.focus({ preventScroll: true });
+    result.current.scrollIntoView({ block: 'nearest', behavior: 'instant' });
   }, [state]);
   const showInvalid = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -55,12 +58,14 @@ export function DemoRequestForm() {
     ) as DemoPayload;
     setState('sending');
     setError('');
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 20000);
     try {
       const response = await fetch('/api/request-demo', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
-        signal: AbortSignal.timeout(20000),
+        signal: controller.signal,
       });
       const data = await response.json();
       if (!response.ok || data.success !== true)
@@ -68,9 +73,13 @@ export function DemoRequestForm() {
       setState('success');
     } catch {
       setError(
-        'Your request could not be sent. Your details are still here—please try again.',
+        controller.signal.aborted
+          ? 'The connection timed out. We couldn’t confirm delivery. Your details are still here.'
+          : 'Your request could not be sent. Your details are still here. Please try again.',
       );
       setState('error');
+    } finally {
+      window.clearTimeout(timeout);
     }
   };
   if (state === 'success')
@@ -80,11 +89,12 @@ export function DemoRequestForm() {
         ref={result}
         tabIndex={-1}
         role="status"
+        aria-labelledby="demo-confirmation"
       >
         <span className="demo-success-mark">
           <Icon name="check" size={28} />
         </span>
-        <h2>Request received.</h2>
+        <h2 id="demo-confirmation">Request received.</h2>
         <p>Your demo request has been sent.</p>
         <a className="button button-primary" href="/platform">
           Explore the Platform
@@ -105,14 +115,14 @@ export function DemoRequestForm() {
         aria-describedby="demo-message-hint"
         name="message"
         defaultValue={initialMessage ?? ''}
-        rows={initialMessage ? 2 : 4}
+        rows={initialMessage ? 3 : 4}
         maxLength={4000}
         placeholder="What would you like to see in the demo?"
       />
     </div>
   );
   const topicField = (
-    <div className="demo-field">
+    <div className="demo-field demo-select">
       <label htmlFor="demo-interest">Demo topic{initialInterest ? ' (optional)' : ''}</label>
       <select id="demo-interest" name="interest" defaultValue={initialInterest ?? ''}>
         <option value="">{initialInterest ? 'No preference' : 'Select a topic'}</option>
@@ -136,11 +146,10 @@ export function DemoRequestForm() {
       aria-busy={state === 'sending'}
     >
       <div className="demo-form-heading">
-        <h2 className="sr-only">{site.cta}</h2>
+        <h2 id="demo-details">Your details</h2>
         <p>Fields marked * are required.</p>
       </div>
-      <fieldset disabled={!ready || state === 'sending'}>
-        <legend className="sr-only">Your details</legend>
+      <fieldset aria-labelledby="demo-details" disabled={!ready || state === 'sending'}>
         <div className="demo-form-fields">
           <div className="demo-field">
             <label htmlFor="demo-name">
@@ -150,6 +159,8 @@ export function DemoRequestForm() {
               id="demo-name"
               name="firstName"
               autoComplete="name"
+              autoCapitalize="words"
+              enterKeyHint="next"
               required
               pattern={String.raw`.*\S.*`}
               maxLength={150}
@@ -174,6 +185,8 @@ export function DemoRequestForm() {
               name="email"
               type="email"
               autoComplete="email"
+              autoCapitalize="none"
+              spellCheck={false}
               required
               pattern={String.raw`[^\s@]+@[^\s@]+\.[^\s@]+`}
               maxLength={254}
@@ -192,10 +205,29 @@ export function DemoRequestForm() {
           {initialInterest && topicField}
           {initialMessage && messageField}
         </div>
-        <details className="demo-optional-fields">
+        <details
+          className="demo-optional-fields"
+          onToggle={({ currentTarget }) => {
+            // A collapsed disclosure still contributes its nonempty values to FormData.
+            if (currentTarget.open) return;
+            const fields = currentTarget.querySelectorAll<
+              HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
+            >('input, select, textarea');
+            setIncludedDetails(
+              Array.from(fields).filter((field) => field.value.trim()).length,
+            );
+          }}
+        >
           <summary>
-            Add details (optional)
-            <Icon name="down" size={18} />
+            <span>
+              Add details (optional)
+              {includedDetails > 0 && (
+                <span className="demo-details-count">
+                  {includedDetails} {includedDetails === 1 ? 'field' : 'fields'} included
+                </span>
+              )}
+            </span>
+            <Icon name="down" size={20} />
           </summary>
           <div className="demo-form-fields">
             <div className="demo-field">
@@ -216,7 +248,9 @@ export function DemoRequestForm() {
                 maxLength={200}
               />
             </div>
-            <div className={initialInterest ? 'demo-field demo-field-full' : 'demo-field'}>
+            <div
+              className={`demo-field demo-select${initialInterest ? ' demo-field-full' : ''}`}
+            >
               <label htmlFor="demo-size">Organization size (employees)</label>
               <select id="demo-size" name="orgSize" defaultValue="">
                 <option value="">Select size</option>
@@ -259,6 +293,7 @@ export function DemoRequestForm() {
           rel="noopener noreferrer"
         >
           Privacy Policy
+          <span className="sr-only"> (opens in a new tab)</span>
         </a>
         .
       </p>

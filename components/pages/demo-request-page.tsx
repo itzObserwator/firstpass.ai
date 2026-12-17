@@ -16,7 +16,7 @@ export function DemoRequestPage() {
         Skip to content
       </a>
       <SiteHeader />
-      <main id="main" className="essential-page demo-request-page">
+      <main id="main" tabIndex={-1} className="essential-page demo-request-page">
         <div className="essential-shell">
           <header className="demo-request-intro">
             <Reveal>

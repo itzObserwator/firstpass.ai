@@ -31,7 +31,7 @@ export function StoriesContext() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              View the published client feedback ↗
+              View the published client feedback <span aria-hidden="true">↗</span>
             </a>
           </article>
           <article data-exp-reveal="">

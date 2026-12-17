@@ -279,6 +279,31 @@ try {
     '/images/patient-opd.webp',
   );
   await reducedTouch.close();
+  const saver = await browser.newPage({
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+  });
+  const downloads = [];
+  saver.on('request', (request) => {
+    if (request.url().includes('/models/')) downloads.push(request.url());
+  });
+  await saver.addInitScript(() =>
+    Object.defineProperty(navigator, 'connection', { value: { saveData: true } }),
+  );
+  await saver.goto(origin, { waitUntil: 'networkidle' });
+  await saver.getByRole('tab', { name: 'Diagnostics' }).click();
+  await expect(saver.locator('.hospital-fallback')).toHaveAttribute(
+    'src',
+    '/images/patient-diagnostics.webp',
+  );
+  await expect(saver.locator('.hospital-hero canvas')).toHaveCount(0);
+  assert.deepEqual(
+    downloads,
+    [],
+    'An explicit data-saver preference skips hospital model downloads',
+  );
+  await saver.close();
   const noWebgl = await browser.newContext({
     viewport: { width: 390, height: 844 },
     hasTouch: true,

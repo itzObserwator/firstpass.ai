@@ -20,18 +20,21 @@ const stops = [
     title: '9:40 AM visit filled from the waitlist.',
     progress: 0.12,
     image: 'reception',
+    icon: 'calendar',
   },
   {
     name: 'Consultation',
     title: 'Medical history ready for review.',
     progress: 0.51,
     image: 'opd',
+    icon: 'file',
   },
   {
     name: 'Diagnostics',
     title: 'Imaging files uploaded.',
     progress: 0.94,
     image: 'diagnostics',
+    icon: 'activity',
   },
 ] as const;
 /** A patient-height reception → OPD → diagnostics walkthrough, followed directly by the existing journey section. */
@@ -63,7 +66,12 @@ export function Hero() {
   }, []);
   useEffect(() => {
     let supported = false;
-    if (!reduced && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const { connection } = navigator as Navigator & { connection?: { saveData?: boolean } };
+    if (
+      !connection?.saveData &&
+      !reduced &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
       try {
         const context = document.createElement('canvas').getContext('webgl2');
         supported = Boolean(context);
@@ -140,7 +148,7 @@ export function Hero() {
         <style>{`
           .hospital-hero.hero-section { height: clamp(320px, 100svh, 840px); min-height: 0; }
           .hospital-hero .hospital-stage { position: relative; height: 100%; }
-          .hospital-hero .hospital-stops, .hospital-hero .hospital-scroll { display: none; }
+          .hospital-hero .hospital-stops { display: none; }
         `}</style>
       </noscript>
       <div className="hospital-stage">
@@ -175,7 +183,10 @@ export function Hero() {
             aria-live="polite"
             aria-atomic="true"
           >
-            <h2>{current.title}</h2>
+            <h2 key={current.image}>
+              <Icon name={current.icon} size={20} />
+              {current.title}
+            </h2>
           </div>
           <div
             className="hospital-stops"
@@ -199,9 +210,9 @@ export function Hero() {
               </button>
             ))}
           </div>
-          <span className="hospital-scroll" aria-hidden="true">
-            Scroll to explore <Icon name="down" size={14} />
-          </span>
+          <a className="hospital-scroll" href="#journey">
+            Explore workflows <Icon name="down" size={16} />
+          </a>
         </div>
       </div>
     </section>

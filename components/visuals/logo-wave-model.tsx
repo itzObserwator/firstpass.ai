@@ -39,24 +39,35 @@ function Flow({ onReady, onFailure }: { onReady: () => void; onFailure: () => vo
   useEffect(() => {
     const host = gl.domElement.closest('.logo-wave') as HTMLElement;
     const section = host.closest('#capabilities')!;
-    const observer = new IntersectionObserver(([entry]) => {
-      visible.current = entry.isIntersecting && !document.hidden;
+    const leave = () => {
+      if (!active.current) return;
+      active.current = false;
+      host.dataset.hovered = 'false';
       if (visible.current) invalidate();
+    };
+    const updateVisibility = (inView: boolean) => {
+      visible.current = inView && !document.hidden;
+      if (visible.current) {
+        invalidate();
+      } else {
+        // Clear hover without rendering a fade on an offscreen canvas.
+        leave();
+        uniforms.uReveal.value = 0;
+        host.dataset.reveal = '0.000';
+      }
+    };
+    const observer = new IntersectionObserver((entries) => {
+      updateVisibility(entries[entries.length - 1].isIntersecting);
     });
     observer.observe(host);
     const visibility = () => {
       const box = host.getBoundingClientRect();
-      visible.current = !document.hidden && box.bottom > 0 && box.top < innerHeight;
-      if (visible.current) invalidate();
-    };
-    const leave = () => {
-      active.current = false;
-      host.dataset.hovered = 'false';
-      invalidate();
+      updateVisibility(box.bottom > 0 && box.top < innerHeight);
     };
     const plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0),
       point = new THREE.Vector3();
     const move = (event: Event) => {
+      if (!visible.current) return;
       const e = event as PointerEvent;
       if (
         (e.target as Element).closest(
@@ -151,7 +162,7 @@ function Flow({ onReady, onFailure }: { onReady: () => void; onFailure: () => vo
       first.current = false;
       onReady();
     }
-    if (visible.current || uniforms.uReveal.value > 0.001) invalidate();
+    if (visible.current) invalidate();
   });
   return (
     <mesh geometry={geometry} frustumCulled={false}>

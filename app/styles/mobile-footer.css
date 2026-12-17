@@ -1,3 +1,35 @@
+.site-footer nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+}
+.site-footer nav a:focus-visible {
+  outline-offset: 1px;
+  border-radius: 5px;
+}
+.contact-reference-column p,
+.site-footer > p {
+  text-wrap: pretty;
+}
+@media (min-width: 801px) {
+  .site-footer nav {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    row-gap: 4px;
+  }
+  .site-footer nav a {
+    white-space: nowrap;
+  }
+}
+/* Keep the labels intact in the narrow range above the tablet breakpoint. */
+@media (min-width: 801px) and (max-width: 980px) {
+  .site-footer nav {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    column-gap: 24px;
+  }
+}
 @media (max-width: 800px) {
   .contact-reference .contact-reference-grid {
     grid-template-columns: 1fr;

@@ -30,6 +30,11 @@
     gap: 2px;
   }
 }
+@media (max-width: 360px) {
+  .hospital-stops button:nth-child(2) {
+    flex: 1.12;
+  }
+}
 @media (max-width: 580px) {
   .hospital-fallback {
     object-position: 58% center;
@@ -41,16 +46,14 @@
     --hospital-heading-top: 88px;
   }
   .hospital-hero .hospital-stage .hospital-opening h1 {
-    font-size: clamp(26px, min(8svh, 9vw), 34px);
+    font-size: clamp(26px, min(8svh, 8.55vw), 34px);
     line-height: 1.1;
   }
   .hospital-bottom {
     padding-bottom: max(10px, env(safe-area-inset-bottom));
     gap: 8px;
   }
-  .hospital-scroll {
-    display: none;
-  }
+
   .hospital-hero .hospital-bottom .hospital-caption h2 {
     font-size: 16px;
   }

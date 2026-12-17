@@ -1,4 +1,4 @@
-/* Site-wide reading scale. Loaded last so compact component styles cannot shrink copy. */
+/* Shared reading scale. Component-specific responsive styles follow this sheet. */
 :root {
   --reading-body: 16px;
   --reading-small: 14px;
@@ -170,7 +170,7 @@ main dd {
 .architecture-heading h2 > span,
 .closing-line-first,
 .closing-reference-title .closing-line-first {
-  color: #737080;
+  color: #645e75;
 }
 .essential-hero h1,
 .experience-page .essential-hero h1,
@@ -219,6 +219,7 @@ main dd {
 .journey-reference .journey-metric-card .glass-card-heading {
   font-size: 16px;
   line-height: 1.4;
+  letter-spacing: -0.015em;
 }
 .journey-reference .journey-small-metric > span,
 .journey-reference .journey-preparation-step > span,
@@ -236,6 +237,7 @@ main dd {
 }
 .journey-reference .journey-small-metric strong {
   line-height: 1.2;
+  letter-spacing: -0.025em;
 }
 .journey-reference .journey-preparation-step {
   min-width: 0;
@@ -274,11 +276,14 @@ main dd {
 }
 .journey-experience .pillar-float-card .pillar-metric-label,
 .journey-experience .pillar-float-card .sample-label {
-  color: #475340;
+  color: #374531;
+  font-size: var(--reading-small);
 }
 .journey-experience .pillar-metric-action {
   color: white;
-  min-height: 40px;
+  min-height: 44px;
+  font-size: var(--reading-small);
+  font-weight: 550;
 }
 .journey-experience .branch-note {
   height: auto;

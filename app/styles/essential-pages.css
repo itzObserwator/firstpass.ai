@@ -29,7 +29,7 @@
   margin-bottom: 34px;
 }
 .essential-breadcrumb a {
-  min-height: 30px;
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
 }
@@ -67,8 +67,9 @@
 }
 .essential-hero-actions {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 22px;
+  gap: 8px 22px;
   align-items: center;
   margin-top: 28px;
 }
@@ -92,7 +93,7 @@
 .essential-section {
   padding: 72px 0;
   border-bottom: 1px solid #eeecf4;
-  scroll-margin-top: 100px;
+  scroll-margin-top: 16px;
 }
 .essential-section:nth-child(even) {
   background: linear-gradient(135deg, #fafaff, #f5f5fa);
@@ -381,6 +382,14 @@
   outline: 2px solid #5145ed;
   outline-offset: 5px;
 }
+/* Keep the ring inside the clipped edge of a closed disclosure. */
+.essential-page .essential-details > summary:focus-visible {
+  outline-offset: -2px;
+  border-radius: inherit;
+}
+.essential-publication .essential-card > p:last-child {
+  margin-bottom: 0;
+}
 @media (max-width: 800px) {
   .essential-shell {
     width: calc(100% - 48px);
@@ -506,6 +515,7 @@
   font-weight: 400;
   letter-spacing: -0.06em;
   line-height: 1.12;
+  text-wrap: balance;
 }
 .essential-footer-cta p {
   max-width: 620px;
@@ -513,6 +523,7 @@
   color: #81778f;
   font-size: 13px;
   line-height: 1.8;
+  text-wrap: pretty;
 }
 .essential-footer-actions {
   display: flex;

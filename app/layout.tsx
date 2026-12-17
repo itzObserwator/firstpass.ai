@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import '@fontsource-variable/inter';
+import localFont from 'next/font/local';
 import './globals.css';
 import './styles/hero.css';
 import './styles/hospital-walkthrough.css';
@@ -32,6 +32,16 @@ import './styles/page-text-reveals.css';
 import './styles/story-navigation.css';
 import './styles/comparison-layout.css';
 
+// Preload one self-hosted, variable Latin face and use a metric-adjusted
+// fallback while it loads. The package is pinned by package-lock.json.
+const Inter = localFont({
+  src: '../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2',
+  weight: '100 900',
+  display: 'swap',
+  variable: '--font-inter',
+  adjustFontFallback: 'Arial',
+});
+
 export const metadata: Metadata = {
   title: 'firstpass ai — The Patient Experience Operating System™',
   description:
@@ -41,7 +51,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" data-theme="light">
+    <html lang="en" data-theme="light" className={Inter.variable}>
       <body>
         <noscript>
           <style>{`

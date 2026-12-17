@@ -47,7 +47,7 @@
   flex-shrink: 0;
   border-radius: 13px;
   background: #eeebfa;
-  color: #8c7aaa;
+  color: #624f9d;
 }
 .connected-section .readiness-card-heading h3 {
   margin: 0;
@@ -87,7 +87,11 @@
   content: '+';
   font-size: 21px;
   font-weight: 400;
-  color: #9b89b8;
+  color: #63548e;
+}
+.readiness-details:not([open]) .when-open,
+.readiness-details[open] .when-closed {
+  display: none;
 }
 .readiness-details[open] > summary::after {
   content: '−';
@@ -152,7 +156,7 @@
   padding: clamp(20px, 3vw, 36px);
   border: 1px solid #e3dfed;
   border-radius: 20px;
-  background: #f6f5fc;
+  background: linear-gradient(105deg, #eeecff, #faf9ff 90%);
 }
 .client-story-link p {
   flex: 1 1 32rem;
@@ -161,8 +165,11 @@
   line-height: 1.5;
   text-wrap: pretty;
   color: #343047;
+  letter-spacing: -0.015em;
+  font-weight: 500;
 }
 .client-story-link a,
+.ecosystem-section .integration-contact-link,
 .connected-section .readiness-section > .integration-contact-link {
   display: inline-flex;
   align-items: center;
@@ -177,4 +184,26 @@
 }
 .connected-section .readiness-section > .integration-contact-link {
   margin-top: 16px;
+}
+
+.client-story-link a:focus-visible {
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.client-story-link a:hover {
+  color: var(--brand-blue);
+}
+.client-story-link a > span,
+.integration-contact-link > span {
+  flex: none;
+  text-decoration: none;
+}
+@media (min-width: 801px) and (max-width: 1120px) {
+  .connected-section .readiness-card-heading {
+    min-height: 3.2rem;
+  }
+  .connected-section .readiness-card-heading h3 {
+    font-size: 18px;
+    text-wrap: balance;
+  }
 }

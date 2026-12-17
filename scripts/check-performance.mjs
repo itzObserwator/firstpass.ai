@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { writeFile } from 'node:fs/promises';
 
 // Production resource/behavior budgets; timings are evidence, not flaky pass thresholds.
-const base = process.env.PREVIEW_URL || 'http://127.0.0.1:3001';
+const base = process.env.PREVIEW_URL || 'http://127.0.0.1:3000';
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const results = [];
 try {

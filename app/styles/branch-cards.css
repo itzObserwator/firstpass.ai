@@ -177,9 +177,15 @@
     padding-block: 48px;
   }
   .platform-reel:not(.is-desktop-reel) .pillar-surface-anchor,
-  .platform-reel:not(.is-desktop-reel) .branch-image,
   .platform-reel:not(.is-desktop-reel) .pillar-slide[data-state='inactive'] {
     display: none;
+  }
+  /* Keep a quiet static ribbon behind the cards when motion is off. */
+  .platform-reel:not(.is-desktop-reel) .branch-image {
+    top: 0;
+    height: 100%;
+    opacity: 0.18;
+    mask-image: linear-gradient(to right, transparent 15%, black 60%);
   }
   .platform-reel:not(.is-desktop-reel) .branch-scene,
   .platform-reel:not(.is-desktop-reel) .pillar-slides {

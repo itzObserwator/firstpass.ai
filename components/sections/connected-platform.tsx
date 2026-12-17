@@ -54,7 +54,11 @@ export function ConnectedPlatform() {
                   className="readiness-details"
                   onToggle={() => requestAnimationFrame(() => ScrollTrigger.refresh())}
                 >
-                  <summary aria-label={`${group.title} details`}>View details</summary>
+                  <summary>
+                    <span className="when-closed">View details</span>
+                    <span className="when-open">Hide details</span>
+                    <span className="sr-only"> for {group.title}</span>
+                  </summary>
                   <ul>
                     {group.items.slice(1).map((item) => (
                       <li key={item}>{item}</li>

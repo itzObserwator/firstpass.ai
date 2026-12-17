@@ -65,7 +65,7 @@ export function ScrollProvider({ children }: { children: ReactNode }) {
             duration: 1.15,
             smoothWheel: true,
             syncTouch: false,
-            anchors: { offset: -86 },
+            anchors: true,
             prevent: (node) => node.hasAttribute('data-lenis-prevent'),
           });
           lenis.on('scroll', ScrollTrigger.update);

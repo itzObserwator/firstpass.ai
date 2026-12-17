@@ -78,6 +78,14 @@ try {
   const centered = await incoming.boundingBox();
   assert.ok(Math.abs(centered.width - 364) < 1, 'The incoming badge becomes the full capsule');
   await page.screenshot({ path: '/tmp/firstpass-integrations-desktop.png' });
+  const toggle = root.getByRole('button', { name: 'Pause and show names' });
+  await toggle.click();
+  await expect(root).toHaveAttribute('data-view', 'names');
+  await expect(root.locator('.ecosystem-provider-name:visible')).toHaveText(
+    trust.integrations,
+  );
+  await root.getByRole('button', { name: 'Play animation' }).press('Enter');
+  await expect(root).toHaveAttribute('data-view', 'orbit');
   await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
   await page.waitForTimeout(600);
   assert.ok(
@@ -114,6 +122,9 @@ try {
     waitUntil: 'networkidle',
   });
   await expect(mobile.locator('.ecosystem-title-line').first()).toBeVisible();
+  await expect(mobile.locator('.ecosystem-provider-name:visible')).toHaveText(
+    trust.integrations,
+  );
   await mobile
     .locator('#integrations')
     .evaluate((el) =>
