@@ -308,7 +308,10 @@ export function AgentLibrary({ section }: { section: EssentialSection }) {
   // Restore the section fragment after the layout settles, unless the visitor
   // has already started to move around the page.
   useEffect(() => {
-    if (!enhanced || location.hash !== '#agents') return;
+    if (!enhanced) return;
+    const hash = location.hash;
+    const agent = platformDepth.agents.find((item) => '#' + item.id === hash);
+    if (hash !== '#agents' && !agent) return;
     const navigation = performance.getEntriesByType('navigation')[0] as
       PerformanceNavigationTiming | undefined;
     if (navigation?.type === 'back_forward') return;
@@ -319,10 +322,14 @@ export function AgentLibrary({ section }: { section: EssentialSection }) {
     const align = () => {
       if (controller.signal.aborted) return;
       requestAnimationFrame(() => {
-        if (!controller.signal.aborted && location.hash === '#agents')
-          state.root.current
-            ?.closest('section')
-            ?.scrollIntoView({ block: 'start', behavior: 'instant' });
+        if (!controller.signal.aborted && location.hash === hash) {
+          // On reload the browser can restore its previous scroll position
+          // after the first focus change, especially on a short phone.
+          const target = agent
+            ? document.getElementById(agent.id)?.closest('article')
+            : state.root.current?.closest('section');
+          target?.scrollIntoView({ block: 'start', behavior: 'instant' });
+        }
         cancel();
       });
     };

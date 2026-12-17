@@ -138,6 +138,22 @@ try {
       await expect(tabs.first()).toHaveAttribute('aria-selected', 'true');
     }
     if (mobile) {
+      await page.setViewportSize({ width: 320, height: 568 });
+      await tabs.nth(1).tap();
+      await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
+      await list.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      await page.reload({ waitUntil: 'networkidle' });
+      await expect(panel.locator('h3')).toHaveText(agents[1].title);
+      await expect(panel.locator('h3')).toBeInViewport({ ratio: 1 });
+      await expect(panel.locator('details')).toHaveAttribute('open', '');
+      const inset =
+        (await panel.boundingBox()).y -
+        (await page.locator('.site-header').boundingBox()).height;
+      assert.ok(
+        inset >= 8 && inset <= 32,
+        'Short-screen reload leaves the whole agent header visible',
+      );
+      await tabs.first().tap();
       await demo.tap();
       await expect(page).toHaveURL(base + '/demo?topic=agents&agent=agent-access');
       await expect(page.getByLabel('Demo topic')).toHaveValue('AI Agents');
