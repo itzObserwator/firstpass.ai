@@ -68,6 +68,40 @@ export function PlatformReel({
         const panels = [...section.querySelectorAll<HTMLElement>('.pillar-slide')];
         let current = -1;
         section.classList.add('is-mobile-reel');
+        // Centre the complete composition, reserving the same space for every
+        // chapter so longer labels cannot move the portrait during the reel.
+        let measuring = true;
+        const fitComposition = () => {
+          if (!measuring) return;
+          section.style.setProperty('--reel-upper-height', '0px');
+          section.style.setProperty('--reel-lower-height', '0px');
+          for (const [selector, property] of [
+            ['.pillar-float-card', '--reel-upper-height'],
+            ['.branch-note-bottom', '--reel-lower-height'],
+          ]) {
+            const height = Math.max(
+              ...panels.map((panel) =>
+                Math.ceil(
+                  parseFloat(
+                    getComputedStyle(panel.querySelector<HTMLElement>(selector)!).height,
+                  ),
+                ),
+              ),
+            );
+            section.style.setProperty(property, `${height}px`);
+          }
+        };
+        fitComposition();
+        const compositionSize = new ResizeObserver(fitComposition);
+        compositionSize.observe(scene);
+        // Mobile browsers can reflow text again when the scene becomes pinned.
+        // Observe intrinsic copy, rather than the reserved card boxes themselves.
+        section
+          .querySelectorAll(
+            '.pillar-float-card strong, .pillar-metric-label, .branch-note-bottom > p, .branch-notification-heading',
+          )
+          .forEach((node) => compositionSize.observe(node));
+        document.fonts.ready.then(fitComposition);
         const select = (index: number) => {
           if (index === current) return;
           current = index;
@@ -99,10 +133,14 @@ export function PlatformReel({
           onRefresh: syncSelection,
         });
         return () => {
+          measuring = false;
+          compositionSize.disconnect();
           trigger.kill();
           timeline.kill();
           section.classList.remove('is-mobile-reel');
           delete section.dataset.mobileReelIndex;
+          section.style.removeProperty('--reel-upper-height');
+          section.style.removeProperty('--reel-lower-height');
           panels.forEach((panel) => {
             panel.inert = false;
             panel.removeAttribute('aria-hidden');

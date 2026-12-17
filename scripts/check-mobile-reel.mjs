@@ -109,8 +109,8 @@ try {
       }
       const scene = await reel.locator('.branch-scene').boundingBox();
       assert.ok(
-        Math.abs(portrait.y + portrait.height / 2 - scene.y - scene.height / 2) < 1,
-        'The portrait is vertically centred in the section',
+        Math.abs((boxes.metric.y + boxes.note.bottom) / 2 - scene.y - scene.height / 2) < 1,
+        `The whole group is centred at ${width}x${height}, chapter ${index}: top gap ${boxes.metric.y - scene.y}, bottom gap ${scene.y + scene.height - boxes.note.bottom}`,
       );
       await expect(reel.locator('.branch-image')).toBeVisible();
       assert.ok(

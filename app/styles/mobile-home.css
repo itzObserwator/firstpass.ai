@@ -580,7 +580,13 @@
 @media (max-width: 800px) {
   .home-page .is-mobile-reel {
     --reel-visual-height: clamp(200px, calc(100svh - 480px), 330px);
-    --reel-portrait-top: calc((100svh - 84px - var(--reel-visual-height)) / 2);
+    --reel-portrait-top: calc(
+      (
+          100svh - 84px - var(--reel-visual-height) + var(--reel-upper-height, 0px) -
+            var(--reel-lower-height, 0px)
+        ) /
+        2
+    );
     padding-block: 28px 40px;
   }
   .home-page .is-mobile-reel > .capability-tab-rail {
@@ -710,6 +716,7 @@
     top: auto;
     left: auto;
     width: min(calc(100% - 24px), 300px);
+    min-height: var(--reel-upper-height, 0px);
     margin: 0 0 12px;
   }
   .home-page .is-mobile-reel .branch-note-bottom {
@@ -718,7 +725,9 @@
     top: auto;
     bottom: auto;
     justify-self: end;
+    align-self: start;
     width: min(calc(100% - 24px), 300px);
+    min-height: var(--reel-lower-height, 0px);
     margin: 12px 0 0;
   }
 }
