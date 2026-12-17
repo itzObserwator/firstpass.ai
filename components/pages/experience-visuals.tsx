@@ -1,20 +1,14 @@
 'use client';
 
-import {
-  useEffect,
-  useId,
-  useLayoutEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-  type ReactNode,
-} from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import gsap from 'gsap';
 import { Icon, agentIcons, type IconName } from '@/components/shared/icon';
 import type { EssentialCard, EssentialSection } from '@/content/essential-pages';
 import { TabRail } from '@/components/shared/tab-rail';
 import { platformDepth } from '@/content/platform-depth';
+import { agentExamples } from '@/content/agent-workflows';
+import { agentDemoHref } from '@/content/demo-form';
 import { AgentDetail } from './platform-depth';
 import { storyTopics } from './stories-context';
 gsap.registerPlugin(ScrollTrigger);
@@ -303,12 +297,41 @@ export function JourneySequence({ section }: { section: EssentialSection }) {
   );
 }
 
-export function AgentConstellation({ section }: { section: EssentialSection }) {
+export function AgentLibrary({ section }: { section: EssentialSection }) {
   const cards = section.cards!;
   const state = useChapters(cards.length);
   const { active, enhanced, setActive } = state;
   const [destination, setDestination] = useState('');
   const prefix = useId();
+
+  // On mobile the sections above collapse into tabs after hydration.
+  // Restore the section fragment after the layout settles, unless the visitor
+  // has already started to move around the page.
+  useEffect(() => {
+    if (!enhanced || location.hash !== '#agents') return;
+    const navigation = performance.getEntriesByType('navigation')[0] as
+      PerformanceNavigationTiming | undefined;
+    if (navigation?.type === 'back_forward') return;
+    const controller = new AbortController();
+    const cancel = () => controller.abort();
+    for (const event of ['pointerdown', 'touchstart', 'keydown', 'wheel'])
+      window.addEventListener(event, cancel, { passive: true, signal: controller.signal });
+    const align = () => {
+      if (controller.signal.aborted) return;
+      requestAnimationFrame(() => {
+        if (!controller.signal.aborted && location.hash === '#agents')
+          state.root.current
+            ?.closest('section')
+            ?.scrollIntoView({ block: 'start', behavior: 'instant' });
+        cancel();
+      });
+    };
+    void document.fonts.ready.then(() => {
+      if (document.readyState === 'complete') align();
+      else window.addEventListener('load', align, { once: true, signal: controller.signal });
+    });
+    return cancel;
+  }, [enhanced, state.root]);
 
   // Platform fragments can point into a hidden tab or a closed disclosure.
   useLayoutEffect(() => {
@@ -326,6 +349,26 @@ export function AgentConstellation({ section }: { section: EssentialSection }) {
 
   useLayoutEffect(() => {
     if (!destination) return;
+    // Back to the section restores the previous selection and keeps the
+    // choices visible. Only an individual agent link opens a disclosure.
+    if (destination === '#agents') {
+      const saved = window.history.state?.firstpassAgent;
+      const previous = platformDepth.agents.findIndex((agent) => '#' + agent.id === saved);
+      setActive(Math.max(0, previous));
+      if (previous < 0) {
+        setDestination('');
+        return;
+      }
+      const frame = requestAnimationFrame(() => {
+        const library = state.root.current;
+        library
+          ?.querySelector<HTMLElement>('[aria-selected="true"]')
+          ?.focus({ preventScroll: true });
+        library?.closest('section')?.scrollIntoView({ block: 'start', behavior: 'instant' });
+        setDestination('');
+      });
+      return () => cancelAnimationFrame(frame);
+    }
     const index = platformDepth.agents.findIndex((agent) => '#' + agent.id === destination);
     if (index < 0 && destination !== '#integration-directory') return;
     if (index >= 0 && active !== index) {
@@ -341,91 +384,177 @@ export function AgentConstellation({ section }: { section: EssentialSection }) {
         : detail.closest('article')?.querySelector('h3');
     const frame = requestAnimationFrame(() => {
       target?.focus({ preventScroll: true });
-      target?.scrollIntoView({ block: 'start', behavior: 'instant' });
+      const start = index < 0 ? target : detail.closest('article');
+      start?.scrollIntoView({ block: 'start', behavior: 'instant' });
       setDestination('');
     });
     return () => cancelAnimationFrame(frame);
-  }, [active, destination, setActive]);
+  }, [active, destination, setActive, state.root]);
 
-  const selectAgent = (index: number, reveal = false) => {
+  const selectAgent = (index: number, mode: 'tab' | 'arrow' | 'related' = 'tab') => {
     const hash = '#' + platformDepth.agents[index].id;
     if (hash !== location.hash) {
-      if (!location.hash) {
+      const previous = window.history.state;
+      if (!location.hash || location.hash === '#agents') {
         const firstpassAgent = '#' + platformDepth.agents[active].id;
-        window.history.replaceState({ ...window.history.state, firstpassAgent }, '');
+        window.history.replaceState({ ...previous, firstpassAgent }, '');
       }
-      window.history.pushState(null, '', hash);
+      // One Back step leaves a sequence of keyboard previews.
+      if (mode === 'arrow' && previous?.firstpassArrow)
+        window.history.replaceState({ firstpassArrow: true }, '', hash);
+      else window.history.pushState({ firstpassArrow: mode === 'arrow' }, '', hash);
+    }
+    // The desktop list stays pinned while a long workflow scrolls. Keep
+    // the new result in view when the buyer switches from that list.
+    const library = state.root.current;
+    if (library && mode !== 'related' && !state.mobile) {
+      const header = document.querySelector('.site-header');
+      if (library.getBoundingClientRect().top < (header?.getBoundingClientRect().bottom ?? 0))
+        library.scrollIntoView({ block: 'start', behavior: 'instant' });
     }
     setActive(index);
-    // Ordinary tab activation keeps keyboard focus on the tab.
-    setDestination(reveal ? hash : '');
+    setDestination(mode === 'related' ? hash : '');
   };
 
+  const tabId = (i: number) => `${prefix}-tab-${i}`;
+  const panelId = (i: number) => `${prefix}-panel-${i}`;
+  const heading = section.heading!.text;
+  const split = heading.indexOf(' across ');
   return (
-    <section className="exp-section exp-agent-section" id={section.id}>
+    <section
+      className="exp-section exp-agent-section"
+      id={section.id}
+      aria-labelledby={`${prefix}-title`}
+    >
       <div className="essential-shell">
         <div className="exp-heading" data-exp-reveal="">
-          <span className="essential-kicker">AI Agents</span>
-          <h2>{section.heading!.text}</h2>
+          <h2 id={`${prefix}-title`}>
+            {split < 0 ? (
+              heading
+            ) : (
+              <>
+                {heading.slice(0, split)} <span>{heading.slice(split + 1)}</span>
+              </>
+            )}
+          </h2>
         </div>
         <div
-          className={`agent-constellation ${state.enhanced ? 'is-enhanced' : ''}`}
+          className={`agent-library ${enhanced ? 'is-enhanced' : ''}`}
           ref={state.root}
-          data-exp-reveal=""
-          data-active={state.active}
+          data-active={active}
         >
-          <ChapterTabs
-            labels={cards.map((c) => c.title.text)}
-            active={state.active}
-            onSelect={selectAgent}
-            name="AI agent library"
-            prefix={prefix}
-          />
-          <div className="agent-orbit" aria-hidden="true">
-            <div className="agent-orbit-ring" />
-            <div className="agent-orbit-ring ring-two" />
-            <div className="agent-orbit-core">
-              <img src="/images/firstpass-mark.svg" width="50" height="50" alt="" />
-            </div>
-            {cards.map((_, i) => (
-              <div
-                key={i}
-                className={`agent-orbit-node ${state.active === i ? 'is-active' : ''}`}
-                style={{ '--angle': `${i * 45}deg` } as CSSProperties}
+          <div
+            className="agent-choices"
+            role="tablist"
+            aria-label="AI agent library"
+            aria-orientation={state.mobile ? 'horizontal' : 'vertical'}
+          >
+            {cards.map((card, i) => (
+              <button
+                key={card.title.text}
+                type="button"
+                role="tab"
+                id={tabId(i)}
+                aria-controls={panelId(i)}
+                aria-selected={active === i}
+                aria-label={card.title.text}
+                tabIndex={active === i ? 0 : -1}
+                onClick={() => selectAgent(i)}
+                onKeyDown={(event) => {
+                  if (event.altKey || event.ctrlKey || event.metaKey) return;
+                  const stride = state.mobile ? 2 : 1;
+                  let next: number;
+                  switch (event.key) {
+                    case 'ArrowDown':
+                      next = i + stride;
+                      break;
+                    case 'ArrowUp':
+                      next = i - stride;
+                      break;
+                    case 'ArrowRight':
+                      next = i + 1;
+                      break;
+                    case 'ArrowLeft':
+                      next = i - 1;
+                      break;
+                    case 'Home':
+                      next = 0;
+                      break;
+                    case 'End':
+                      next = cards.length - 1;
+                      break;
+                    default:
+                      return;
+                  }
+                  event.preventDefault();
+                  next = (next + cards.length) % cards.length;
+                  selectAgent(next, 'arrow');
+                  document.getElementById(tabId(next))?.focus();
+                }}
               >
-                <Icon name={agentIcons[i]} size={24} />
-              </div>
+                <Icon name={agentIcons[i]} size={21} />
+                <span className="agent-full-label">{card.title.text}</span>
+                <span className="agent-short-label">
+                  {agentExamples[platformDepth.agents[i].id].label}
+                </span>
+                <Icon name="down" className="agent-chevron" size={18} />
+              </button>
             ))}
           </div>
           <div className="agent-panels">
-            {cards.map((card, i) => (
-              <article
-                className="agent-panel essential-card"
-                key={i}
-                id={`${prefix}-panel-${i}`}
-                role={state.enhanced ? 'tabpanel' : undefined}
-                aria-labelledby={state.enhanced ? `${prefix}-tab-${i}` : undefined}
-                data-active={state.active === i}
-              >
-                <span className="agent-panel-icon">
-                  <Icon name={agentIcons[i]} size={32} />
-                </span>
-                <span className="exp-index" aria-hidden="true">
-                  0{i + 1} / 08
-                </span>
-                <h3 tabIndex={-1}>{card.title.text}</h3>
-                <p>{card.description!.text}</p>
-                <AgentDetail
-                  agent={platformDepth.agents[i]}
-                  onRelatedSelect={(href) => {
-                    const index = platformDepth.agents.findIndex(
-                      (agent) => '#' + agent.id === href,
-                    );
-                    if (index >= 0) selectAgent(index, true);
-                  }}
-                />
-              </article>
-            ))}
+            {cards.map((card, i) => {
+              const agent = platformDepth.agents[i];
+              const example = agentExamples[agent.id];
+              return (
+                <article
+                  className="agent-panel essential-card"
+                  key={agent.id}
+                  id={panelId(i)}
+                  role={enhanced ? 'tabpanel' : undefined}
+                  aria-labelledby={enhanced ? tabId(i) : undefined}
+                  data-active={active === i}
+                >
+                  <div className="agent-workflow-preview" data-immediate-text="">
+                    <div className="agent-stamp" aria-hidden="true">
+                      <Icon name={agentIcons[i]} size={36} />
+                    </div>
+                    <div className="agent-position" aria-hidden="true">
+                      AI agent{' '}
+                      <span>
+                        {String(i + 1).padStart(2, '0')} /{' '}
+                        {String(cards.length).padStart(2, '0')}
+                      </span>
+                    </div>
+                    <h3 tabIndex={-1}>{card.title.text}</h3>
+                    <p>{card.description!.text}</p>
+                    <div className="agent-example">
+                      <h4>{example.title}</h4>
+                      <ol>
+                        {example.steps.map((step, j) => (
+                          <li key={step}>
+                            <span aria-hidden="true">{j + 1}</span>
+                            {step}
+                          </li>
+                        ))}
+                      </ol>
+                    </div>
+                    <a className="agent-demo" href={agentDemoHref(agent.id)}>
+                      Request a demo<span className="sr-only"> of the {agent.title}</span>
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  </div>
+                  <AgentDetail
+                    agent={agent}
+                    onRelatedSelect={(href) => {
+                      const index = platformDepth.agents.findIndex(
+                        (agent) => '#' + agent.id === href,
+                      );
+                      if (index >= 0) selectAgent(index, 'related');
+                    }}
+                  />
+                </article>
+              );
+            })}
           </div>
         </div>
       </div>

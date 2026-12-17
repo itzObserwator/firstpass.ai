@@ -31,6 +31,7 @@ import './styles/mobile-platform.css';
 import './styles/page-text-reveals.css';
 import './styles/story-navigation.css';
 import './styles/comparison-layout.css';
+import './styles/agent-library.css';
 
 // Preload one self-hosted, variable Latin face and use a metric-adjusted
 // fallback while it loads. The package is pinned by package-lock.json.

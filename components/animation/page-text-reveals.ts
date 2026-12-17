@@ -61,6 +61,11 @@ export function createPageTextReveals(scope: HTMLElement) {
       node.querySelector(textSelector)
     )
       continue;
+    // A tab selection must show its result immediately, even on a slow device.
+    if (node.closest('[data-immediate-text]')) {
+      node.dataset.pageText = 'ready';
+      continue;
+    }
     entries.set(node, { state: 'waiting' });
     node.dataset.pageText = 'waiting';
     observer.observe(node);
@@ -108,6 +113,10 @@ export function createPageTextReveals(scope: HTMLElement) {
     mutations.disconnect();
     scope.removeEventListener('toggle', onToggle, true);
     scope.removeEventListener('focusin', onFocus);
+    for (const node of scope.querySelectorAll<HTMLElement>(
+      '[data-immediate-text] [data-page-text]',
+    ))
+      delete node.dataset.pageText;
     for (const [node, entry] of entries) {
       entry.animation?.cancel();
       delete node.dataset.pageText;

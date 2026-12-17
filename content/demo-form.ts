@@ -67,15 +67,37 @@ const workflowNotes = {
   feedback: 'Patient feedback and follow-up',
   recall: 'Patient recall and rebooking',
 } as const;
+// The service accepts one AI Agents topic. Keep the specific workflow in
+// the editable focus field, and never copy free text from a URL into a lead.
+const agentNotes = new Map([
+  ['agent-access', 'Patient Access Agent for scheduling and waitlists'],
+  ['agent-eligibility', 'Insurance & Eligibility Agent for benefits checks'],
+  ['agent-intake', 'Digital Intake Agent for registration and consent'],
+  ['agent-comms', 'Patient Communication Agent for visit reminders'],
+  ['agent-revenue', 'Revenue Agent for copays and payment plans'],
+  ['agent-experience', 'Experience Agent for patient survey follow-up'],
+  ['agent-reputation', 'Reputation Agent for review monitoring and responses'],
+  ['agent-growth', 'Growth Agent for recall and reactivation'],
+]);
 type DemoTopic = keyof typeof demoTopics | keyof typeof workflowNotes;
 
 export function demoTopicHref(topic: DemoTopic) {
   return `/demo?topic=${topic}`;
 }
 
+export function agentDemoHref(id: string) {
+  const href = demoTopicHref('agents');
+  return agentNotes.has(id) ? `${href}&agent=${id}` : href;
+}
+
 export function demoContextFromSearch(search: string) {
-  const topics = new URLSearchParams(search).getAll('topic');
+  const params = new URLSearchParams(search);
+  const topics = params.getAll('topic');
   const slug = topics.length === 1 ? topics[0] : '';
+  const agents = params.getAll('agent');
+  if (slug === 'agents' && agents.length === 1) {
+    return { interest: demoTopics.agents, message: agentNotes.get(agents[0]) ?? '' };
+  }
   return {
     interest: Object.hasOwn(demoTopics, slug)
       ? demoTopics[slug as keyof typeof demoTopics]

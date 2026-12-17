@@ -102,7 +102,7 @@ try {
       if (!(await detail.evaluate((el) => el.open))) await detail.locator('summary').click();
       await expect(detail.locator('.depth-demo-link')).toHaveAttribute(
         'href',
-        '/demo?topic=agents',
+        '/demo?topic=agents&agent=' + agent.id,
       );
       await expect(detail.locator('.depth-features > div')).toHaveCount(
         agent.capabilities.length,

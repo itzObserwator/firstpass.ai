@@ -1,6 +1,15 @@
 import { chromium, expect } from '@playwright/test';
 import assert from 'node:assert/strict';
-import { demoForm, demoTopicHref } from '../content/demo-form.ts';
+import { readFileSync } from 'node:fs';
+import {
+  agentDemoHref,
+  demoContextFromSearch,
+  demoForm,
+  demoTopicHref,
+} from '../content/demo-form.ts';
+const { agents } = JSON.parse(
+  readFileSync(new URL('../content/platform-depth.json', import.meta.url), 'utf8'),
+);
 const topics = {
   journey: 'Journey Intelligence',
   engagement: 'Engagement Workflows',
@@ -19,7 +28,19 @@ const workflows = {
 const demoPaths = new Set([
   '/demo',
   ...Object.keys({ ...topics, ...workflows }).map(demoTopicHref),
+  ...agents.map(({ id }) => agentDemoHref(id)),
 ]);
+assert.equal(agentDemoHref('unknown&topic=payments'), demoTopicHref('agents'));
+for (const query of ['unknown', 'constructor', 'agent-intake&agent=agent-access']) {
+  assert.deepEqual(demoContextFromSearch('?topic=agents&agent=' + query), {
+    interest: topics.agents,
+    message: '',
+  });
+}
+assert.deepEqual(demoContextFromSearch('?topic=analytics&agent=agent-access'), {
+  interest: topics.analytics,
+  message: '',
+});
 const base = process.env.PREVIEW_URL || 'http://127.0.0.1:3000';
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const errors = [];
@@ -199,6 +220,21 @@ try {
     await expect(page.locator('form [name="interest"]')).toHaveCount(1);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   }
+  for (const { id, title } of agents) {
+    const href = agentDemoHref(id);
+    assert.equal(href, '/demo?topic=agents&agent=' + id);
+    await page.goto(base + href, { waitUntil: 'domcontentloaded' });
+    await expect(topic).toHaveValue(topics.agents);
+    const focus = page.getByLabel('Demo focus');
+    await expect(focus).toBeEditable();
+    assert.ok((await focus.inputValue()).startsWith(title + ' for '));
+    await page.evaluate(() => document.fonts.ready);
+    assert.ok(
+      await focus.evaluate((el) => el.scrollHeight <= el.clientHeight + 1),
+      title + ' focus fits at 320px',
+    );
+    await expect(page.locator('form [required]')).toHaveCount(2);
+  }
   for (const [slug, note] of Object.entries(workflows)) {
     await page.goto(base + demoTopicHref(slug), { waitUntil: 'domcontentloaded' });
     const focus = page.getByLabel('Demo focus');
@@ -259,6 +295,20 @@ try {
     await expect(page.getByRole('status')).toContainText('Request received.');
   }
   assert.equal(requests, 8, 'Workflow notes are editable and optional');
+  for (const message of ['Show payment plan options', '']) {
+    await page.goto(base + agentDemoHref('agent-revenue'), { waitUntil: 'domcontentloaded' });
+    await name.fill('Test User');
+    await email.fill('test@example.com');
+    await page.getByLabel('Demo focus').fill(message);
+    expectedPayload = { ...expectedPayload, interest: topics.agents, message };
+    await submit.click();
+    await expect(page.getByRole('status')).toContainText('Request received.');
+  }
+  assert.equal(
+    requests,
+    10,
+    'Agent notes can be edited or cleared independently of the topic',
+  );
   for (const [width, height] of [
     [320, 640],
     [375, 812],

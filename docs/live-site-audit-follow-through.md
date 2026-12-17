@@ -107,3 +107,9 @@ To reproduce the local checks, build with `npm run build` and run `npm run previ
 - `npm run test:tab-rail` checks touch and keyboard access to horizontally scrolling capability tabs. `npm run test:pages` checks current and retired routes.
 
 Before launch, test the deployed preview on physical iOS and Android devices, check it with a screen reader and verify that an authorized test lead reaches the intended sales destination. The local tests mock submission. The preview remains excluded from indexing.
+
+## Platform agent library — 17 December 2026
+
+The Platform page links to the eight-agent selector at `/platform#agents`. Each example condenses the workflow in `content/platform-depth.json`. The full capabilities, workflow, related agents and published source remain available under **Capabilities and workflow**. Individual links such as `/platform#agent-comms` open that agent directly. On the demo form, the selected agent supplies an editable note under the existing AI Agents topic. Unknown or repeated agent parameters supply no note.
+
+Run `npm run test:agents` against the local production build to check all eight agents across twelve widths, keyboard movement, touch, Back and Forward, direct entry, reloads and the demo link. Run `npm run test:buyer` for the expanded workflow content, form fields and simulated submission tests. No test lead is sent to the sales team.

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { demoTopicHref } from '@/content/demo-form';
+import { demoTopicHref, agentDemoHref } from '@/content/demo-form';
 import {
   platformDepth,
   type PublishedFeature,
@@ -299,7 +299,7 @@ export function AgentDetail({
           ))}
         </ul>
         <div className="depth-actions">
-          <a className="depth-demo-link" href={demoTopicHref('agents')}>
+          <a className="depth-demo-link" href={agentDemoHref(agent.id)}>
             Request an AI agent demo <span aria-hidden="true">→</span>
           </a>
           <SourceLink href={agent.sourceUrl}>Published agent detail</SourceLink>

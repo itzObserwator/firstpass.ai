@@ -184,7 +184,6 @@ main dd {
 .compact-section-tabs > button,
 .exp-tabs button,
 .experience-page .exp-tabs button,
-.agent-constellation .exp-tabs button,
 .capability-copy .exp-tabs button,
 .journey-visual-layout .exp-tabs button {
   font-size: var(--reading-small);
@@ -554,9 +553,6 @@ main dd {
   }
   .experience-page .connected-groups .essential-card li {
     font-size: 16px;
-  }
-  .experience-page .agent-constellation .exp-tabs button {
-    min-height: 66px;
   }
   .experience-page .story-frame figcaption {
     align-items: flex-start;

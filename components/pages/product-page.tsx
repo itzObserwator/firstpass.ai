@@ -12,7 +12,7 @@ import {
   PlatformCover,
   CapabilitySequence,
   JourneySequence,
-  AgentConstellation,
+  AgentLibrary,
   ConnectedGroups,
   StoryCover,
   StorySequence,
@@ -385,7 +385,7 @@ export function ProductPage({ page: definition }: { page: PageDefinition }) {
                 </div>
               );
             if (platform && section.id === 'agents')
-              return <AgentConstellation key={section.id} section={section} />;
+              return <AgentLibrary key={section.id} section={section} />;
             if (platform && section.id === 'integrations')
               return (
                 <div key={section.id}>
