@@ -75,37 +75,70 @@ try {
       .evaluate((el) => getComputedStyle(el).filter),
     'none',
   );
-  for (const width of [390, 320]) {
+  for (const [width, height, reducedMotion, anchor] of [
+    [390, 844, 'no-preference', '#demo'],
+    [320, 568, 'no-preference', '#contact'],
+    [390, 844, 'reduce', '#contact'],
+    [320, 568, 'reduce', '#demo'],
+    [768, 1024, 'reduce', '#contact'],
+  ]) {
     const mobile = await browser.newPage({
-      viewport: { width, height: 844 },
-      reducedMotion: 'reduce',
+      viewport: { width, height },
+      reducedMotion,
+      isMobile: true,
+      hasTouch: true,
     });
     mobile.on('pageerror', (e) => errors.push(e.message));
-    await mobile.goto(process.env.PREVIEW_URL || 'http://127.0.0.1:3000', {
-      waitUntil: 'networkidle',
-    });
-    await mobile
-      .locator('#demo')
-      .evaluate((el) =>
-        scrollTo({ top: el.getBoundingClientRect().top + scrollY - 85, behavior: 'instant' }),
-      );
-    await mobile.waitForTimeout(400);
-    assert.ok(
-      await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
-      `No overflow at ${width}px`,
+    const origin = process.env.PREVIEW_URL || 'http://127.0.0.1:3000';
+    await mobile.goto(new URL(anchor, origin).toString(), { waitUntil: 'networkidle' });
+    const closingSection = mobile.locator('#demo');
+    const invite = closingSection.locator('.contact-reference-grid');
+    const heading = invite.getByRole('heading', { name: 'See Firstpass in action' });
+    const action = invite.getByRole('link', { name: 'Request a demo' });
+    await expect(closingSection.locator('.closing-showcase')).toBeHidden();
+    await expect(closingSection.getByRole('heading')).toHaveCount(1);
+    await expect(invite.getByRole('link')).toHaveCount(1);
+    await expect(heading).toBeInViewport({ ratio: 1 });
+    await expect(action).toBeInViewport({ ratio: 1 });
+    await expect(action).toHaveAttribute('href', '/demo');
+    await expect(invite.locator('p.contact-mobile-copy')).toContainText(
+      'scheduling, intake and follow-up',
     );
-    await expect(
-      mobile
-        .locator('#contact .contact-reference-column')
-        .getByRole('link', { name: 'Request a demo' }),
-    ).toBeVisible();
-    if (width === 390)
-      await mobile.locator('#demo').screenshot({ path: '/tmp/firstpass-closing-mobile.png' });
+    await expect(invite.locator('.contact-reference-column:visible p')).toContainText(
+      'name and work email',
+    );
+    const geometry = await invite.evaluate((el) => {
+      const box = (selector) => el.querySelector(selector).getBoundingClientRect();
+      const title = box('h2.contact-mobile-copy');
+      const copy = box('p.contact-mobile-copy');
+      const button = box('a[href="/demo"]');
+      const note = box('.contact-reference-column p');
+      return {
+        ordered:
+          title.bottom <= copy.top && copy.bottom <= button.top && button.bottom <= note.top,
+        belowHeader:
+          title.top >=
+          document.querySelector('.site-header').getBoundingClientRect().bottom - 1,
+        buttonHeight: button.height,
+        fits: document.documentElement.scrollWidth <= innerWidth,
+      };
+    });
+    assert.ok(geometry.fits, 'No horizontal overflow at ' + width);
+    assert.ok(geometry.belowHeader, anchor + ' clears the site header at ' + width);
+    assert.ok(geometry.ordered, 'The demo message, button and form note do not overlap');
+    assert.ok(geometry.buttonHeight >= 48, 'The main demo action is easy to tap');
+    if (width === 390 && reducedMotion === 'no-preference')
+      await closingSection.screenshot({ path: '/tmp/firstpass-closing-mobile.png' });
+    await action.focus();
+    await mobile.keyboard.press('Tab');
+    await expect(closingSection.locator('.site-footer .site-logo')).toBeFocused();
+    await mobile.keyboard.press('Tab');
+    await expect(closingSection.locator('.site-footer nav a').first()).toBeFocused();
     await mobile.close();
   }
   assert.deepEqual(errors, []);
   console.log(
-    'Passed: timed word reveal, sequential image expansion, full source message and activity, source CTA links, replay, reduced motion, mobile wrapping, and clean rendering.',
+    'Passed: timed word reveal, sequential image expansion, full source message and activity, source CTA links, replay, reduced motion, both mobile anchors, a single mobile demo action and keyboard navigation.',
   );
 } finally {
   await browser.close();

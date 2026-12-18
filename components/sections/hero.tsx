@@ -1,5 +1,13 @@
 'use client';
-import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import {
+  Component,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type ReactNode,
+} from 'react';
 import dynamic from 'next/dynamic';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -8,12 +16,49 @@ import { useMotionPreference } from '@/hooks/use-motion-preference';
 import { buyerJourney } from '@/content/buyer-journey';
 import { site } from '@/content/firstpass';
 import { Icon } from '@/components/shared/icon';
-import { Reveal } from '@/components/animation/reveal';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 const HospitalWalkModel = dynamic(() => import('@/components/visuals/hospital-walk-model'), {
   ssr: false,
 });
+// Keep the breakpoint in sync with mobile-hospital-scroll.css. A phone must
+// never open a GL context or request a model just to show the landing page.
+const manualLayout = '(max-width: 800px), (pointer: coarse) and (max-height: 600px)';
+type ModelState = 'disabled' | 'idle' | 'loading' | 'ready' | 'failed';
+const tourLabels = {
+  idle: 'View in 3D',
+  loading: 'Loading 3D…',
+  ready: 'Exit 3D',
+  failed: '3D unavailable',
+};
+
+function supportsWebGL() {
+  try {
+    const context = document.createElement('canvas').getContext('webgl2');
+    context?.getExtension('WEBGL_lose_context')?.loseContext();
+    return Boolean(context);
+  } catch {
+    return false;
+  }
+}
+
+// Keep even a failed JavaScript chunk local to the optional model.
+class ModelBoundary extends Component<
+  { children: ReactNode; onFailure: () => void },
+  { failed: boolean }
+> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  componentDidCatch() {
+    this.props.onFailure();
+  }
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
+
 const stops = [
   {
     name: 'Reception',
@@ -41,7 +86,8 @@ const stops = [
 export function Hero() {
   const root = useRef<HTMLElement>(null);
   const [stage, setStage] = useState(0),
-    [enabled, setEnabled] = useState(false),
+    [modelState, setModelState] = useState<ModelState>('disabled'),
+    [manual, setManual] = useState(false),
     [compact, setCompact] = useState(false);
   const stageRef = useRef(0);
   const reduced = useMotionPreference();
@@ -65,27 +111,38 @@ export function Hero() {
     return () => media.removeEventListener('change', update);
   }, []);
   useEffect(() => {
-    let supported = false;
+    const media = window.matchMedia(manualLayout);
     const { connection } = navigator as Navigator & { connection?: { saveData?: boolean } };
-    if (
-      !connection?.saveData &&
-      !reduced &&
-      !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
-      try {
-        const context = document.createElement('canvas').getContext('webgl2');
-        supported = Boolean(context);
-        context?.getExtension('WEBGL_lose_context')?.loseContext();
-      } catch {
-        supported = false;
+    const update = () => {
+      setManual(media.matches);
+      if (
+        connection?.saveData ||
+        reduced ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ) {
+        setModelState('disabled');
+      } else if (media.matches) {
+        setModelState('idle');
+      } else {
+        setModelState(supportsWebGL() ? 'loading' : 'disabled');
       }
-    }
-    setEnabled(supported);
+    };
+    update();
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
   }, [reduced]);
+  const onReady = useCallback(() => setModelState('ready'), []);
+  const onFailure = useCallback(() => setModelState('failed'), []);
+  useEffect(() => {
+    if (!manual || modelState !== 'loading') return;
+    const timeout = window.setTimeout(onFailure, 45000);
+    return () => window.clearTimeout(timeout);
+  }, [manual, modelState, onFailure]);
   useGSAP(
     () => {
       const el = root.current!;
       el.dataset.heroState = reduced ? 'static' : 'ready';
+      if (manual || window.matchMedia(manualLayout).matches) return;
       const media = gsap.matchMedia();
       media.add('(prefers-reduced-motion:no-preference)', () => {
         const distance = () =>
@@ -105,10 +162,10 @@ export function Hero() {
       });
       return () => media.revert();
     },
-    { scope: root, dependencies: [reduced, publish], revertOnUpdate: true },
+    { scope: root, dependencies: [reduced, manual, publish], revertOnUpdate: true },
   );
   const choose = (index: number) => {
-    if (!reduced) {
+    if (!manual && !reduced) {
       const el = root.current!;
       window.scrollTo({
         top:
@@ -140,7 +197,7 @@ export function Hero() {
       ref={root}
       aria-labelledby="hero-title"
       data-walk-progress="0"
-      data-scroll-mode={reduced ? 'static' : 'animated'}
+      data-scroll-mode={reduced ? 'static' : manual ? 'manual' : 'animated'}
       data-compact={compact}
       data-stop={current.image}
     >
@@ -153,18 +210,30 @@ export function Hero() {
       </noscript>
       <div className="hospital-stage">
         <div className="hospital-visual" aria-hidden="true">
-          <img
-            className="hospital-fallback"
-            src={`/images/patient-${current.image}.webp`}
-            alt=""
-            width={1440}
-            height={960}
-            fetchPriority="high"
-          />
-          {enabled && <HospitalWalkModel compact={compact} />}
+          {(manual ? stops : [current]).map((stop) => (
+            <img
+              key={stop.image}
+              className={stop === current ? 'hospital-fallback' : 'hospital-still'}
+              src={`/images/patient-${stop.image}.webp`}
+              alt=""
+              width={1440}
+              height={960}
+              fetchPriority={stop.image === 'reception' ? 'high' : 'low'}
+            />
+          ))}
+          {(modelState === 'loading' || modelState === 'ready') && (
+            <ModelBoundary onFailure={onFailure}>
+              <HospitalWalkModel
+                compact={compact}
+                ready={modelState === 'ready'}
+                onReady={onReady}
+                onFailure={onFailure}
+              />
+            </ModelBoundary>
+          )}
         </div>
         <div className="hospital-opening">
-          <Reveal mobileText mobileOnly>
+          <div data-reveal="">
             <h1 id="hero-title" aria-label={site.hero.title}>
               <span>The Patient Experience</span>
               <span>
@@ -172,8 +241,38 @@ export function Hero() {
               </span>
             </h1>
             <p className="hospital-intro">{buyerJourney.introduction}</p>
-          </Reveal>
+          </div>
         </div>
+        {manual && modelState !== 'disabled' && (
+          <button
+            type="button"
+            className="hospital-tour"
+            aria-live="polite"
+            aria-disabled={modelState === 'loading' || modelState === 'failed'}
+            onClick={() => {
+              if (modelState === 'ready') setModelState('idle');
+              if (modelState === 'idle') setModelState(supportsWebGL() ? 'loading' : 'failed');
+            }}
+          >
+            {modelState === 'ready' ? (
+              <Icon name="close" size={16} />
+            ) : (
+              <svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinejoin="round"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm-9 5 9 5 9-5m-9 5v10" />
+              </svg>
+            )}
+            {tourLabels[modelState]}
+          </button>
+        )}
         <div className="hospital-bottom">
           <div
             className="hospital-caption"

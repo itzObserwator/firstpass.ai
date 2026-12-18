@@ -16,7 +16,12 @@ try {
     });
     const page = await context.newPage();
     const errors = [];
+    const modelRequests = [];
     page.on('pageerror', (error) => errors.push(error.message));
+    page.on('request', (request) => {
+      const path = new URL(request.url()).pathname;
+      if (path.startsWith('/models/') || path.endsWith('.glb')) modelRequests.push(path);
+    });
     const cdp = await context.newCDPSession(page);
     await cdp.send('Network.enable');
     await cdp.send('Network.setCacheDisabled', { cacheDisabled: true });
@@ -40,11 +45,29 @@ try {
       ).observe({ type: 'longtask', buffered: true });
     });
     await page.goto(base, { waitUntil: 'load' });
-    await expect(page.locator('.hospital-model')).toHaveAttribute('data-model-mode', 'model', {
-      timeout: 60000,
-    });
+    if (mobile) {
+      await expect(page.locator('.hospital-hero')).toHaveAttribute(
+        'data-scroll-mode',
+        'manual',
+        {
+          timeout: 30000,
+        },
+      );
+      const image = page.locator('.hospital-fallback');
+      await expect(image).toBeVisible();
+      await image.evaluate((img) => img.decode());
+      await expect(page.locator('.hospital-tour')).toBeVisible();
+    } else {
+      await expect(page.locator('.hospital-model')).toHaveAttribute(
+        'data-model-mode',
+        'model',
+        {
+          timeout: 60000,
+        },
+      );
+    }
     await page.waitForTimeout(1200);
-    await expect(page.locator('canvas')).toHaveCount(1);
+    await expect(page.locator('canvas')).toHaveCount(mobile ? 0 : 1);
     await expect(page.locator('.logo-wave canvas')).toHaveCount(0);
     const result = await page.evaluate(() => ({
       ...window.loadingMetrics,
@@ -57,15 +80,23 @@ try {
     const model = result.resources.find((entry) =>
       entry.name.endsWith('firstpass-hospital-v4.glb'),
     );
-    assert.ok(
-      model && model.decodedBytes < 5_000_000,
-      'Detailed hospital must load within its texture budget',
-    );
+    if (mobile) {
+      // Observe requests as well as completed downloads. An in-flight GLB won't
+      // be present in the PerformanceResourceTiming list yet.
+      assert.deepEqual(modelRequests, [], 'No automatic model or decoder downloads on mobile');
+      assert.equal(model, undefined);
+    } else {
+      assert.ok(
+        model && model.decodedBytes < 5_000_000,
+        'Detailed hospital must load within its texture budget',
+      );
+    }
     const totalBytes = result.resources.reduce(
       (total, entry) => total + entry.encodedBytes,
       0,
     );
-    assert.ok(totalBytes < 5_800_000, `Initial resources exceed 5.8 MB: ${totalBytes}`);
+    const budget = mobile ? 1_500_000 : 5_800_000;
+    assert.ok(totalBytes < budget, `Initial resources exceed ${budget} bytes: ${totalBytes}`);
     assert.ok(
       !result.resources.some((entry) => entry.name.endsWith('logo-wave.webp')),
       'Below-fold wave image should be lazy',
@@ -81,7 +112,7 @@ try {
   }
   await writeFile('/tmp/firstpass-performance-check.json', JSON.stringify(results, null, 2));
   console.log(
-    'Passed desktop/mobile resource budgets, stable hero layout, real hospital rendering, and deferred wave startup. Measurements: /tmp/firstpass-performance-check.json',
+    'Passed desktop/mobile resource budgets, stable hero layout, desktop 3D rendering, mobile still image without automatic model requests, and deferred wave startup. Measurements: /tmp/firstpass-performance-check.json',
   );
 } finally {
   await browser.close();

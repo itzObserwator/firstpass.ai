@@ -109,282 +109,195 @@ try {
     .getByRole('tablist', { name: 'Patient journey stages' })
     .getByRole('tab');
   const activeCard = mobile.locator('.journey-column[data-state="active"] .journey-glass');
-  // Scroll with the real touch input path, then sample the visible card as it enters.
   const client = await touch.newCDPSession(mobile);
-  const target = await mobile
-    .locator('.journey-tone-0 .journey-art')
-    .evaluate((el) => el.getBoundingClientRect().top + scrollY - 280);
-  await mobile.evaluate((y) => scrollTo(0, y - 450), target);
-  await client.send('Input.synthesizeScrollGesture', {
-    x: 195,
-    y: 650,
-    yDistance: -450,
-    speed: 900,
-    gestureSourceType: 'touch',
-  });
-  await expect(activeCard).toHaveCSS('opacity', '1');
-  for (const width of [320, 390, 768]) {
-    await mobile.setViewportSize({ width, height: 1000 });
+  const capabilities = mobile
+    .getByRole('tablist', { name: 'Platform capabilities', exact: true })
+    .getByRole('tab');
+  const activePillar = mobile.locator('.pillar-slide[data-state="active"]');
+  const heading = mobile.locator('#capabilities h2');
+  const frames = () =>
+    mobile.evaluate(
+      () =>
+        new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
+    );
+
+  async function checkStage(index) {
+    const tab = tabs.nth(index);
+    await expect(tab).toHaveAttribute('aria-selected', 'true');
+    await expect(mobile.locator('.journey-column:visible')).toHaveCount(1);
+    await expect(activeCard).toHaveAttribute(
+      'aria-label',
+      (await tab.innerText()).trim() + ' metrics preview',
+      { ignoreCase: true },
+    );
+    const result = await activeCard.evaluate(async (card) => {
+      const frame = () => {
+        const style = getComputedStyle(card);
+        const rect = card.getBoundingClientRect();
+        return {
+          y: rect.top,
+          opacity: style.opacity,
+          visibility: style.visibility,
+          width: rect.width,
+          height: rect.height,
+          overflow: Math.max(
+            card.scrollHeight - card.clientHeight,
+            card.scrollWidth - card.clientWidth,
+          ),
+        };
+      };
+      const first = frame();
+      await new Promise((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(resolve)),
+      );
+      return [first, frame()];
+    });
+    for (const frame of result) {
+      assert.equal(frame.opacity, '1', 'Selected dashboard must be readable immediately');
+      assert.equal(frame.visibility, 'visible');
+      assert.ok(
+        frame.width >= 200 && frame.height >= 130 && frame.overflow <= 1,
+        JSON.stringify(frame),
+      );
+    }
+    assert.ok(
+      Math.abs(result[1].y - result[0].y) < 2,
+      'Selected dashboard stays in place after touch',
+    );
+    const chart = activeCard
+      .locator(
+        [
+          '.journey-preparation-track > div',
+          '.journey-completion-rail > span',
+          '.journey-feedback-network',
+        ][index],
+      )
+      .first();
+    await expect(chart).toBeVisible();
+    const scale = await chart.evaluate((el) => {
+      const matrix = new DOMMatrixReadOnly(getComputedStyle(el).transform);
+      return Math.min(matrix.m11, matrix.m22);
+    });
+    assert.ok(scale > 0.999, 'No incomplete chart while the page is at rest');
+    assert.ok(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
+
+  await expect(tabs).toHaveCount(3);
+  await expect(capabilities).toHaveCount(5);
+  for (const [width, height] of [
+    [320, 568],
+    [390, 844],
+    [412, 915],
+    [440, 956],
+    [768, 1000],
+  ]) {
+    await mobile.setViewportSize({ width, height });
+    await frames();
     await mobile
       .locator('.journey-grid')
-      .evaluate((el) => scrollTo(0, el.getBoundingClientRect().top + scrollY - 100));
-    await tabs.nth(0).click();
-    await expect(activeCard).toHaveCSS('opacity', '1');
-    for (const index of [1, 2, 0]) {
-      await tabs.nth(index).click();
-      await expect
-        .poll(
-          () =>
-            activeCard.evaluate(
-              (el) => new DOMMatrixReadOnly(getComputedStyle(el).transform).m42,
-            ),
-          { message: `Selected card visibly rises at ${width}px` },
-        )
-        .toBeGreaterThan(1);
-      await expect(activeCard).toHaveCSS('opacity', '1');
-      await expect
-        .poll(() =>
-          activeCard.evaluate((el) =>
-            Math.abs(new DOMMatrixReadOnly(getComputedStyle(el).transform).m42),
-          ),
-        )
-        .toBeLessThan(0.1);
-      const chart = activeCard
-        .locator(
-          '.journey-preparation-track > div, .journey-completion-rail > span, .journey-feedback-network',
-        )
-        .first();
-      await expect
-        .poll(() =>
-          chart.evaluate((el) => {
-            const matrix = new DOMMatrixReadOnly(getComputedStyle(el).transform);
-            return Math.min(matrix.m11, matrix.m22);
-          }),
-        )
-        .toBeGreaterThan(0.999);
-      await expect(activeCard).toHaveAttribute('aria-label', /metrics preview$/);
+      .evaluate((el) =>
+        scrollTo({ top: el.getBoundingClientRect().top + scrollY - 110, behavior: 'instant' }),
+      );
+    await frames();
+    for (const index of [0, 1, 2, 0]) {
+      const tab = tabs.nth(index);
+      const box = await tab.boundingBox();
+      assert.ok(box.width >= 44 && box.height >= 44, 'Usable patient stage touch target');
+      await tab.tap();
+      await checkStage(index);
       assert.ok(
-        await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+        Math.abs((await tab.boundingBox()).y - box.y) < 2,
+        'Selecting a stage must not scroll the page',
       );
     }
-    // Keyboard selection also replays the card; reduced motion clears all transforms.
     await tabs.nth(0).focus();
     await mobile.keyboard.press('ArrowRight');
-    await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
-    await expect(activeCard).toHaveCSS('opacity', '1');
-    const bridge = mobile.locator('.journey-experience');
-    await expect(bridge).toHaveClass(/is-mobile-connected/);
-    const [transferStart, transferEnd, restingTop] = await mobile.evaluate(() => {
-      const portrait = document.querySelector('.mobile-reel-portrait');
-      const restingTop = 68 + parseFloat(getComputedStyle(portrait).top);
-      return [
-        document
-          .querySelector('.journey-column[data-state="active"] .journey-art')
-          .getBoundingClientRect().top +
-          scrollY -
-          84,
-        portrait.getBoundingClientRect().top + scrollY - restingTop,
-        restingTop,
-      ];
-    });
-    const travelling = mobile.locator('.journey-shared-surface');
-    assert.ok(
-      transferEnd - transferStart >= 320 && transferEnd - transferStart <= 650,
-      'The mobile handoff has a compact scroll distance without a blank interlude',
+    await expect(tabs.nth(1)).toBeFocused();
+    await checkStage(1);
+    await expect(mobile.locator('.journey-shared-surface')).toBeHidden();
+    await expect(mobile.locator('.journey-experience')).not.toHaveClass(/is-mobile-connected/);
+    await expect(mobile.locator('#capabilities')).not.toHaveClass(/is-mobile-reel/);
+    await expect(mobile.locator('.journey-experience .pin-spacer')).toHaveCount(0);
+
+    // Stop between sections, then swipe across the boundary and back. Each
+    // visible panel must travel by exactly the native scroll distance.
+    await activeCard.evaluate((card) =>
+      scrollTo({
+        top: card.getBoundingClientRect().bottom + scrollY - innerHeight * 0.4,
+        behavior: 'instant',
+      }),
     );
-    const arrivedCard = mobile.locator('.mobile-reel-portrait .journey-mobile-destination');
-    async function seekTransfer(progress) {
-      await mobile.evaluate(
-        (y) => scrollTo(0, y),
-        transferStart + (transferEnd - transferStart) * progress,
-      );
-      await expect
-        .poll(async () =>
-          Math.abs(Number(await bridge.getAttribute('data-mobile-handoff')) - progress),
-        )
-        .toBeLessThan(0.006);
-    }
-    let previousGlassBottom;
-    for (const progress of [0.05, 0.25, 0.5, 0.75, 0.95]) {
-      await seekTransfer(progress);
-      await expect(travelling).toHaveCSS('visibility', 'visible');
-      await expect(arrivedCard).toHaveCSS('visibility', 'hidden');
-      await expect(mobile.locator('.is-mobile-reel .pillar-slides')).toHaveCSS('opacity', '0');
-      await expect(mobile.locator('.is-mobile-reel .pillar-slides')).toHaveCSS(
-        'visibility',
-        'hidden',
-      );
-      const rect = await travelling.boundingBox();
-      if (progress === 0.5)
-        assert.ok(rect.height >= 420, 'The portrait fills the open transition frame');
-      assert.ok(
-        Math.abs(rect.y - (84 + (restingTop - 84) * progress)) < 2,
-        'The mobile plate moves straight down from the visible dashboard to the portrait',
-      );
-      assert.ok(
-        Math.abs(rect.x + rect.width / 2 - width / 2) < 1,
-        `The travelling portrait stays on the vertical centreline at ${width}px`,
-      );
-      await expect(mobile.locator('.is-mobile-reel .branch-scene')).toHaveCSS(
-        'background-color',
-        'rgba(0, 0, 0, 0)',
-      );
-      if (progress >= 0.25) {
-        await expect(activeCard).toHaveCSS('opacity', '0');
-        await expect(activeCard).toHaveCSS('visibility', 'hidden');
-      }
-      assert.ok(
-        rect.y + rect.height > 80 && rect.y < 1000 && rect.y + rect.height < 1005,
-        `Travelling plate stays visible at ${width}px`,
-      );
-      const foreground = await mobile.evaluate(() => {
-        const surface = document.querySelector('.journey-shared-surface');
-        const card = surface.getBoundingClientRect();
-        const previous = surface.style.pointerEvents;
-        // Include the decorative layer in hit testing to verify actual paint order.
-        surface.style.pointerEvents = 'auto';
-        const results = [
-          ...document.querySelectorAll(
-            '.capability-tab-rail, .pillar-slide[data-state="active"] .pillar-copy, .pillar-slide[data-state="active"] .pillar-metric-action, .pillar-slide[data-state="active"] .branch-note-bottom p',
-          ),
-        ].flatMap((el) => {
-          if (getComputedStyle(el).visibility === 'hidden') return [];
-          const box = el.getBoundingClientRect();
-          const left = Math.max(box.left, card.left, 0),
-            right = Math.min(box.right, card.right, innerWidth);
-          const top = Math.max(box.top, card.top, 80),
-            bottom = Math.min(box.bottom, card.bottom, innerHeight);
-          if (right - left < 4 || bottom - top < 4) return [];
-          const foregroundPointer = el.style.pointerEvents;
-          el.style.pointerEvents = 'auto';
-          const layers = document.elementsFromPoint((left + right) / 2, (top + bottom) / 2);
-          el.style.pointerEvents = foregroundPointer;
-          const imageIndex = layers.indexOf(surface);
-          const textIndex = layers.findIndex((node) => node === el || el.contains(node));
-          return [
-            {
-              name: el.className,
-              clear: textIndex >= 0 && (imageIndex < 0 || textIndex < imageIndex),
-            },
-          ];
-        });
-        surface.style.pointerEvents = previous;
-        return results;
-      });
-      assert.ok(
-        foreground.every((item) => item.clear),
-        `Travelling card stays behind mobile text/controls: ${JSON.stringify(foreground)}`,
-      );
-      const glassBottom = await activeCard.evaluate((el) => el.getBoundingClientRect().bottom);
-      if (previousGlassBottom !== undefined)
-        assert.ok(
-          glassBottom < previousGlassBottom,
-          'The metric UI scrolls away while its background travels',
-        );
-      previousGlassBottom = glassBottom;
-      const portrait = await travelling.evaluate((el) =>
-        Number(getComputedStyle(el, '::before').opacity),
-      );
-      assert.ok(
-        Math.abs(portrait - Math.min(1, Math.max(0, (progress - 0.08) / 0.62))) < 0.025,
-        'Portrait appears as the dashboard fades instead of leaving an empty plate',
-      );
-      if (width === 390 && progress === 0.75)
-        await mobile.screenshot({ path: '/tmp/firstpass-mobile-handoff-midpoint.png' });
-    }
-    await seekTransfer(1);
-    await expect(arrivedCard).toHaveCSS('visibility', 'visible');
-    await expect(mobile.locator('.is-mobile-reel .pillar-slides')).toHaveCSS('opacity', '1');
-    await expect(travelling).toHaveCSS('visibility', 'hidden');
+    await frames();
+    const geometry = () =>
+      mobile.evaluate(() => ({
+        scroll: scrollY,
+        card: document
+          .querySelector('.journey-column[data-state="active"] .journey-glass')
+          .getBoundingClientRect().bottom,
+        title: document.querySelector('#capabilities h2').getBoundingClientRect().top,
+      }));
+    const start = await geometry();
     assert.ok(
-      await arrivedCard.evaluate((el) =>
-        getComputedStyle(el, '::before').backgroundImage.includes(
-          'patient-signal-portrait-v2.webp',
-        ),
-      ),
+      start.title >= start.card && start.title - start.card <= 180,
+      `No overlap or blank transition at ${width}px: ${JSON.stringify(start)}`,
     );
-    const resting = await arrivedCard.boundingBox();
-    assert.ok(
-      Math.abs(resting.x + resting.width / 2 - width / 2) < 1,
-      `The portrait lands on the same centreline without a sideways jump at ${width}px: ${JSON.stringify(resting)}`,
-    );
-    assert.ok(
-      Math.abs(resting.y - restingTop) < 2,
-      'The human card lands at its measured destination',
-    );
+    await expect(activeCard).toBeInViewport();
+    await expect(heading).toBeInViewport();
     if (width === 390)
-      await mobile.screenshot({ path: '/tmp/firstpass-mobile-handoff-arrived.png' });
-    await seekTransfer(0.4);
-    await expect(mobile.locator('.is-mobile-reel .pillar-slides')).toHaveCSS(
-      'visibility',
-      'hidden',
-    );
-    await expect(travelling).toHaveCSS('visibility', 'visible');
-    await expect(arrivedCard).toHaveCSS('visibility', 'hidden');
-    await client.send('Input.synthesizeScrollGesture', {
-      x: Math.min(195, width / 2),
-      y: 650,
-      yDistance: -100,
-      speed: 600,
-      gestureSourceType: 'touch',
-    });
-    await expect
-      .poll(async () => Number(await bridge.getAttribute('data-mobile-handoff')))
-      .toBeGreaterThan(0.45);
-    await client.send('Input.synthesizeScrollGesture', {
-      x: Math.min(195, width / 2),
-      y: 650,
-      yDistance: 100,
-      speed: 600,
-      gestureSourceType: 'touch',
-    });
-    await expect
-      .poll(async () => Number(await bridge.getAttribute('data-mobile-handoff')))
-      .toBeLessThan(0.45);
-    await seekTransfer(0);
-    await expect(activeCard).toHaveCSS('opacity', '1');
-    await expect(activeCard).toHaveCSS('visibility', 'visible');
-    await expect(travelling).toHaveCSS('visibility', 'hidden');
-    await expect(mobile.locator('.journey-tone-1 .journey-art-background')).toHaveCSS(
-      'visibility',
-      'visible',
-    );
+      await mobile.screenshot({ path: '/tmp/firstpass-mobile-journey-boundary.png' });
+    for (const distance of [-110, 110]) {
+      const before = await geometry();
+      await client.send('Input.synthesizeScrollGesture', {
+        x: Math.round(width * 0.5),
+        y: Math.round(height * 0.58),
+        yDistance: distance,
+        speed: 600,
+        gestureSourceType: 'touch',
+      });
+      await expect
+        .poll(async () => (before.scroll - (await geometry()).scroll) * Math.sign(distance))
+        .toBeGreaterThan(55);
+      await frames();
+      const after = await geometry();
+      for (const key of ['card', 'title']) {
+        assert.ok(
+          Math.abs(after[key] + after.scroll - before[key] - before.scroll) < 2,
+          `Native scroll carries ${key} with the page at ${width}px`,
+        );
+      }
+      await expect(activeCard).toHaveCSS('opacity', '1');
+      await expect(activeCard).toHaveCSS('visibility', 'visible');
+      await expect(heading).toHaveCSS('opacity', '1');
+      await expect(activePillar.locator('.pillar-copy')).toBeVisible();
+      await expect(activePillar.locator('.pillar-metric-action')).toBeVisible();
+      await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
+    }
   }
   await mobile.emulateMedia({ reducedMotion: 'reduce' });
-  await expect(
-    mobile.locator('.pillar-card-composition .journey-mobile-arrival'),
-  ).toBeVisible();
   await expect(mobile.locator('.journey-shared-surface')).toBeHidden();
-  // Absolutely positioned layers must retain a real containing width after
-  // normal-motion styles are reverted and when another capability is selected.
-  for (const tab of await mobile
-    .getByRole('tablist', { name: 'Platform capabilities', exact: true })
-    .getByRole('tab')
-    .all()) {
-    await tab.click();
-    await expect(
-      mobile.locator('.pillar-card-composition .journey-mobile-destination'),
-    ).toHaveCount(1);
-    await expect(
-      mobile.locator('.pillar-card-composition .journey-mobile-destination'),
-    ).toBeVisible();
+  for (const tab of await capabilities.all()) {
+    await tab.tap();
+    await expect(tab).toHaveAttribute('aria-selected', 'true');
+    await expect(mobile.locator('.pillar-slide:visible')).toHaveCount(1);
+    const panel = activePillar.locator('.pillar-card-composition');
+    await expect(panel).toBeVisible();
     assert.ok(
-      await mobile
-        .locator('.pillar-card-composition .journey-mobile-destination')
-        .evaluate((el) => el.getBoundingClientRect().width > 200),
-      'The static portrait retains its readable mobile composition width',
+      (await panel.boundingBox()).width > 200,
+      'Phone card keeps a legible composition width',
     );
-    await expect(mobile.locator('.pillar-slide:visible .pillar-metric-action')).toBeVisible();
+    await expect(activePillar.locator('.pillar-copy h3')).toBeVisible();
+    await expect(activePillar.locator('.pillar-copy p')).toBeVisible();
+    await expect(activePillar.locator('.pillar-metric-action')).toBeVisible();
   }
   for (const index of [0, 1, 2]) {
-    await tabs.nth(index).click();
-    await expect(activeCard).toHaveCSS('opacity', '1');
+    await tabs.nth(index).tap();
+    await checkStage(index);
     await expect(activeCard).toHaveCSS('transform', 'none');
   }
   await touch.close();
   assert.deepEqual(errors, [], 'No runtime or hydration errors');
   console.log(
-    'Passed: staged reveal, continuous background handoff, resting surface, reverse scrolling, live reduced motion, responsive layouts, mobile tab replay/chart animation at 320/390/768px, touch entry, full mobile plate-to-portrait handoff and reversal, keyboard access, reduced motion, and clean hydration.',
+    'Passed desktop reveal and reversible handoff, immediate phone dashboards, stable tab selection, keyboard, forward/reverse touch scrolling at 320/390/412/440/768px, reduced motion and clean hydration.',
   );
 } finally {
   await browser.close();

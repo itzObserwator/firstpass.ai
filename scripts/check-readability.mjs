@@ -52,14 +52,24 @@ try {
       await page.goto(origin + path, { waitUntil: 'networkidle' });
       await page.evaluate(() => document.fonts.ready);
       if (path === '/' && width <= 800) {
-        const sizes = await page
-          .locator(
-            '.section-heading h2, .architecture-heading h2, #ecosystem-title, #why h2, .closing-reference-title, .contact-reference-intro h2',
-          )
-          .evaluateAll((els) => els.map((el) => parseFloat(getComputedStyle(el).fontSize)));
+        const sizes = [];
+        for (const selector of [
+          '#journey h2',
+          '#capabilities h2',
+          '#trust h2',
+          '#ecosystem-title',
+          '#why h2 .comparison-mobile-title',
+          '#contact h2.contact-mobile-copy',
+        ]) {
+          const heading = page.locator(selector);
+          await expect(heading).toBeVisible();
+          sizes.push(
+            await heading.evaluate((el) => parseFloat(getComputedStyle(el).fontSize)),
+          );
+        }
         assert.ok(
-          sizes.length >= 6 && Math.max(...sizes) - Math.min(...sizes) < 0.1,
-          'Mobile homepage section headings share one type scale',
+          Math.min(...sizes) >= 30 && Math.max(...sizes) - Math.min(...sizes) < 0.1,
+          `Mobile section heading scale at ${width}px: ${sizes.join(', ')}`,
         );
         const stageTabs = page.getByRole('tablist', { name: 'Patient journey stages' });
         for (const tab of await stageTabs.getByRole('tab').all()) {
@@ -76,17 +86,17 @@ try {
           );
         }
         await stageTabs.getByRole('tab').first().click();
+        await expect(page.locator('#trust .intelligence-label:visible')).toHaveCount(4);
         const diagramGap = await page.evaluate(
           () =>
-            document.querySelector('.intelligence-mobile-description').getBoundingClientRect()
-              .top -
+            document.querySelector('#trust .trust-groups').getBoundingClientRect().top -
             Math.max(
-              ...[...document.querySelectorAll('.intelligence-label')].map(
+              ...[...document.querySelectorAll('#trust .intelligence-label')].map(
                 (el) => el.getBoundingClientRect().bottom,
               ),
             ),
         );
-        assert.ok(diagramGap >= 12, 'Diagram labels retain space above the explanatory copy');
+        assert.ok(diagramGap >= 12, 'Diagram labels retain space above the disclosures');
       }
       assert.ok(
         await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),

@@ -4,98 +4,103 @@ import { useRef } from 'react';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { comparison, site, story } from '@/content/firstpass';
-import { useMotionPreference } from '@/hooks/use-motion-preference';
 
 gsap.registerPlugin(useGSAP);
 
 /** The raised brand column arrives first; the legacy column emerges behind it. */
 export function Comparison() {
   const root = useRef<HTMLElement>(null);
-  const reduced = useMotionPreference();
   const [lead, ending] = comparison.title.split('. ');
   useGSAP(
     () => {
       const section = root.current;
-      if (!section || reduced) return;
-      const timeline = gsap.timeline({ paused: true, defaults: { ease: 'power2.out' } });
-      timeline
-        .fromTo(
-          '.comparison-reference-eyebrow',
-          { opacity: 0, y: 12 },
-          { opacity: 1, y: 0, duration: 0.4 },
-          0,
-        )
-        .fromTo(
-          '.comparison-title-line > span',
-          { opacity: 0, y: 28, filter: 'blur(8px)' },
-          { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.75, stagger: 0.12 },
-          0.08,
-        )
-        .fromTo(
-          '.comparison-reference-description',
-          { opacity: 0, y: 10, filter: 'blur(5px)' },
-          { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.7 },
-          0.2,
-        )
-        .fromTo(
-          '.comparison-waves',
-          { yPercent: 16, scale: 1.04 },
-          { yPercent: 0, scale: 1, duration: 1.5 },
-          0,
-        )
-        .fromTo(
-          '.comparison-assembly',
-          { y: 110, x: 55, opacity: 0, filter: 'blur(14px)' },
-          { y: 0, opacity: 1, filter: 'blur(0px)', duration: 0.9 },
-          0.25,
-        )
-        .fromTo(
-          '.comparison-highlight',
-          { scaleY: 0.84, y: 35, opacity: 0 },
-          { scaleY: 1, y: 0, opacity: 1, duration: 0.75, transformOrigin: 'center bottom' },
-          0.35,
-        )
-        .fromTo(
-          '.comparison-feature, .comparison-check',
-          { opacity: 0, y: 8 },
-          { opacity: 1, y: 0, duration: 0.45, stagger: 0.025 },
-          0.65,
-        )
-        .fromTo(
-          '.comparison-sheet',
-          { clipPath: 'inset(0 19% 0 0 round 17px)' },
-          { clipPath: 'inset(0 0% 0 0 round 17px)', duration: 0.7 },
-          1,
-        )
-        .fromTo(
-          '.comparison-legacy',
-          { x: -75, opacity: 0, filter: 'blur(5px)' },
-          { x: 0, opacity: 1, filter: 'blur(0px)', duration: 0.7, stagger: 0.025 },
-          1,
-        )
-        .to('.comparison-assembly', { x: 0, duration: 0.7 }, 1);
-      const seek = gsap.quickTo(timeline, 'progress', { duration: 0.6, ease: 'power2.out' });
-      const sync = () => {
-        const progress = gsap.utils.clamp(
-          0,
-          1,
-          (innerHeight * 0.82 - section.getBoundingClientRect().top) / (innerHeight * 0.76),
-        );
-        section.dataset.revealProgress = progress.toFixed(3);
-        seek(progress);
-      };
-      const resize = new ResizeObserver(sync);
-      resize.observe(section);
-      window.addEventListener('scroll', sync, { passive: true });
-      window.addEventListener('resize', sync);
-      sync();
-      return () => {
-        resize.disconnect();
-        window.removeEventListener('scroll', sync);
-        window.removeEventListener('resize', sync);
-      };
+      if (!section) return;
+      // A phone shows both answers immediately. Revert inline opacity and transforms
+      // when rotating out of the wide, animated layout.
+      const media = gsap.matchMedia(section);
+      media.add('(min-width: 801px) and (prefers-reduced-motion: no-preference)', () => {
+        const timeline = gsap.timeline({ paused: true, defaults: { ease: 'power2.out' } });
+        timeline
+          .fromTo(
+            '.comparison-reference-eyebrow',
+            { opacity: 0, y: 12 },
+            { opacity: 1, y: 0, duration: 0.4 },
+            0,
+          )
+          .fromTo(
+            '.comparison-title-line > span',
+            { opacity: 0, y: 28, filter: 'blur(8px)' },
+            { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.75, stagger: 0.12 },
+            0.08,
+          )
+          .fromTo(
+            '.comparison-reference-description',
+            { opacity: 0, y: 10, filter: 'blur(5px)' },
+            { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.7 },
+            0.2,
+          )
+          .fromTo(
+            '.comparison-waves',
+            { yPercent: 16, scale: 1.04 },
+            { yPercent: 0, scale: 1, duration: 1.5 },
+            0,
+          )
+          .fromTo(
+            '.comparison-assembly',
+            { y: 110, x: 55, opacity: 0, filter: 'blur(14px)' },
+            { y: 0, opacity: 1, filter: 'blur(0px)', duration: 0.9 },
+            0.25,
+          )
+          .fromTo(
+            '.comparison-highlight',
+            { scaleY: 0.84, y: 35, opacity: 0 },
+            { scaleY: 1, y: 0, opacity: 1, duration: 0.75, transformOrigin: 'center bottom' },
+            0.35,
+          )
+          .fromTo(
+            '.comparison-feature, .comparison-check',
+            { opacity: 0, y: 8 },
+            { opacity: 1, y: 0, duration: 0.45, stagger: 0.025 },
+            0.65,
+          )
+          .fromTo(
+            '.comparison-sheet',
+            { clipPath: 'inset(0 19% 0 0 round 17px)' },
+            { clipPath: 'inset(0 0% 0 0 round 17px)', duration: 0.7 },
+            1,
+          )
+          .fromTo(
+            '.comparison-legacy',
+            { x: -75, opacity: 0, filter: 'blur(5px)' },
+            { x: 0, opacity: 1, filter: 'blur(0px)', duration: 0.7, stagger: 0.025 },
+            1,
+          )
+          .to('.comparison-assembly', { x: 0, duration: 0.7 }, 1);
+        const seek = gsap.quickTo(timeline, 'progress', { duration: 0.6, ease: 'power2.out' });
+        const sync = () => {
+          const progress = gsap.utils.clamp(
+            0,
+            1,
+            (innerHeight * 0.82 - section.getBoundingClientRect().top) / (innerHeight * 0.76),
+          );
+          section.dataset.revealProgress = progress.toFixed(3);
+          seek(progress);
+        };
+        const resize = new ResizeObserver(sync);
+        resize.observe(section);
+        window.addEventListener('scroll', sync, { passive: true });
+        window.addEventListener('resize', sync);
+        sync();
+        return () => {
+          resize.disconnect();
+          delete section.dataset.revealProgress;
+          window.removeEventListener('scroll', sync);
+          window.removeEventListener('resize', sync);
+        };
+      });
+      return () => media.revert();
     },
-    { scope: root, dependencies: [reduced], revertOnUpdate: true },
+    { scope: root },
   );
 
   return (
@@ -109,6 +114,9 @@ export function Comparison() {
         <div className="comparison-reference-heading">
           <span className="comparison-reference-eyebrow">{comparison.label}</span>
           <h2 id="comparison-title">
+            <span className="comparison-mobile-title">
+              One platform for the patient journey
+            </span>
             <span className="comparison-title-line">
               <span>{lead}.</span>
             </span>
@@ -152,15 +160,9 @@ export function Comparison() {
                       {dimension}
                     </th>
                     <td role="cell" className="comparison-check">
-                      <span className="comparison-label" aria-hidden="true">
-                        {site.name}
-                      </span>
                       {firstpass}
                     </td>
                     <td role="cell" className="comparison-legacy">
-                      <span className="comparison-label" aria-hidden="true">
-                        Traditional approach
-                      </span>
                       {traditional}
                     </td>
                   </tr>

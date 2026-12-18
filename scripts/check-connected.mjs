@@ -53,7 +53,7 @@ try {
     'Labels stay clear of the nodes after reveal',
   );
 
-  await expect(page.locator('#trust h2')).toHaveText('Fits into the systemsyou already run.');
+  await expect(page.locator('#trust h2')).toHaveText(trust.title);
   await expect(page.locator('#trust .trust-groups h3')).toHaveCount(3);
   await page.screenshot({ path: '/tmp/firstpass-connected-desktop.png' });
   await page.mouse.move(1050, 550);
@@ -80,111 +80,125 @@ try {
   );
   const mobile = await browser.newPage({
     viewport: { width: 390, height: 844 },
+    hasTouch: true,
+    isMobile: true,
     reducedMotion: 'reduce',
   });
   mobile.on('pageerror', (error) => errors.push(error.message));
   await mobile.goto(process.env.PREVIEW_URL || 'http://127.0.0.1:3000', {
     waitUntil: 'networkidle',
   });
-  await mobile
-    .locator('#trust')
-    .evaluate((el) =>
+  await mobile.evaluate(() => document.fonts.ready);
+  const section = mobile.locator('#trust');
+  const diagramLabels = section.locator('.phone-connections .intelligence-label');
+  const cards = section.locator('.readiness-card');
+  await expect(section.locator('h2')).toHaveText(trust.title);
+  await expect(cards).toHaveCount(trust.groups.length);
+  await expect(cards.locator('li:visible')).toHaveCount(0);
+  await expect(section.locator('.integration-contact-link')).toHaveAttribute(
+    'href',
+    '/security',
+  );
+  for (const width of [320, 390, 412, 440, 768]) {
+    await mobile.setViewportSize({ width, height: 844 });
+    await section.evaluate((el) =>
       scrollTo({ top: el.getBoundingClientRect().top + scrollY - 85, behavior: 'instant' }),
     );
-  await mobile.waitForTimeout(700);
-  const mobileBounds = await mobile.locator('#trust').boundingBox();
-  assert.ok(
-    Math.abs(mobileBounds.y - 85) < 5,
-    `Mobile screenshot shows the redesigned section (top=${mobileBounds.y})`,
-  );
-  await mobile.screenshot({ path: '/tmp/firstpass-connected-mobile.png' });
-  assert.ok(
-    await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
-    'Mobile has no horizontal overflow',
-  );
-  await expect(mobile.locator('#trust h2')).toBeVisible();
-  const mobileMap = mobile.locator('.intelligence-diagram');
-  const expectedLabels = [
-    trust.groups[2].title,
-    trust.groups[1].items[0],
-    trust.groups[1].title,
-    trust.groups[0].title,
-  ];
-  for (const width of [320, 390, 768]) {
-    await mobile.setViewportSize({ width, height: 844 });
-    await expect(mobileMap).toBeVisible();
-    await expect(mobileMap.locator('.intelligence-label span')).toHaveText(expectedLabels);
-    const bounds = await mobileMap.boundingBox();
-    await expect(mobileMap.locator('svg')).toHaveAttribute('viewBox', '0 0 1000 420');
-    await expect(mobileMap.locator('.intelligence-node')).toHaveCount(4);
-    await expect(mobile.locator('.intelligence-mobile-network')).toHaveCount(0);
-    for (const label of await mobileMap
-      .locator('.intelligence-label, .intelligence-core-label > span')
-      .all()) {
-      const rect = await label.boundingBox();
-      assert.ok(
-        rect.x >= bounds.x && rect.x + rect.width <= bounds.x + bounds.width + 1,
-        `All labels fit at ${width}px`,
+    await expect(diagramLabels).toHaveText([
+      'EHR systems',
+      'Messaging',
+      'Practice management',
+      'Payment platforms',
+    ]);
+    await expect(section.locator('.phone-connections-core img')).toBeVisible();
+    const issues = await section.evaluate((section) => {
+      const errors = [];
+      const boxes = [];
+      const shell = section.querySelector('.section-shell').getBoundingClientRect();
+      const linkText = section.querySelector(
+        '.integration-contact-link .phone-connection-copy',
       );
-      assert.ok(
-        await label.evaluate(
-          (el) => parseFloat(getComputedStyle(el.querySelector('span') || el).fontSize) >= 14,
-        ),
-      );
-      assert.ok(
-        await label.evaluate(
-          (el) => el.scrollWidth <= el.clientWidth && el.scrollHeight <= el.clientHeight,
-        ),
-      );
-    }
-    assert.ok(
-      await mobileMap
-        .locator('.intelligence-spoke')
-        .first()
-        .evaluate((el) => {
-          const style = getComputedStyle(el);
-          return parseFloat(style.strokeWidth) >= 1 && Number(style.opacity) >= 0.8;
-        }),
-      'Connecting lines remain strong at mobile size',
-    );
-    assert.ok(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      if (Math.abs(linkText.getBoundingClientRect().left - shell.left) > 1)
+        errors.push('Security link is indented');
+      const controls = section.querySelectorAll('summary');
+      for (const row of controls) {
+        const box = row.getBoundingClientRect();
+        if (box.height < 44 || box.width < shell.width - 1)
+          errors.push('Incomplete touch area: ' + row.innerText);
+      }
+      for (const item of section.querySelectorAll(
+        '.intelligence-label, .phone-connections-core img, summary h3, .readiness-lead, .readiness-toggle, .integration-contact-link',
+      )) {
+        const box = item.getBoundingClientRect();
+        const name = item.innerText || item.className;
+        if (
+          !box.width ||
+          !box.height ||
+          box.left < shell.left - 1 ||
+          box.right > shell.right + 1 ||
+          item.scrollWidth > item.clientWidth + 1 ||
+          item.scrollHeight > item.clientHeight + 1
+        )
+          errors.push(name + ' clipped');
+        if (parseFloat(getComputedStyle(item).fontSize) < 14)
+          errors.push(name + ' is too small');
+        if (
+          item.matches('.intelligence-label') &&
+          box.height > 2 * parseFloat(getComputedStyle(item).lineHeight) + 1
+        )
+          errors.push(name + ' wraps inside a word');
+        for (const [other, label] of boxes) {
+          if (
+            box.left < other.right - 1 &&
+            box.right > other.left + 1 &&
+            box.top < other.bottom - 1 &&
+            box.bottom > other.top + 1
+          )
+            errors.push(name + ' overlaps ' + label);
+        }
+        boxes.push([box, name]);
+      }
+      if (document.documentElement.scrollWidth > innerWidth + 1) errors.push('Page overflow');
+      return errors;
+    });
+    assert.deepEqual(issues, [], width + 'px connection map and controls');
+    if (width === 390)
+      await section.screenshot({ path: '/tmp/firstpass-connected-mobile.png' });
   }
+
   await mobile.setViewportSize({ width: 390, height: 844 });
   await mobile.emulateMedia({ reducedMotion: 'no-preference' });
-  await mobile
-    .locator('.intelligence-architecture')
-    .evaluate((el) => scrollTo(0, el.getBoundingClientRect().top + scrollY - 130));
-  await expect
-    .poll(() =>
-      mobileMap
-        .locator('.intelligence-spoke')
-        .first()
-        .evaluate((el) => parseFloat(getComputedStyle(el).strokeDashoffset)),
-    )
-    .toBeLessThan(0.01);
-  const satellite = mobileMap.locator('.intelligence-node-position').last();
-  const pose = await satellite.getAttribute('transform');
-  await expect.poll(() => satellite.getAttribute('transform')).not.toBe(pose);
-  await mobile
-    .locator('.intelligence-architecture')
-    .screenshot({ path: '/tmp/firstpass-connected-mobile-clear.png' });
-  await mobile.emulateMedia({ reducedMotion: 'reduce' });
-  const cards = mobile.locator('.readiness-card');
-  await expect(cards).toHaveCount(3);
-  await expect(cards.locator('li:visible')).toHaveCount(0);
+  await expect(section.locator('.intelligence-architecture')).toHaveCount(0);
+  await expect(diagramLabels).toHaveCount(4);
   for (let index = 0; index < trust.groups.length; index++) {
     const card = cards.nth(index);
-    await expect(card.locator('h3')).toHaveText(trust.groups[index].title);
-    await expect(card.locator('.readiness-lead')).toHaveText(trust.groups[index].items[0]);
-    await card.locator('summary').focus();
-    await mobile.keyboard.press('Enter');
-    await expect(card.locator('li:visible')).toHaveText(trust.groups[index].items.slice(1));
-    await mobile.keyboard.press('Enter');
+    const summary = card.locator('summary');
+    const group = trust.groups[index];
+    await expect(summary.locator('h3')).toHaveText(group.title);
+    await expect(summary.locator('.readiness-lead')).toHaveText(group.items[0]);
+    await summary.locator('h3').tap();
+    await expect(card.locator('li:visible')).toHaveText(group.items.slice(1));
+    await summary.locator('.readiness-lead').tap();
+    await expect(card.locator('li:visible')).toHaveCount(0);
+    await summary.press('Enter');
+    await expect(card.locator('li:visible')).toHaveText(group.items.slice(1));
+    await summary.press('Space');
     await expect(card.locator('li:visible')).toHaveCount(0);
   }
+
+  const fallback = await browser.newPage({
+    viewport: { width: 320, height: 568 },
+    javaScriptEnabled: false,
+  });
+  await fallback.goto(process.env.PREVIEW_URL || 'http://127.0.0.1:3000');
+  await expect(fallback.locator('#trust .intelligence-label:visible')).toHaveCount(4);
+  await fallback.locator('#trust summary').first().press('Enter');
+  await expect(fallback.locator('#trust li:visible')).toHaveText(
+    trust.groups[0].items.slice(1),
+  );
   assert.deepEqual(errors, []);
   console.log(
-    'Passed: four-spoke reveal, reverse scroll, pointer depth, complete reduced-motion diagram, shared desktop SVG on mobile at 320/390/768px, mobile assembly and depth motion, Firstpass content, mobile layout, and clean rendering.',
+    'Passed: four-spoke reveal, reverse scroll, pointer depth, complete reduced-motion diagram, static phone map at 320/390/412/440/768px, all 15 source features, touch, keyboard and JavaScript-disabled disclosures.',
   );
 } finally {
   await browser.close();

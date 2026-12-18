@@ -36,7 +36,11 @@ export function JourneyMetrics({ stage }: { stage: number }) {
           {preparation.map(([label, value]) => (
             <div className="journey-preparation-step" key={label}>
               <div className="journey-preparation-track">
-                <div style={{ height: `${value}%` }} />
+                <div
+                  style={
+                    { height: `${value}%`, '--completion': `${value}%` } as React.CSSProperties
+                  }
+                />
                 <span className="journey-chart-dot" style={{ bottom: `${value}%` }} />
               </div>
               <strong>{value}%</strong>

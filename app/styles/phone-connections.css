@@ -1,0 +1,325 @@
+/* The entire summary is a native disclosure. Keep the original desktop card
+   layout, including its bottom action, without a second set of controls. */
+.phone-connections,
+.phone-connection-copy,
+.readiness-details > .readiness-card-heading::after {
+  display: none;
+}
+
+.home-page .readiness-details {
+  border: 0;
+}
+
+.home-page .readiness-details > .readiness-card-heading {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0 14px;
+  padding: 0;
+}
+
+.readiness-card-heading h3 {
+  color: var(--foreground);
+}
+
+.readiness-card-heading .readiness-lead,
+.readiness-toggle {
+  grid-column: 1 / -1;
+}
+
+.readiness-toggle {
+  border-top: 1px solid #e7e1ef;
+}
+
+.readiness-toggle > span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 12px 0;
+}
+
+.readiness-toggle > span::after {
+  content: '+';
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #63548e;
+}
+
+.readiness-toggle > .when-open::after {
+  content: '−';
+}
+
+@media (max-width: 1000px) {
+  .home-page .readiness-details > .readiness-card-heading {
+    column-gap: 10px;
+  }
+}
+
+@media (min-width: 801px) and (max-width: 1120px) {
+  .connected-section .readiness-card-heading h3 {
+    display: flex;
+    align-items: center;
+    min-height: 3.2rem;
+  }
+}
+
+@media (max-width: 800px) {
+  .home-page .desktop-connection-copy,
+  .home-page .readiness-heading,
+  .home-page .architecture-heading br {
+    display: none;
+  }
+
+  .home-page .phone-connection-copy {
+    display: inline;
+  }
+
+  .home-page :is(#trust, #integrations) .section-shell {
+    width: calc(100% - 2 * clamp(22px, 5.5vw, 24px));
+    max-width: 640px;
+    text-align: left;
+  }
+
+  .home-page :is(#trust, #integrations) h2 {
+    max-width: 22ch;
+    margin: 0;
+    color: var(--home-ink);
+    font-size: var(--phone-heading, clamp(1.875rem, 8vw, 2.25rem));
+    font-weight: 500;
+    letter-spacing: -0.045em;
+    line-height: 1.09;
+    text-align: left;
+    text-wrap: balance;
+  }
+
+  .home-page .connected-section {
+    background: #fff;
+  }
+
+  /* HTML labels occupy their own cells. The connectors have no text layer to
+     scale, translate or wait for while the page is being scrolled. */
+  .phone-connections {
+    display: grid;
+    grid-template-columns: 1fr clamp(4rem, min(26vw, 100% - 13rem), 9rem) 1fr;
+    grid-template-rows: repeat(2, 1fr);
+    align-items: center;
+    column-gap: 7px;
+    max-width: 29rem;
+    min-height: 7.5rem;
+    margin: 20px auto;
+  }
+
+  .phone-connections-core {
+    position: relative;
+    display: grid;
+    place-items: center;
+    grid-column: 2;
+    grid-row: 1 / -1;
+    align-self: stretch;
+    color: #8a80dc;
+  }
+
+  .phone-connections-core svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .phone-connections-core > span {
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #fff;
+    border: 1px solid var(--brand-blue-border);
+    box-shadow:
+      0 0 0 5px #eeecff8c,
+      0 5px 14px #39319216;
+  }
+
+  .phone-connections .intelligence-label {
+    position: static;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    color: #413b60;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  .phone-connections .intelligence-label:nth-child(even) {
+    text-align: right;
+  }
+
+  .home-page .connected-section .architecture-capabilities {
+    margin: 0;
+  }
+
+  .home-page .connected-section .trust-groups.readiness-cards {
+    gap: 0;
+    border-top: 1px solid var(--home-rule);
+  }
+
+  .home-page .connected-section .trust-groups.readiness-cards > .readiness-card {
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid var(--home-rule);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .home-page .readiness-details > .readiness-card-heading {
+    grid-template-columns: 24px minmax(0, 1fr) 22px;
+    gap: 2px 12px;
+    padding: 16px 0;
+  }
+
+  .home-page .readiness-icon,
+  .home-page .readiness-toggle {
+    grid-row: 1 / 3;
+    width: auto;
+    height: auto;
+    border: 0;
+    color: var(--brand-blue-hover);
+    background: none;
+  }
+
+  .home-page .readiness-icon {
+    grid-column: 1;
+    align-self: start;
+    margin-top: 1px;
+  }
+
+  .home-page .connected-section .readiness-card-heading h3 {
+    font-size: 1.125rem;
+    line-height: 1.35;
+    font-weight: 550;
+    letter-spacing: -0.025em;
+  }
+
+  .home-page .connected-section .readiness-lead {
+    grid-column: 2;
+    margin: 0;
+    color: var(--home-copy);
+    font-size: 1rem;
+    line-height: 1.45;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  .home-page .readiness-toggle {
+    grid-column: 3;
+  }
+
+  .readiness-toggle > span {
+    position: relative;
+    justify-content: center;
+    min-height: 22px;
+    padding: 0;
+  }
+
+  /* The indicator stays inside its column regardless of font metrics. */
+  .readiness-toggle > :is(.when-closed, .when-open)::after,
+  .readiness-toggle > .when-closed::before {
+    content: '';
+    position: absolute;
+    width: 14px;
+    border-top: 2px solid currentColor;
+    color: inherit;
+  }
+
+  .readiness-toggle > .when-closed::before {
+    transform: rotate(90deg);
+  }
+
+  .home-page .connected-section .readiness-details ul {
+    gap: 8px;
+    margin: 0;
+    padding: 0 0 18px 36px;
+  }
+
+  .home-page .connected-section .readiness-details li {
+    color: var(--home-copy);
+    font-size: 1rem;
+    line-height: 1.45;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  /* A quiet two-column directory. The provider names are content, not links. */
+  .home-page .ecosystem-section {
+    background: #f6f6fc;
+  }
+
+  .home-page .ecosystem-section[data-view='names'] .ecosystem-arc {
+    margin-top: 24px;
+  }
+
+  .home-page .ecosystem-section[data-view='names'] .ecosystem-providers {
+    gap: 0 clamp(14px, 5vw, 28px);
+  }
+
+  .home-page .ecosystem-section[data-view='names'] .ecosystem-provider {
+    min-height: 48px;
+    padding: 10px 0;
+    justify-items: start;
+    border: 0;
+    border-top: 1px solid #d9d9ea;
+    border-radius: 0;
+    background: none;
+  }
+
+  .home-page .ecosystem-section[data-view='names'] .ecosystem-provider-name {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--home-ink);
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .home-page .ecosystem-copy {
+    margin-top: 18px;
+    text-align: left;
+  }
+
+  .home-page .ecosystem-section .ecosystem-copy .ecosystem-description {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  .home-page :is(#trust, #integrations) .integration-contact-link {
+    margin: 12px 0 0;
+    padding: 10px 0;
+    min-height: 44px;
+    max-width: 100%;
+    color: var(--brand-blue-hover);
+    text-decoration: none;
+    letter-spacing: -0.015em;
+  }
+
+  .home-page :is(#trust, #integrations) .integration-contact-link:is(:focus-visible, :hover) {
+    text-decoration: underline;
+  }
+
+  .integration-contact-link > .phone-connection-copy {
+    flex-shrink: 1;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 800px) {
+  .home-page .ecosystem-section[data-view='names'] .ecosystem-providers {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

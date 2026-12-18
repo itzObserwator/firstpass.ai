@@ -110,114 +110,108 @@ try {
   await mobile.goto(origin, { waitUntil: 'networkidle' });
   const mobileHero = mobile.locator('.hospital-hero');
   const mobileModel = mobile.locator('.hospital-model');
-  await expect(mobileModel).toHaveAttribute('data-model-mode', 'model', { timeout: 60000 });
-  await expect(mobileModel).toHaveAttribute('data-asset-source', 'blender-glb');
-  assert.ok(
-    mobileModels.some((url) => url.endsWith('firstpass-hospital-v4.glb')),
-    'Phones load the real model',
-  );
-  await expect(mobileHero.locator('canvas')).toHaveCount(1);
-  const mobileTravel = await mobileHero.evaluate(
-    (el) => el.offsetHeight - el.querySelector('.hospital-stage').offsetHeight,
-  );
-  assert.ok(mobileTravel >= 1200, 'Touch hero has a continuous scroll runway');
-  assert.equal(
-    await mobile.locator('.hospital-stage').evaluate((el) => getComputedStyle(el).position),
-    'sticky',
-  );
-  const mobileSeek = async (progress) => {
-    await mobile.evaluate(
-      (y) => scrollTo({ top: y, behavior: 'instant' }),
-      mobileTravel * progress,
+  const tabs = mobile.getByRole('tablist', { name: 'Explore the patient journey' });
+  const tour = mobileHero.locator('.hospital-tour');
+  const still = mobileHero.locator('.hospital-fallback');
+  await expect(mobileHero).toHaveAttribute('data-scroll-mode', 'manual');
+  await expect(mobileHero.locator('canvas')).toHaveCount(0);
+  await expect(tour).toHaveAccessibleName('View in 3D');
+  await expect(still).toHaveAttribute('src', '/images/patient-reception.webp');
+  await expect(mobileHero.locator('.hospital-stage')).toHaveCSS('position', 'relative');
+
+  const checkLayout = async (width, height) => {
+    await mobile.setViewportSize({ width, height });
+    await mobile.waitForFunction(
+      ([w, h]) => innerWidth === w && innerHeight === h,
+      [width, height],
     );
+    await mobile.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
     await expect
       .poll(
-        async () =>
-          Math.abs(Number(await mobileModel.getAttribute('data-progress')) - progress),
-        { timeout: 15000 },
+        () =>
+          mobileHero.evaluate((el) => {
+            const stage = el.querySelector('.hospital-stage');
+            return (
+              Math.abs(stage.offsetHeight - innerHeight) <= 1 &&
+              stage.offsetHeight === el.offsetHeight
+            );
+          }),
+        { message: `One screen at ${width} × ${height}` },
       )
-      .toBeLessThan(0.006);
+      .toBe(true);
+    const issues = await mobileHero.evaluate((el) => {
+      const rect = (selector) => el.querySelector(selector).getBoundingClientRect();
+      const issues = [];
+      if (document.documentElement.scrollWidth > innerWidth + 1)
+        issues.push('horizontal scroll');
+      if (
+        rect('h1').top <
+        document.querySelector('.site-header').getBoundingClientRect().bottom - 1
+      )
+        issues.push('title covered by header');
+      const lineHeight = parseFloat(getComputedStyle(el.querySelector('h1')).lineHeight);
+      if (rect('h1').height > 2 * lineHeight + 1) issues.push('title exceeds two lines');
+      if (rect('.hospital-caption').bottom >= rect('.hospital-stops').top)
+        issues.push('caption overlaps room controls');
+      const art = rect('.hospital-visual');
+      const button = rect('.hospital-tour');
+      if (
+        button.bottom > art.bottom ||
+        button.top < art.top ||
+        button.left < art.left ||
+        button.right > art.right
+      )
+        issues.push('3D button outside art');
+      for (const control of el.querySelectorAll('button, a')) {
+        const box = control.getBoundingClientRect();
+        if (
+          box.height < 44 ||
+          box.width < 44 ||
+          box.bottom > innerHeight + 1 ||
+          box.left < 0 ||
+          box.right > innerWidth + 1
+        )
+          issues.push(control.textContent.trim());
+      }
+      return issues;
+    });
+    assert.deepEqual(issues, [], `Hero at ${width} × ${height}: ${issues.join(', ')}`);
+    await expect(mobileHero.locator('.hospital-opening')).toHaveCSS('opacity', '1');
+    await expect(mobileHero.locator('.hospital-caption')).toHaveCSS('visibility', 'visible');
   };
-  const tabs = mobile.getByRole('tablist', { name: 'Explore the patient journey' });
-  await tabs.getByRole('tab', { name: /Consultation/ }).click();
-  await expect(mobileHero).toHaveAttribute('data-stop', 'opd');
-  await expect
-    .poll(async () => Number(await mobileModel.getAttribute('data-camera-z')), {
-      timeout: 15000,
-    })
-    .toBeLessThan(-7.5);
-  await mobile.getByRole('tab', { name: /Consultation/ }).press('ArrowRight');
-  await expect(mobile.getByRole('tab', { name: /Diagnostics/ })).toBeFocused();
-  await expect(mobileHero).toHaveAttribute('data-stop', 'diagnostics');
-  await expect
-    .poll(async () => Number(await mobileModel.getAttribute('data-camera-z')), {
-      timeout: 15000,
-    })
-    .toBeLessThan(-18);
-  await expect(mobile.locator('.hospital-opening')).toHaveCSS('opacity', '0');
-  await expect(mobile.locator('.hospital-caption')).toHaveCSS('visibility', 'visible');
-  const clearance = await mobile.evaluate(
-    () =>
-      document.querySelector('.hospital-caption').getBoundingClientRect().bottom <
-      document.querySelector('.hospital-stops').getBoundingClientRect().top,
-  );
-  assert.ok(clearance, 'Mobile caption stays clear of touch controls');
+
+  await checkLayout(390, 844);
   await mobile.screenshot({ path: '/tmp/firstpass-patient-mobile.png' });
-  await mobileSeek(0);
+  await tabs.getByRole('tab', { name: /Consultation/ }).tap();
+  await expect(still).toHaveAttribute('src', '/images/patient-opd.webp');
+  await tabs.getByRole('tab', { name: /Consultation/ }).press('ArrowRight');
+  await expect(tabs.getByRole('tab', { name: /Diagnostics/ })).toBeFocused();
+  await expect(still).toHaveAttribute('src', '/images/patient-diagnostics.webp');
+  assert.equal(
+    await mobile.evaluate(() => scrollY),
+    0,
+    'Changing rooms does not scroll the page',
+  );
+
   const client = await touch.newCDPSession(mobile);
-  await client.send('Input.synthesizeScrollGesture', {
-    x: 195,
-    y: 420,
-    yDistance: -600,
-    speed: 650,
-    gestureSourceType: 'touch',
-  });
-  await expect
-    .poll(async () => Number(await mobileHero.getAttribute('data-walk-progress')), {
-      timeout: 15000,
-    })
-    .toBeGreaterThan(0.25);
-  await expect
-    .poll(async () => Number(await mobileModel.getAttribute('data-camera-z')), {
-      timeout: 15000,
-    })
-    .toBeLessThan(0);
-  await client.send('Input.synthesizeScrollGesture', {
-    x: 195,
-    y: 420,
-    yDistance: 600,
-    speed: 650,
-    gestureSourceType: 'touch',
-  });
-  await expect
-    .poll(async () => Number(await mobileModel.getAttribute('data-camera-z')), {
-      timeout: 15000,
-    })
-    .toBeGreaterThan(5.8);
-  for (const viewport of [
-    { width: 320, height: 740 },
-    { width: 768, height: 1024 },
-    { width: 844, height: 390 },
-  ]) {
-    await mobile.setViewportSize(viewport);
-    await mobile.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
-    await expect(mobileModel).toHaveAttribute('data-model-mode', 'model');
-    assert.ok(
-      await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
-      'Phone/tablet/orientation fits',
-    );
-    const distance = await mobileHero.evaluate(
-      (el) => el.offsetHeight - el.querySelector('.hospital-stage').offsetHeight,
-    );
-    await mobile.evaluate((y) => scrollTo({ top: y, behavior: 'instant' }), distance * 0.94);
-    await expect
-      .poll(async () => Number(await mobileModel.getAttribute('data-camera-z')), {
-        timeout: 15000,
-      })
-      .toBeLessThan(-18);
-  }
+  const swipe = (distance) =>
+    client.send('Input.synthesizeScrollGesture', {
+      x: 195,
+      y: 420,
+      yDistance: distance,
+      speed: 650,
+      gestureSourceType: 'touch',
+    });
+  await swipe(-600);
+  await expect(mobile.locator('#journey')).toBeInViewport();
+  await expect(mobileHero).toHaveAttribute('data-stop', 'diagnostics');
+  await swipe(600);
+  await expect.poll(() => mobile.evaluate(() => scrollY)).toBeLessThan(5);
+  await expect(mobileHero).toHaveAttribute('data-stop', 'diagnostics');
+
   for (const [width, height] of [
     [320, 568],
+    [320, 740],
     [360, 640],
     [360, 800],
     [375, 667],
@@ -227,34 +221,123 @@ try {
     [412, 915],
     [414, 896],
     [430, 932],
+    [438, 950],
+    [440, 956],
     [390, 800],
     [390, 801],
   ]) {
-    await mobile.setViewportSize({ width, height });
-    await mobile.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
-    await expect(mobileHero).toHaveAttribute('data-stop', 'reception');
-    for (const tab of await tabs.getByRole('tab').all())
-      await expect(tab).toBeInViewport({ ratio: 1 });
-    await tabs.getByRole('tab', { name: /Consultation/ }).click();
-    await expect
-      .poll(async () =>
-        Math.abs(Number(await mobileHero.getAttribute('data-walk-progress')) - 0.51),
-      )
-      .toBeLessThan(0.01);
-    await mobile.setViewportSize({ width: height, height: width });
-    await expect
-      .poll(() =>
-        mobileHero.evaluate((el) => el.querySelector('.hospital-stage').offsetHeight),
-      )
-      .toBe(width);
-    for (const tab of await tabs.getByRole('tab').all())
-      await expect(tab).toBeInViewport({ ratio: 1 });
+    await checkLayout(width, height);
+    await tabs.getByRole('tab', { name: /Consultation/ }).tap();
+    await expect(mobileHero).toHaveAttribute('data-stop', 'opd');
+    await checkLayout(height, width);
     await expect(tabs.getByRole('tab', { name: /Consultation/ })).toHaveAttribute(
       'aria-selected',
       'true',
     );
+    await tabs.getByRole('tab', { name: /Reception/ }).tap();
   }
+  await checkLayout(768, 1024);
+  await checkLayout(390, 844);
+  assert.deepEqual(
+    mobileModels,
+    [],
+    'Touch browsing, scrolling and rotating need no model downloads',
+  );
+
+  // Keep the network request pending to exercise a slow connection deterministically.
+  let release;
+  const gate = new Promise((resolve) => {
+    release = resolve;
+  });
+  await mobile.route('**/models/firstpass-hospital-v4.glb', async (route) => {
+    await gate;
+    await route.continue();
+  });
+  const baseline = await mobileHero.locator('.hospital-stops').boundingBox();
+  await tour.tap();
+  await expect(tour).toHaveAccessibleName('Loading 3D…');
+  await tabs.getByRole('tab', { name: /Consultation/ }).tap();
+  await expect(still).toHaveAttribute('src', '/images/patient-opd.webp');
+  assert.deepEqual(await mobileHero.locator('.hospital-stops').boundingBox(), baseline);
+  release();
+  await expect(mobileModel).toHaveAttribute('data-model-mode', 'model', { timeout: 60000 });
+  await expect(mobileModel).toHaveAttribute('data-asset-source', 'blender-glb');
+  assert.ok(
+    mobileModels.some((url) => url.endsWith('firstpass-hospital-v4.glb')),
+    'Explicit 3D loads the real model',
+  );
+  await expect(mobileHero.locator('canvas')).toHaveCount(1);
+  await expect(tour).toHaveAccessibleName('Exit 3D');
+  await expect
+    .poll(async () => Number(await mobileModel.getAttribute('data-camera-z')), {
+      timeout: 15000,
+    })
+    .toBeLessThan(-7.5);
+  await tabs.getByRole('tab', { name: /Consultation/ }).press('ArrowRight');
+  await expect(tabs.getByRole('tab', { name: /Diagnostics/ })).toBeFocused();
+  await expect(mobileHero).toHaveAttribute('data-stop', 'diagnostics');
+  await expect
+    .poll(async () => Number(await mobileModel.getAttribute('data-camera-z')), {
+      timeout: 15000,
+    })
+    .toBeLessThan(-18);
+  assert.deepEqual(await mobileHero.locator('.hospital-stops').boundingBox(), baseline);
+  for (const [width, height] of [
+    [320, 740],
+    [768, 1024],
+    [844, 390],
+  ]) {
+    await checkLayout(width, height);
+    await expect(mobileModel).toHaveAttribute('data-model-mode', 'model');
+    await expect
+      .poll(async () => Number(await mobileModel.getAttribute('data-camera-z')), {
+        timeout: 15000,
+      })
+      .toBeLessThan(-18);
+  }
+  await tabs.getByRole('tab', { name: /Reception/ }).tap();
+  await expect
+    .poll(async () => Number(await mobileModel.getAttribute('data-camera-z')), {
+      timeout: 15000,
+    })
+    .toBeGreaterThan(2);
+  await tour.tap();
+  await expect(mobileHero.locator('canvas')).toHaveCount(0);
+  await expect(still).toHaveAttribute('src', '/images/patient-reception.webp');
   await touch.close();
+
+  const failedModel = await browser.newPage({
+    viewport: { width: 440, height: 956 },
+    hasTouch: true,
+    isMobile: true,
+  });
+  // Fiber's createRoot uses window.reportError even for errors handled by
+  // the scene boundary. Only the deliberately broken request may report one.
+  const failureReports = [];
+  let aborted = 0;
+  failedModel.on('pageerror', (e) => failureReports.push(e.message));
+  await failedModel.route('**/models/firstpass-hospital-v4.glb', (route) => {
+    aborted++;
+    return route.abort();
+  });
+  await failedModel.goto(origin, { waitUntil: 'networkidle' });
+  await failedModel.locator('.hospital-tour').tap();
+  await expect(failedModel.locator('.hospital-tour')).toHaveAccessibleName('3D unavailable', {
+    timeout: 15000,
+  });
+  await expect(failedModel.locator('.hospital-hero canvas')).toHaveCount(0);
+  await failedModel.getByRole('tab', { name: /Diagnostics/ }).tap();
+  await expect(failedModel.locator('.hospital-fallback')).toHaveAttribute(
+    'src',
+    '/images/patient-diagnostics.webp',
+  );
+  await expect(failedModel.locator('.hospital-scroll')).toBeInViewport({ ratio: 1 });
+  await failedModel.close();
+  assert.equal(aborted, 1, 'The simulated model failure actually ran');
+  assert.deepEqual(failureReports, [
+    'Could not load /models/firstpass-hospital-v4.glb: Failed to fetch',
+  ]);
+
   const reducedTouch = await browser.newContext({
     viewport: { width: 390, height: 844 },
     hasTouch: true,
@@ -273,6 +356,7 @@ try {
     'static',
   );
   assert.deepEqual(reducedRequests, [], 'Reduced-motion touch does not download models');
+  await expect(reducedMobile.locator('.hospital-tour')).toHaveCount(0);
   await reducedMobile.getByRole('tab', { name: /Consultation/ }).click();
   await expect(reducedMobile.locator('.hospital-fallback')).toHaveAttribute(
     'src',
@@ -292,6 +376,7 @@ try {
     Object.defineProperty(navigator, 'connection', { value: { saveData: true } }),
   );
   await saver.goto(origin, { waitUntil: 'networkidle' });
+  await expect(saver.locator('.hospital-tour')).toHaveCount(0);
   await saver.getByRole('tab', { name: 'Diagnostics' }).click();
   await expect(saver.locator('.hospital-fallback')).toHaveAttribute(
     'src',
@@ -318,6 +403,8 @@ try {
   const fallback = await noWebgl.newPage();
   await fallback.goto(origin, { waitUntil: 'networkidle' });
   await expect(fallback.locator('.hospital-hero canvas')).toHaveCount(0);
+  await fallback.locator('.hospital-tour').tap();
+  await expect(fallback.locator('.hospital-tour')).toHaveAccessibleName('3D unavailable');
   await fallback.getByRole('tab', { name: /Diagnostics/ }).click();
   await expect(fallback.locator('.hospital-fallback')).toHaveAttribute(
     'src',
@@ -339,7 +426,7 @@ try {
   await nojs.close();
   assert.deepEqual(errors, []);
   console.log(
-    'Passed: detailed hospital model, reception → consultation → diagnostics camera travel, direct journey-card handoff, no extra hero stages, reverse scrolling, five widths, actual forward/reverse touch gestures, responsive mobile 3D and orientation changes, room/keyboard controls, reduced-motion/no-WebGL/no-JavaScript fallbacks.',
+    'Passed: detailed hospital model, reception → consultation → diagnostics camera travel, direct journey-card handoff, no extra hero stages, reverse scrolling, five widths, actual forward/reverse touch gestures, single-screen touch layouts in both orientations, opt-in 3D and room/keyboard controls, reduced-motion/data-saver/no-WebGL/model-failure/no-JavaScript fallbacks.',
   );
 } finally {
   await browser.close();

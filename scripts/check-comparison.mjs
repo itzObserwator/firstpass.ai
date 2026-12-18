@@ -58,7 +58,14 @@ try {
     Number(await root.getAttribute('data-reveal-progress')) < 0.01,
     'Reverse scrolling resets the sequence',
   );
+  // Rotating a phone into a compact layout must tear down the hidden desktop
+  // entrance even when neither answer has entered the viewport yet.
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(root.locator('.comparison-assembly')).toHaveCSS('opacity', '1');
+  await expect(root.locator('.comparison-legacy').first()).toHaveCSS('opacity', '1');
+  await expect(root.locator('.comparison-mobile-title')).toBeVisible();
   await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 1440, height: 1000 });
   await root.evaluate((el) =>
     scrollTo({ top: el.getBoundingClientRect().top + scrollY - 85, behavior: 'instant' }),
   );
@@ -101,7 +108,11 @@ try {
       });
     const rows = mobile.locator(table + ' tbody tr');
     await expect(rows).toHaveCount(comparison.rows.length);
-    for (const width of [320, 360, 375, 390, 393, 412, 414, 430, 700, 701, 768]) {
+    await expect(mobile.locator(table).getByRole('columnheader')).toHaveCount(3);
+    await expect(mobile.locator(table).getByRole('rowheader')).toHaveCount(
+      comparison.rows.length,
+    );
+    for (const width of [320, 360, 375, 390, 393, 412, 414, 430, 700, 701, 768, 800, 801]) {
       await mobile.setViewportSize({ width, height: 844 });
       const issues = await rows.evaluateAll((rows) =>
         rows.flatMap((row) => {
@@ -126,9 +137,33 @@ try {
         [],
         path + ' must show both answers without panning at ' + width,
       );
-      await expect(rows.first().locator('.comparison-label:visible')).toHaveCount(
-        width <= 700 ? 2 : 0,
-      );
+      await expect(rows.locator('.comparison-label:visible')).toHaveCount(0);
+      if (width <= 800) {
+        const aligned = await mobile.locator(table).evaluate((table) => {
+          const headers = [...table.querySelectorAll('thead th')].slice(1);
+          const [first, second] = headers.map((node) => node.getBoundingClientRect());
+          return (
+            first.width > 0 &&
+            second.width > 0 &&
+            first.right <= second.left + 1 &&
+            headers.every((node) => node.scrollWidth <= node.clientWidth + 1) &&
+            [...table.querySelectorAll('tbody tr')].every((row) => {
+              const [label, left, right] = [...row.children].map((node) =>
+                node.getBoundingClientRect(),
+              );
+              return (
+                label.bottom <= left.top + 1 &&
+                Math.abs(left.top - right.top) < 1 &&
+                Math.abs(left.left - first.left) < 1 &&
+                Math.abs(right.left - second.left) < 1 &&
+                Math.abs(left.width - first.width) < 1 &&
+                Math.abs(right.width - second.width) < 1
+              );
+            })
+          );
+        });
+        assert.ok(aligned, path + ' keeps answers under shared headings at ' + width);
+      }
     }
   }
   assert.deepEqual(errors, []);

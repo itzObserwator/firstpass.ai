@@ -30,67 +30,96 @@
     column-gap: 24px;
   }
 }
+.contact-mobile-copy {
+  display: none;
+}
+
 @media (max-width: 800px) {
-  .contact-reference .contact-reference-grid {
-    grid-template-columns: 1fr;
-    gap: 18px;
-    padding: 28px 0 24px;
+  /* One invitation with one primary action. The former desktop showcase and
+     its inline pictures are outside the mobile reading and tab order. */
+  .home-page .closing-showcase,
+  .contact-reference .contact-wide-copy,
+  .home-page .contact-reference-rule {
+    display: none;
+  }
+  .home-page .closing-section.closing-reference {
+    padding-top: 0;
+    background: linear-gradient(180deg, #eeecff, #fcfcfe 380px);
+  }
+  .contact-reference .contact-mobile-copy {
+    display: block;
+  }
+  .closing-reference .contact-reference .contact-reference-grid {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 40px 32px;
+    gap: 20px;
   }
   .contact-reference .contact-reference-intro {
     grid-column: auto;
-    padding-bottom: 4px;
   }
-  .contact-reference .contact-reference-intro h2 {
+  .closing-reference .contact-reference .contact-reference-intro h2.contact-mobile-copy {
     max-width: none;
-    font-size: 30px;
-    line-height: 1.12;
+    font-size: var(--phone-heading, clamp(1.875rem, 8vw, 2.25rem));
+    line-height: 1.09;
+    font-weight: 550;
+    color: #242136;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
   }
-  .contact-reference .contact-reference-intro p {
+  .closing-reference .contact-reference .contact-reference-intro p.contact-mobile-copy {
     margin-top: 12px;
-    max-width: 30ch;
+    max-width: 48ch;
     font-size: 16px;
     line-height: 1.5;
+    color: #524e64;
+    text-wrap: pretty;
   }
   .contact-reference .contact-reference-column {
     align-items: stretch;
-    padding: 14px 0 0;
+    padding: 0;
     border: 0;
-    border-top: 1px solid #e3deec;
   }
-  .contact-reference .contact-reference-column h3 {
+  .contact-reference .contact-reference-column h3,
+  .contact-reference .contact-reference-column:nth-child(3) {
     display: none;
   }
   .contact-reference .contact-reference-column p {
-    margin: 6px 0 0;
+    margin: 10px 0 0;
+    max-width: 46ch;
     font-size: 16px;
     line-height: 1.5;
-    color: #625573;
+    color: #575268;
   }
-  .contact-reference .contact-reference-column a {
+  .closing-reference .contact-reference .contact-reference-column:nth-child(2) a {
     order: -1;
     justify-content: space-between;
-    min-height: 44px;
+    min-height: 52px;
     margin: 0;
-    padding: 8px 0;
+    padding: 12px 18px 12px 22px;
+    max-width: 380px;
     font-size: 16px;
-    font-weight: 500;
-  }
-  .contact-reference .contact-reference-column:nth-child(2) {
-    padding-top: 0;
-    border: 0;
-  }
-  .contact-reference .contact-reference-column:nth-child(2) a {
-    padding: 12px 16px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
     border-radius: 28px;
-    background: #5145ed;
+    background: var(--brand-blue);
     color: #fff;
+  }
+  .closing-reference .contact-reference .contact-reference-column:nth-child(2) a:active {
+    background: var(--brand-blue-hover);
   }
   .contact-reference .contact-reference-column:nth-child(2) a span {
     background: #fff;
-    color: #5145ed;
+    color: var(--brand-blue);
   }
-  .contact-reference .contact-reference-column:nth-child(3) {
-    display: none;
+  .closing-reference .contact-reference .site-footer {
+    padding-block: 24px 12px;
+  }
+  .closing-reference .contact-reference .site-footer > div {
+    gap: 12px;
+  }
+  .closing-reference .contact-reference .site-footer nav {
+    margin-top: 0;
+    gap: 0 16px;
   }
   .site-footer > div {
     display: flex;

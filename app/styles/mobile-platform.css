@@ -1,5 +1,3 @@
-/* Match the mobile homepage's reading rhythm on Platform, including opt-in depth.
-   The compact three-card cover is a visual preview, not long-form body copy. */
 @media (max-width: 800px) {
   .experience-page[data-page-kind='platform'] .exp-section {
     padding-block: clamp(48px, 9vw, 72px);
@@ -49,9 +47,67 @@
     display: grid;
     row-gap: 20px;
   }
+  /* A single care path with one example per stage. Full feature lists
+     follow in the journey panels. */
+  .platform-cover .platform-cover-phases {
+    grid-template-columns: 1fr;
+    width: 100%;
+    margin-inline: 0;
+    padding: 8px clamp(16px, 5vw, 28px);
+    gap: 0;
+    border-radius: 20px;
+    background: linear-gradient(120deg, #191837, #302969 65%, #494290);
+    color: white;
+  }
+  .platform-cover .platform-cover-card {
+    position: relative;
+    margin: 0;
+    padding: 13px 0 13px 56px;
+    display: block;
+    background: transparent;
+    box-shadow: none;
+    border: 0;
+    backdrop-filter: none;
+  }
+  .platform-cover-card:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 20px;
+    top: calc(50% + 20px);
+    height: calc(100% - 40px);
+    width: 1px;
+    background: #a8a4ff80;
+  }
+  .platform-cover .cover-phase-heading {
+    font-size: 18px;
+    font-weight: 500;
+    justify-content: flex-start;
+  }
+  .platform-cover .cover-phase-heading > span {
+    text-align: left;
+  }
+  .platform-cover .cover-phase-heading > svg {
+    position: absolute;
+    left: 0;
+    top: calc(50% - 20px);
+    width: 40px;
+    height: 40px;
+    padding: 9px;
+    color: #e1deff;
+    border: 1px solid #a8a4ff80;
+    background: #ffffff0d;
+    border-radius: 50%;
+  }
   .platform-cover .platform-cover-card .cover-phase-feature {
-    font-size: 13px;
-    text-wrap: balance;
+    display: block;
+    padding: 2px 0 0;
+    font-size: 16px;
+    color: #dfdcff;
+    border: 0;
+  }
+  .platform-cover .platform-cover-card .cover-phase-feature ~ .cover-phase-feature,
+  .platform-cover .cover-phase-rail {
+    display: none;
   }
   .experience-shared-footer[data-page-kind='platform'] .contact-reference-grid {
     padding-block: 80px;
@@ -84,16 +140,5 @@
 @media (max-width: 380px) {
   .experience-page .platform-sections {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  /* Keep the three care stages legible on narrow screens. The complete
-     features remain available in the matching patient journey panels. */
-  .platform-cover .platform-cover-card {
-    grid-template-rows: 1fr auto;
-  }
-  .platform-cover .platform-cover-card .cover-phase-feature {
-    display: none;
-  }
-  .platform-cover .cover-phase-rail {
-    padding-bottom: 2px;
   }
 }

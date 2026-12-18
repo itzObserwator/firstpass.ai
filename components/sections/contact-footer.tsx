@@ -25,6 +25,62 @@ function ContactArrow() {
   );
 }
 
+function desktopContactReveal(scope: HTMLElement) {
+  const timeline = gsap.timeline({
+    paused: true,
+    onComplete: () => {
+      scope.dataset.revealState = 'ready';
+    },
+  });
+  // The reference resolves each heading line before the smaller contact
+  // details. The landscape has its own scroll reveal below this text sequence.
+  timeline
+    .fromTo('.contact-reference-rule', { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0)
+    .fromTo(
+      '.contact-reference-title-line',
+      { opacity: 0, y: 14, filter: 'blur(12px)' },
+      {
+        opacity: 1,
+        y: 0,
+        filter: 'blur(0px)',
+        duration: 0.85,
+        stagger: 0.12,
+        ease: 'power2.out',
+      },
+      0,
+    )
+    .fromTo(
+      '.contact-reference-intro > p.contact-wide-copy',
+      { opacity: 0, y: 9, filter: 'blur(5px)' },
+      { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.65, ease: 'power2.out' },
+      0.25,
+    );
+  scope.querySelectorAll('.contact-reference-column').forEach((column, index) => {
+    const at = 0.16 + index * 0.18;
+    timeline
+      .fromTo(
+        column.querySelector('h3'),
+        { opacity: 0, y: 9, filter: 'blur(5px)' },
+        { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.6, ease: 'power2.out' },
+        at,
+      )
+      .fromTo(
+        column.querySelector('p'),
+        { opacity: 0, y: 7, filter: 'blur(4px)' },
+        { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.65, ease: 'power2.out' },
+        at + 0.12,
+      )
+      .fromTo(
+        column.querySelector('a'),
+        { opacity: 0, y: 7, filter: 'blur(3px)' },
+        { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.55, ease: 'power2.out' },
+        at + 0.3,
+      );
+  });
+  timeline.fromTo('.site-footer', { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0.65);
+  return timeline;
+}
+
 /** Final contact scene from the reference; links and copy remain Firstpass's. */
 export function ContactFooter({ children }: { children?: ReactNode }) {
   const root = useRef<HTMLElement>(null);
@@ -34,58 +90,6 @@ export function ContactFooter({ children }: { children?: ReactNode }) {
     () => {
       const scope = root.current;
       if (!scope || reduced) return;
-      const timeline = gsap.timeline({
-        paused: true,
-        onComplete: () => {
-          scope.dataset.revealState = 'ready';
-        },
-      });
-      // The reference resolves each heading line before the smaller contact
-      // details. The landscape has its own scroll reveal below this text sequence.
-      timeline
-        .fromTo('.contact-reference-rule', { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0)
-        .fromTo(
-          '.contact-reference-title-line',
-          { opacity: 0, y: 14, filter: 'blur(12px)' },
-          {
-            opacity: 1,
-            y: 0,
-            filter: 'blur(0px)',
-            duration: 0.85,
-            stagger: 0.12,
-            ease: 'power2.out',
-          },
-          0,
-        )
-        .fromTo(
-          '.contact-reference-intro > p',
-          { opacity: 0, y: 9, filter: 'blur(5px)' },
-          { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.65, ease: 'power2.out' },
-          0.25,
-        );
-      scope.querySelectorAll('.contact-reference-column').forEach((column, index) => {
-        const at = 0.16 + index * 0.18;
-        timeline
-          .fromTo(
-            column.querySelector('h3'),
-            { opacity: 0, y: 9, filter: 'blur(5px)' },
-            { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.6, ease: 'power2.out' },
-            at,
-          )
-          .fromTo(
-            column.querySelector('p'),
-            { opacity: 0, y: 7, filter: 'blur(4px)' },
-            { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.65, ease: 'power2.out' },
-            at + 0.12,
-          )
-          .fromTo(
-            column.querySelector('a'),
-            { opacity: 0, y: 7, filter: 'blur(3px)' },
-            { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.55, ease: 'power2.out' },
-            at + 0.3,
-          );
-      });
-      timeline.fromTo('.site-footer', { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0.65);
       const landscape = scope.querySelector<HTMLElement>('.contact-reference-landscape')!;
       const terrain = scope.querySelector<HTMLImageElement>('.contact-reference-waves')!;
       let wavesStarted = false;
@@ -128,15 +132,21 @@ export function ContactFooter({ children }: { children?: ReactNode }) {
           landscape.dataset.revealProgress = '0.000';
         }
       };
-      scope.dataset.revealState = 'waiting';
+      // Keep phone contact details available during a fast scroll and direct
+      // fragment navigation. Only the decorative wave animates on phones.
+      const media = gsap.matchMedia(scope);
+      let timeline: gsap.core.Timeline | undefined;
+      scope.dataset.revealState = 'ready';
       let playing = false;
       // Only settle the links and text. The decorative wave keeps its own timing.
       const showFocusedContent = () => {
+        if (!timeline) return;
         playing = true;
         timeline.progress(1).pause();
       };
       const sync = () => {
         syncWaves();
+        if (!timeline) return;
         const rect = scope.getBoundingClientRect();
         if (!playing && rect.top < innerHeight * 0.96 && rect.bottom > 0) {
           playing = true;
@@ -152,13 +162,23 @@ export function ContactFooter({ children }: { children?: ReactNode }) {
           scope.dataset.revealState = 'waiting';
         }
       };
+      media.add('(min-width: 801px)', () => {
+        timeline = desktopContactReveal(scope);
+        scope.dataset.revealState = 'waiting';
+        if (scope.contains(document.activeElement)) showFocusedContent();
+        sync();
+        return () => {
+          timeline = undefined;
+          playing = false;
+          scope.dataset.revealState = 'ready';
+        };
+      });
       const observer = new IntersectionObserver(sync, { threshold: [0, 0.15, 0.4] });
       observer.observe(scope);
       observer.observe(landscape);
       const resize = new ResizeObserver(sync);
       resize.observe(scope);
       scope.addEventListener('focusin', showFocusedContent);
-      if (scope.contains(document.activeElement)) showFocusedContent();
       terrain.addEventListener('load', sync);
       window.addEventListener('resize', sync);
       window.addEventListener('scroll', sync, { passive: true });
@@ -166,6 +186,7 @@ export function ContactFooter({ children }: { children?: ReactNode }) {
       return () => {
         observer.disconnect();
         resize.disconnect();
+        media.revert();
         scope.removeEventListener('focusin', showFocusedContent);
         delete scope.dataset.revealState;
         delete landscape.dataset.revealState;
@@ -183,7 +204,7 @@ export function ContactFooter({ children }: { children?: ReactNode }) {
       <div className="contact-reference-rule" />
       <div className="contact-reference-grid">
         <div className="contact-reference-intro contact-reference-copy">
-          <h2 aria-label={closing.secondary}>
+          <h2 className="contact-wide-copy" aria-label={closing.secondary}>
             <span className="contact-reference-title-line" aria-hidden="true">
               Talk to
             </span>{' '}
@@ -191,7 +212,12 @@ export function ContactFooter({ children }: { children?: ReactNode }) {
               a solutions expert
             </span>
           </h2>
-          <p>{buyerJourney.contact}</p>
+          <p className="contact-wide-copy">{buyerJourney.contact}</p>
+          <h2 className="contact-mobile-copy">See Firstpass in action</h2>
+          <p className="contact-mobile-copy">
+            Walk through scheduling, intake and follow-up in a demo tailored to your care
+            setting.
+          </p>
         </div>
         <div className="contact-reference-column contact-reference-copy">
           <h3>{site.cta}</h3>

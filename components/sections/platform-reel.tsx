@@ -7,6 +7,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { JourneySurface } from '@/components/visuals/journey-surface';
 import { capabilityDemoHref } from '@/content/demo-form';
+import { phoneWorkflows } from '@/content/buyer-journey';
 import { pillars, site } from '@/content/firstpass';
 import { useReelHover } from '@/hooks/use-reel-hover';
 import { Icon } from '@/components/shared/icon';
@@ -15,25 +16,21 @@ import { TabRail } from '@/components/shared/tab-rail';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-/** Both breakpoints share the same scroll choreography; travel fits their card gaps. */
-function populateReel(timeline: gsap.core.Timeline, panels: HTMLElement[], mobile = false) {
-  gsap.set(panels.slice(1), { autoAlpha: 0, y: mobile ? 8 : 35 });
+function populateReel(timeline: gsap.core.Timeline, panels: HTMLElement[]) {
+  gsap.set(panels.slice(1), { autoAlpha: 0, y: 35 });
   const cards = panels.flatMap((panel) => [
-    ...panel.querySelectorAll(
-      mobile ? '.pillar-copy, .pillar-float-card, .branch-note' : '.pillar-copy, .branch-note',
-    ),
+    ...panel.querySelectorAll('.pillar-copy, .branch-note'),
   ]);
-  if (mobile) gsap.set(cards, { rotation: 0 });
   timeline.fromTo(
     cards,
-    { autoAlpha: 0, y: mobile ? 8 : 16 },
+    { autoAlpha: 0, y: 16 },
     { autoAlpha: 1, y: 0, duration: 0.5, ease: 'power2.out' },
     0.12,
   );
   panels.forEach((panel, i) => {
     if (!i) return;
     timeline
-      .to(panels[i - 1], { autoAlpha: 0, y: mobile ? -8 : -30, duration: 0.25 }, i - 0.35)
+      .to(panels[i - 1], { autoAlpha: 0, y: -30, duration: 0.25 }, i - 0.35)
       .to(panel, { autoAlpha: 1, y: 0, duration: 0.35 }, i - 0.1);
   });
 }
@@ -42,9 +39,6 @@ function populateReel(timeline: gsap.core.Timeline, panels: HTMLElement[], mobil
 // Short landscape windows use the same selectable layout as reduced motion.
 export const desktopReel =
   '(min-width: 801px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)';
-export const mobileReel =
-  '(max-width: 800px) and (min-height: 568px) and (prefers-reduced-motion: no-preference)';
-
 // The ribbon follows the corresponding existing stage in the patient journey.
 const capabilityStages: Record<string, string> = {
   Access: 'Booked',
@@ -54,47 +48,7 @@ const capabilityStages: Record<string, string> = {
   Growth: 'Booked',
 };
 
-function measureMobileCards(section: HTMLElement, scene: HTMLElement, panels: HTMLElement[]) {
-  // Centre the complete composition, reserving the same space for every
-  // chapter so longer labels cannot move the portrait during the reel.
-  let measuring = true;
-  const fitComposition = () => {
-    if (!measuring) return;
-    section.style.setProperty('--reel-upper-height', '0px');
-    section.style.setProperty('--reel-lower-height', '0px');
-    for (const [selector, property] of [
-      ['.pillar-float-card', '--reel-upper-height'],
-      ['.branch-note-bottom', '--reel-lower-height'],
-    ]) {
-      const height = Math.max(
-        ...panels.map((panel) =>
-          Math.ceil(
-            parseFloat(getComputedStyle(panel.querySelector<HTMLElement>(selector)!).height),
-          ),
-        ),
-      );
-      section.style.setProperty(property, `${height}px`);
-    }
-  };
-  fitComposition();
-  const compositionSize = new ResizeObserver(fitComposition);
-  compositionSize.observe(scene);
-  // Mobile browsers can reflow text again when the scene becomes pinned.
-  // Observe intrinsic copy, rather than the reserved card boxes themselves.
-  section
-    .querySelectorAll(
-      '.pillar-float-card strong, .pillar-metric-label, .branch-note-bottom > p, .branch-notification-heading',
-    )
-    .forEach((node) => compositionSize.observe(node));
-  document.fonts.ready.then(fitComposition);
-  return () => {
-    measuring = false;
-    compositionSize.disconnect();
-    section.style.removeProperty('--reel-upper-height');
-    section.style.removeProperty('--reel-lower-height');
-  };
-}
-
+const workflowIcons = ['calendar', 'message', 'payment', 'heart', 'growth'] as const;
 function PillarMetric({
   pillar,
   persistent = false,
@@ -141,17 +95,14 @@ export function PlatformReel() {
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      mm.add({ mobile: mobileReel, desktop: desktopReel }, ({ conditions }) => {
-        const mobile = !!conditions?.mobile;
+      mm.add(desktopReel, () => {
         const section = root.current!;
-        const spacer = mobile ? undefined : desktopSpacer.current!;
-        const scene = section.querySelector<HTMLElement>('.branch-scene')!;
+        const spacer = desktopSpacer.current!;
         const panels = [...section.querySelectorAll<HTMLElement>('.pillar-slide')];
-        const mode = mobile ? 'is-mobile-reel' : 'is-desktop-reel';
+        const mode = 'is-desktop-reel';
         section.classList.add(mode);
-        const stopMeasuring = mobile ? measureMobileCards(section, scene, panels) : null;
         const timeline = gsap.timeline({ paused: true });
-        populateReel(timeline, panels, mobile);
+        populateReel(timeline, panels);
         let current = -1;
         const syncSelection = () => {
           const index = gsap.utils.clamp(
@@ -162,7 +113,6 @@ export function PlatformReel() {
           if (index === current) return;
           current = index;
           setActivePillar(String(index));
-          if (mobile) section.dataset.mobileReelIndex = String(index);
           panels.forEach((panel, i) => {
             const active = i === index;
             panel.inert = !active;
@@ -172,39 +122,19 @@ export function PlatformReel() {
         };
         timeline.eventCallback('onUpdate', syncSelection);
         syncSelection();
-        // Only the mobile scene uses a temporary spacer. Its tablist is
-        // outside the pin, but the scene's demo link may need focus restored.
-        let focused: HTMLElement | null = null;
-        const rememberFocus = () => {
-          const el = document.activeElement;
-          focused = el instanceof HTMLElement && scene.contains(el) ? el : null;
-        };
-        const restoreFocus = () => {
-          if (focused?.isConnected && document.activeElement === document.body) {
-            focused.focus({ preventScroll: true });
-          }
-          focused = null;
-        };
-        if (mobile) {
-          ScrollTrigger.addEventListener('refreshInit', rememberFocus);
-          ScrollTrigger.addEventListener('refresh', restoreFocus);
-        }
         let measuredWidth = innerWidth;
         let measuredHeight = innerHeight;
         const trigger = ScrollTrigger.create({
-          id: mobile ? 'mobile-pillar-reel' : 'pillar-reel',
-          trigger: mobile ? scene : section,
-          start: mobile ? 'top 68px' : 'top 80px',
-          end: mobile
-            ? () => `+=${Math.max(420, innerHeight * 0.7) * (panels.length - 1)}`
-            : '+=2400',
+          id: 'pillar-reel',
+          trigger: section,
+          start: 'top 80px',
+          end: '+=2400',
           pin: true,
           // A desktop refresh can run inside a tab's focus event after a
           // resize. Reuse the parent so GSAP never removes the focused tab.
           pinSpacer: spacer,
           animation: timeline,
           scrub: 0.7,
-          anticipatePin: mobile ? 1 : 0,
           invalidateOnRefresh: true,
           onRefresh: () => {
             measuredWidth = innerWidth;
@@ -235,17 +165,11 @@ export function PlatformReel() {
           syncSelection();
         };
         return () => {
-          if (mobile) {
-            ScrollTrigger.removeEventListener('refreshInit', rememberFocus);
-            ScrollTrigger.removeEventListener('refresh', restoreFocus);
-          }
           seek.current = null;
-          stopMeasuring?.();
           trigger.kill();
           spacer?.classList.remove('pin-spacer', 'pin-spacer-pillar-reel');
           timeline.kill();
           section.classList.remove(mode);
-          delete section.dataset.mobileReelIndex;
           panels.forEach((panel) => {
             panel.inert = false;
             panel.removeAttribute('aria-hidden');
@@ -279,6 +203,9 @@ export function PlatformReel() {
         id="capabilities"
         aria-label="Platform capabilities"
       >
+        <h2 className="phone-capabilities-title">
+          What can your team <span>automate?</span>
+        </h2>
         <TabRail>
           <Tabs.List
             className="compact-section-tabs capability-mobile-tabs"
@@ -295,15 +222,16 @@ export function PlatformReel() {
                 }}
                 onClick={() => seek.current?.(index)}
               >
-                {pillar.title}
+                <span className="wide-stage">{pillar.title}</span>
+                <span className="phone-stage">
+                  <Icon name={workflowIcons[index]} size={21} />
+                  {phoneWorkflows[index].label}
+                </span>
               </Tabs.Trigger>
             ))}
           </Tabs.List>
         </TabRail>
         <div className="branch-scene">
-          <div className="journey-mobile-arrival mobile-reel-portrait" aria-hidden="true">
-            <JourneySurface className="journey-mobile-destination" metric stage={stage} />
-          </div>
           <div className="pillar-surface-anchor">
             <JourneySurface className="pillar-surface-destination" metric stage={stage} />
           </div>
@@ -316,8 +244,14 @@ export function PlatformReel() {
                 <article className="pillar-slide" id={`pillar-${index}`} tabIndex={-1}>
                   <div className="pillar-copy">
                     <small>{String(index + 1).padStart(2, '0')} / 05</small>
-                    <h3>{pillar.title}</h3>
-                    <p>{pillar.description}</p>
+                    <h3>
+                      <span className="wide-stage">{pillar.title}</span>
+                      <span className="phone-stage">{phoneWorkflows[index].title}</span>
+                    </h3>
+                    <p>
+                      <span className="wide-stage">{pillar.description}</span>
+                      <span className="phone-stage">{phoneWorkflows[index].example}</span>
+                    </p>
                     <div className="pillar-agents">
                       {pillar.agents.map((agent) => (
                         <span key={agent}>
@@ -328,15 +262,6 @@ export function PlatformReel() {
                     </div>
                   </div>
                   <div className="pillar-card-composition">
-                    {activePillar === String(index) && (
-                      <div className="journey-mobile-arrival" aria-hidden="true">
-                        <JourneySurface
-                          className="journey-mobile-destination"
-                          metric
-                          stage={stage}
-                        />
-                      </div>
-                    )}
                     <PillarMetric pillar={pillar} />
                     <div
                       className="branch-note branch-note-bottom"

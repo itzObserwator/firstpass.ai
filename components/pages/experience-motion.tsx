@@ -23,32 +23,56 @@ export function ExperienceMotion({
     () => {
       const scope = root.current;
       if (!scope || !enabled || reduced) return;
-      const intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
-      intro.fromTo(
-        scope.querySelectorAll(
-          '.essential-kicker, .essential-hero h1, .essential-hero-description, .essential-hero-actions',
-        ),
-        { y: 20, opacity: 0, filter: 'blur(5px)' },
-        { y: 0, opacity: 1, filter: 'blur(0px)', duration: 0.9, stagger: 0.1 },
-      );
-      const clearTextReveals = createPageTextReveals(scope);
-      for (const element of scope.querySelectorAll<HTMLElement>('[data-exp-reveal]')) {
-        if (element.matches('[data-page-text]') || element.querySelector('[data-page-text]'))
-          continue;
-        gsap.fromTo(
-          element,
-          { y: 32, opacity: 0, filter: 'blur(4px)' },
-          {
-            y: 0,
-            opacity: 1,
-            filter: 'blur(0px)',
-            duration: 0.85,
-            ease: 'power3.out',
-            scrollTrigger: { trigger: element, start: 'top 94%', once: true },
-          },
-        );
-      }
       const media = gsap.matchMedia();
+      // On phones leave all copy in its server-rendered state, including offscreen
+      // headings and newly opened disclosures. Revert active desktop effects on resize.
+      media.add('(min-width: 801px) and (prefers-reduced-motion: no-preference)', () => {
+        const intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
+        intro.fromTo(
+          scope.querySelectorAll(
+            '.essential-kicker, .essential-hero h1, .essential-hero-description, .essential-hero-actions',
+          ),
+          { y: 20, opacity: 0, filter: 'blur(5px)' },
+          { y: 0, opacity: 1, filter: 'blur(0px)', duration: 0.9, stagger: 0.1 },
+        );
+        const clearTextReveals = createPageTextReveals(scope);
+        for (const element of scope.querySelectorAll<HTMLElement>('[data-exp-reveal]')) {
+          if (element.matches('[data-page-text]') || element.querySelector('[data-page-text]'))
+            continue;
+          gsap.fromTo(
+            element,
+            { y: 32, opacity: 0, filter: 'blur(4px)' },
+            {
+              y: 0,
+              opacity: 1,
+              filter: 'blur(0px)',
+              duration: 0.85,
+              ease: 'power3.out',
+              scrollTrigger: { trigger: element, start: 'top 94%', once: true },
+            },
+          );
+        }
+        let active = true;
+        let frame = 0;
+        const refresh = () => {
+          if (!active || frame) return;
+          frame = requestAnimationFrame(() => {
+            frame = 0;
+            ScrollTrigger.refresh();
+          });
+        };
+        scope.addEventListener('toggle', refresh, true);
+        const observer = new ResizeObserver(refresh);
+        observer.observe(scope);
+        void document.fonts.ready.then(refresh);
+        return () => {
+          active = false;
+          cancelAnimationFrame(frame);
+          clearTextReveals();
+          observer.disconnect();
+          scope.removeEventListener('toggle', refresh, true);
+        };
+      });
       media.add('(min-width: 801px) and (pointer: fine)', () => {
         for (const scene of scope.querySelectorAll<HTMLElement>('[data-scroll-scene]')) {
           const timeline = gsap.timeline({
@@ -80,17 +104,7 @@ export function ExperienceMotion({
           );
         }
       });
-      const refresh = () => requestAnimationFrame(() => ScrollTrigger.refresh());
-      scope.addEventListener('toggle', refresh, true);
-      const observer = new ResizeObserver(refresh);
-      observer.observe(scope);
-      document.fonts.ready.then(refresh);
-      return () => {
-        clearTextReveals();
-        media.revert();
-        observer.disconnect();
-        scope.removeEventListener('toggle', refresh, true);
-      };
+      return () => media.revert();
     },
     { scope: root, dependencies: [enabled, reduced], revertOnUpdate: true },
   );

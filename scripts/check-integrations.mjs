@@ -115,30 +115,102 @@ try {
   );
   const mobile = await browser.newPage({
     viewport: { width: 390, height: 844 },
-    reducedMotion: 'reduce',
+    isMobile: true,
+    hasTouch: true,
   });
   mobile.on('pageerror', (e) => errors.push(e.message));
   await mobile.goto(process.env.PREVIEW_URL || 'http://127.0.0.1:3000', {
     waitUntil: 'networkidle',
   });
-  await expect(mobile.locator('.ecosystem-title-line').first()).toBeVisible();
-  await expect(mobile.locator('.ecosystem-provider-name:visible')).toHaveText(
-    trust.integrations,
+  await mobile.evaluate(() => document.fonts.ready);
+  const list = mobile.locator('#integrations');
+  await expect(
+    list.getByRole('heading', { name: 'EHR and practice management tools' }),
+  ).toBeVisible();
+  await expect(list.locator('.ecosystem-description .phone-connection-copy')).toBeVisible();
+  await expect(list.locator('.integration-contact-link')).toHaveAttribute(
+    'href',
+    '/platform#integration-directory',
   );
-  await mobile
-    .locator('#integrations')
-    .evaluate((el) =>
+
+  const checkNames = async () => {
+    await expect(list).toHaveAttribute('data-view', 'names');
+    await expect(list.locator('.ecosystem-provider-name:visible')).toHaveText(
+      trust.integrations,
+    );
+    await expect(list.locator('.ecosystem-orbit-visual, .ecosystem-view')).toHaveCount(0);
+    const indented = await list.evaluate((section) => {
+      const link = section.querySelector('.integration-contact-link');
+      const text = new Range();
+      text.selectNodeContents(link.firstChild);
+      const edge = section
+        .querySelector('.ecosystem-description')
+        .getBoundingClientRect().left;
+      return Math.abs(text.getBoundingClientRect().left - edge) > 1;
+    });
+    assert.equal(indented, false, 'Directory link text aligns with the description');
+    const errors = await list
+      .locator('.ecosystem-provider-name:visible')
+      .evaluateAll((names) =>
+        names
+          .filter((name) => {
+            const rect = name.getBoundingClientRect();
+            const row = name.parentElement.getBoundingClientRect();
+            return (
+              rect.left < 0 ||
+              rect.right > innerWidth ||
+              rect.left < row.left - 1 ||
+              rect.right > row.right + 1 ||
+              parseFloat(getComputedStyle(name).fontSize) < 16 ||
+              getComputedStyle(name).opacity !== '1' ||
+              name.scrollWidth > name.clientWidth + 1 ||
+              rect.height > parseFloat(getComputedStyle(name).lineHeight) + 1
+            );
+          })
+          .map((name) => name.textContent),
+      );
+    assert.deepEqual(
+      errors,
+      [],
+      'All names are fully legible without a carousel or clipped tiles',
+    );
+    assert.ok(
+      await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
+      'No mobile horizontal overflow',
+    );
+  };
+  for (const width of [320, 360, 390, 412, 440, 768]) {
+    await mobile.setViewportSize({ width, height: 844 });
+    await list.evaluate((el) =>
       scrollTo({ top: el.getBoundingClientRect().top + scrollY - 85, behavior: 'instant' }),
     );
-  await mobile.waitForTimeout(500);
-  await mobile.screenshot({ path: '/tmp/firstpass-integrations-mobile.png' });
-  assert.ok(
-    await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
-    'No mobile horizontal overflow',
+    await checkNames();
+    assert.equal(
+      await list.getAttribute('data-carousel-step'),
+      null,
+      'The mobile carousel never starts',
+    );
+    if (width === 390)
+      await list.screenshot({ path: '/tmp/firstpass-integrations-mobile.png' });
+  }
+  await mobile.emulateMedia({ reducedMotion: 'reduce' });
+  await checkNames();
+  await mobile.emulateMedia({ reducedMotion: 'no-preference' });
+  await mobile.setViewportSize({ width: 1024, height: 844 });
+  await expect(list).toHaveAttribute('data-view', 'orbit');
+  await mobile.setViewportSize({ width: 390, height: 844 });
+  await checkNames();
+  const fallback = await browser.newPage({
+    viewport: { width: 320, height: 568 },
+    javaScriptEnabled: false,
+  });
+  await fallback.goto(process.env.PREVIEW_URL || 'http://127.0.0.1:3000');
+  await expect(fallback.locator('.ecosystem-provider-name:visible')).toHaveText(
+    trust.integrations,
   );
   assert.deepEqual(errors, []);
   console.log(
-    'Passed: replacement composition, eight sourced integrations, measured center handoff, moving capsule, entrance and reversal, reduced motion, mobile layout, and clean rendering.',
+    'Passed: replacement composition, eight sourced integrations, measured center handoff, moving capsule, entrance and reversal, reduced motion, six static phone layouts, resize and no-JavaScript fallback.',
   );
 } finally {
   await browser.close();

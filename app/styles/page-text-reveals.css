@@ -1,5 +1,5 @@
-/* Added only after hydration. No-JS and reduced-motion copy stays readable. */
-@media (prefers-reduced-motion: no-preference) {
+/* Only enhanced desktop layouts defer offscreen text. */
+@media (min-width: 801px) and (prefers-reduced-motion: no-preference) {
   .experience-root [data-page-text='waiting'] {
     opacity: 0;
     transform: translateY(16px);

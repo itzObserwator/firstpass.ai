@@ -1,3 +1,4 @@
+import { phoneWorkflows } from '../content/buyer-journey.ts';
 import { chromium, expect } from '@playwright/test';
 import assert from 'node:assert/strict';
 import { dashboard, pillars, site } from '../content/firstpass.ts';
@@ -140,7 +141,9 @@ try {
   await page.setViewportSize({ width: 915, height: 412 });
   await expect(reel).not.toHaveClass(/is-desktop-reel/);
   await tabs.last().click();
-  await expect(reel.locator('.pillar-slide:visible h3')).toHaveText('Growth');
+  await expect(reel.locator('.pillar-slide:visible h3')).toHaveText('Growth', {
+    useInnerText: true,
+  });
   await expect(demo).toHaveCount(1);
   for (const width of [390, 320, 768]) {
     await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -149,7 +152,9 @@ try {
     for (let index = 0; index < pillars.length; index++) {
       await tabs.getByRole('tab').nth(index).click();
       const active = page.locator('.pillar-slide:visible');
-      await expect(active.locator('.pillar-copy h3')).toHaveText(pillars[index].title);
+      await expect(active.locator('.pillar-copy h3')).toHaveText(phoneWorkflows[index].title, {
+        useInnerText: true,
+      });
       await expect(active.locator('.branch-note p')).toHaveText(pillars[index].detail);
       await expect(active.locator('.pillar-metric-action')).toBeVisible();
       await expect(active.locator('.pillar-float-card')).toHaveCSS('transform', 'none');
@@ -157,25 +162,30 @@ try {
       assert.ok((await active.locator('.pillar-metric-action').boundingBox()).height >= 44);
       const copy = await active.locator('.pillar-copy').boundingBox();
       const mobileMetric = await active.locator('.pillar-float-card').boundingBox();
-      const mobileNote = await active.locator('.branch-note').boundingBox();
+      await expect(active.locator('.branch-note')).toBeHidden();
       assert.ok(
-        copy.y + copy.height <= mobileMetric.y || copy.x + copy.width <= mobileMetric.x,
-        'Mobile copy stays clear of the floating metric',
+        copy.y + copy.height <= mobileMetric.y && mobileMetric.width > 0,
+        'Workflow description is separate from its metric',
       );
-      assert.ok(
-        mobileMetric.y + mobileMetric.height < mobileNote.y,
-        'Mobile widgets have a clear gap',
+      await expect(active.locator('.pillar-copy p')).toHaveText(
+        phoneWorkflows[index].example,
+        {
+          useInnerText: true,
+        },
       );
+      const bounds = await active.boundingBox();
       assert.ok(
-        mobileNote.x > mobileMetric.x,
-        'Mobile keeps the desktop staggered composition',
+        mobileMetric.x >= bounds.x - 1 &&
+          mobileMetric.x + mobileMetric.width <= bounds.x + bounds.width + 1,
+        'Mobile example fits the active panel',
       );
     }
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await tabs.getByRole('tab').first().click();
     const rail = await tabs.boundingBox();
     assert.ok(rail.height < 75, 'Capability navigation stays in one compact row');
-    await expect(page.locator('.branch-image')).toBeVisible();
+    await expect(page.locator('.branch-image')).toBeHidden();
+    await expect(page.locator('.pillar-slide:visible .pillar-card-composition')).toBeVisible();
     await page
       .locator('#capabilities')
       .screenshot({ path: `/tmp/firstpass-branch-cards-${width}.png` });
@@ -185,7 +195,8 @@ try {
   for (const width of [1280, 390]) {
     await staticPage.setViewportSize({ width, height: 720 });
     await expect(staticPage.locator('.pillar-slide:visible h3')).toHaveText(
-      pillars.map((pillar) => pillar.title),
+      (width < 801 ? phoneWorkflows : pillars).map((pillar) => pillar.title),
+      { useInnerText: true },
     );
   }
   await staticPage.close();

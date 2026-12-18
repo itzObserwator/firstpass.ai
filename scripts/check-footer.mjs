@@ -36,6 +36,15 @@ try {
       .locator('.contact-reference-column')
       .getByRole('link', { name: 'firstpass ai', exact: true }),
   ).toHaveAttribute('href', '/platform');
+  // Use the same eight destinations as desktop without importing TS into
+  // the plain Node footer check.
+  const navigation = () =>
+    footer
+      .locator('.site-footer nav a')
+      .evaluateAll((links) =>
+        links.map((link) => [link.textContent.trim(), link.getAttribute('href')]),
+      );
+  const desktopNavigation = await navigation();
   const landscape = footer.locator('.contact-reference-landscape');
   const terrain = footer.locator('.contact-reference-waves');
   for (const width of [1440, 390]) {
@@ -64,8 +73,16 @@ try {
       'Direct bottom navigation retains the image entrance',
     );
     const stoppedAt = await page.evaluate(() => scrollY);
+    const headingSelector =
+      width <= 800 ? '#contact .contact-reference-intro' : '.closing-reference-heading';
+    if (width <= 800) {
+      await expect(footer.locator('.contact-mobile-copy').first()).toBeVisible();
+      await expect(footer.locator('a[href="/demo"]').first()).toHaveCSS('opacity', '1');
+      await expect(footer.locator('a[href="/demo"]').first()).toHaveCSS('filter', 'none');
+      await expect(footer.locator('.site-footer')).toHaveCSS('opacity', '1');
+    }
     const headingBefore = await page
-      .locator('.closing-reference-heading')
+      .locator(headingSelector)
       .evaluate((el) =>
         [...el.children].map((c) => [
           c.className,
@@ -80,7 +97,7 @@ try {
     await page.screenshot({ path: `/tmp/firstpass-wave-reveal-${width}.png` });
     await expect(landscape).toHaveAttribute('data-reveal-state', 'ready');
     const headingAfter = await page
-      .locator('.closing-reference-heading')
+      .locator(headingSelector)
       .evaluate((el) =>
         [...el.children].map((c) => [
           c.className,
@@ -156,21 +173,23 @@ try {
     await expect
       .poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
       .toBe(true);
-    await expect
-      .poll(() =>
-        footer
-          .locator('.contact-reference-title-line')
-          .first()
-          .evaluate((el) => getComputedStyle(el).opacity),
-      )
-      .toBe('1');
-    await expect(
-      footer
-        .locator('.contact-reference-column')
-        .getByRole('link', { name: 'Request a demo' }),
-    ).toBeVisible();
+    const title = footer.locator('h2.contact-mobile-copy');
+    await expect(title).toBeVisible();
+    await expect(title).toHaveCSS('opacity', '1');
+    await expect(title).toHaveCSS('filter', 'none');
+    await expect(footer.locator('h2.contact-wide-copy')).toBeHidden();
+    const action = footer
+      .locator('.contact-reference-column')
+      .getByRole('link', { name: 'Request a demo' });
+    await expect(action).toBeVisible();
+    await expect(action).toHaveAttribute('href', '/demo');
     await expect(footer.locator('.contact-reference-column:visible')).toHaveCount(1);
     const footerLinks = footer.locator('.site-footer nav a');
+    assert.deepEqual(
+      await navigation(),
+      desktopNavigation,
+      'Mobile footer preserves all navigation labels and destinations',
+    );
     for (const link of await footerLinks.all()) {
       const box = await link.boundingBox();
       assert.ok(box.height >= 44, 'Footer links retain mobile touch targets');
@@ -203,7 +222,7 @@ try {
   }
   assert.deepEqual(errors, []);
   console.log(
-    'Passed: actual wave transforms at hidden/partial/full progress, bottom-jump entrance, settling without scrolling, replay, desktop/mobile reveal, bottom alignment, contact links, reduced motion, no browser errors.',
+    'Passed: actual wave transforms at hidden/partial/full progress, bottom-jump entrance, settling without scrolling, replay, desktop reveal, immediate mobile contact text, bottom alignment, contact links, reduced motion, no browser errors.',
   );
 } finally {
   await browser.close();

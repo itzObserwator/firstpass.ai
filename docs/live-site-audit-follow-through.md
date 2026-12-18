@@ -113,3 +113,15 @@ Before launch, test the deployed preview on physical iOS and Android devices, ch
 The Platform page links to the eight-agent selector at `/platform#agents`. Each example condenses the workflow in `content/platform-depth.json`. The full capabilities, workflow, related agents and published source remain available under **Capabilities and workflow**. Individual links such as `/platform#agent-comms` open that agent directly. On the demo form, the selected agent supplies an editable note under the existing AI Agents topic. Unknown or repeated agent parameters supply no note.
 
 Run `npm run test:agents` against the local production build to check all eight agents across twelve widths, keyboard movement, touch, Back and Forward, direct entry, reloads and the demo link. Run `npm run test:buyer` for the expanded workflow content, form fields and simulated submission tests. No test lead is sent to the sales team.
+
+## Phone scrolling and interaction — 19 December 2026
+
+The mobile treatment here supersedes the earlier scroll-driven phone chapters. The first screen starts with the hospital image and room controls. Visitors can choose 3D explicitly when motion is enabled. Swiping proceeds directly into the care stages and five selectable workflows. Each selection should work without a scroll jump. The Platform cover shows one example per stage, and all eight agents retain their own links.
+
+With the production build running locally, use Chrome and the project version of Playwright.
+
+- Run `npm run test:phone-qa` for the local regression suite. It includes the reduced-motion matrix (24 layouts across seven routes and form states), normal-motion touch gestures, navigation, demo validation, performance budgets and desktop checks. Keep this full suite local.
+- Install the project-local WebKit runtime with `PLAYWRIGHT_BROWSERS_PATH=0 npx playwright install webkit`. Run `npm run test:phone-engines` for the WebKit iPhone 16 Pro Max profiles in portrait and landscape, WebKit iPhone SE, Chrome Galaxy S24 and a custom 412 × 780 Chrome viewport. The custom size approximates a large Android screen. There is no exact S26 Ultra profile in this matrix.
+- To check a public preview, set `PREVIEW_URL` to its origin without a trailing slash and run `npm run test:phone` and `npm run test:phone-engines`. Read the screenshots and results in `/tmp/fp-phone-after.json` and `/tmp/fp-engines.json`. Compare the opening, first swipe, mid-section stops, reverse swipe, all workflow choices, agent details, menu and prefilled demo. These checks do not submit a lead.
+
+Browser emulation cannot establish frame pacing on the actual devices. Before client release, repeat fast and slow swipes in Safari on iPhone and Chrome or Samsung Internet on Galaxy. Check the changing browser bars, rotation, the optional 3D view, keyboard and form focus. Recheck on cellular data and with reduced motion. The earlier launch checks for screen readers and end-to-end lead delivery remain open.

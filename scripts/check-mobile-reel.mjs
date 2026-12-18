@@ -1,8 +1,158 @@
-import { chromium, expect } from '@playwright/test';
+import { phoneWorkflows } from '../content/buyer-journey.ts';
 import assert from 'node:assert/strict';
-import { pillars } from '../content/firstpass.ts';
+import { chromium, expect } from '@playwright/test';
+import { pillars, site } from '../content/firstpass.ts';
+
+const origin = process.env.PREVIEW_URL || 'http://127.0.0.1:3000';
+const topics = ['access', 'communication', 'payments', 'feedback', 'recall'];
 const browser = await chromium.launch({ channel: 'chrome' });
 const errors = [];
+
+async function load(page) {
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto(origin, { waitUntil: 'networkidle' });
+  await page.evaluate(() => document.fonts.ready);
+  return page.locator('#capabilities');
+}
+
+async function checkFlow(section) {
+  await expect(section).not.toHaveClass(/is-(mobile|desktop)-reel/);
+  await expect(section.locator('.pin-spacer')).toHaveCount(0);
+  await expect(section.getByRole('tablist')).toBeVisible();
+  await expect(section.getByRole('tab')).toHaveCount(topics.length);
+  await expect(section.getByRole('tabpanel')).toHaveCount(1);
+  await expect
+    .poll(
+      () =>
+        section.evaluate((el) => {
+          const scene = el.querySelector('.branch-scene');
+          return (
+            !el.closest('.pin-spacer') &&
+            [el, scene].every(
+              (node) => !['sticky', 'fixed'].includes(getComputedStyle(node).position),
+            ) &&
+            document.documentElement.scrollWidth <= innerWidth + 1
+          );
+        }),
+      { message: 'Capability panels flow with the document and fit its width' },
+    )
+    .toBe(true);
+}
+
+// Align only the page vertically. Never ask a locator to bring a hidden tab into view.
+async function alignRail(list) {
+  await list.evaluate((el) => {
+    const header = document.querySelector('.site-header').getBoundingClientRect();
+    scrollBy({
+      top: el.getBoundingClientRect().top - header.bottom - 18,
+      behavior: 'instant',
+    });
+  });
+  await expect(list).toBeInViewport({ ratio: 0.99 });
+}
+
+async function tapVisibleTab(page, section, tab) {
+  const target = () =>
+    tab.evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      const list = el.closest('[role="tablist"]').getBoundingClientRect();
+      const left = Math.max(r.left, list.left);
+      const right = Math.min(r.right, list.right);
+      const x = (left + right) / 2,
+        y = r.top + r.height / 2;
+      if (right - left < 44 || r.height < 44 || !el.contains(document.elementFromPoint(x, y)))
+        return null;
+      return { x, y };
+    });
+  if (!(await target())) {
+    const next = section.getByRole('button', { name: 'Scroll capabilities right' });
+    await expect(next).toBeInViewport({ ratio: 0.99 });
+    await expect(next).toBeEnabled();
+    const box = await next.boundingBox();
+    await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+    // The rail may be panning smoothly. Wait for the tap point to stop moving.
+    await expect
+      .poll(
+        async () => {
+          const start = await target();
+          if (!start) return false;
+          await page.waitForTimeout(80);
+          const end = await target();
+          return !!end && Math.abs(start.x - end.x) <= 1;
+        },
+        { message: 'Next tab must be reachable using the visible controls' },
+      )
+      .toBe(true);
+  }
+  const point = await target();
+  assert.ok(point, 'Full 44px touch target within the visible rail');
+  const before = await page.evaluate(() => scrollY);
+  await page.touchscreen.tap(point.x, point.y);
+  await expect(tab).toHaveAttribute('aria-selected', 'true');
+  await expect(tab).toBeInViewport({ ratio: 0.98 });
+  assert.ok(
+    Math.abs((await page.evaluate(() => scrollY)) - before) < 3,
+    'Choosing a capability must not move the document vertically',
+  );
+}
+
+async function checkPanel(section, index) {
+  const { title, example, label: mobileLabel } = phoneWorkflows[index];
+  const tab = section.getByRole('tab', { name: mobileLabel, exact: true });
+  await expect(tab).toHaveAttribute('aria-selected', 'true');
+  await expect(tab).toHaveText(mobileLabel, { useInnerText: true });
+  const panel = section.getByRole('tabpanel');
+  await expect(panel).toHaveCount(1);
+  await expect(panel).toHaveAttribute('id', await tab.getAttribute('aria-controls'));
+  await expect(panel).toHaveAccessibleName(mobileLabel);
+  const heading = panel.locator('.pillar-copy h3');
+  const body = panel.locator('.pillar-copy > p');
+  await expect(heading).toHaveText(title, { useInnerText: true });
+  await expect(body).toHaveText(example, { useInnerText: true });
+  // Visibility in Playwright alone allows opacity:0 and a 1px clipping parent.
+  for (const text of [heading, body]) {
+    await expect(text).toBeInViewport({ ratio: 0.98 });
+    await expect
+      .poll(
+        () =>
+          text.evaluate((el) => {
+            let opacity = 1;
+            for (let node = el; node; node = node.parentElement) {
+              const style = getComputedStyle(node);
+              if (style.clipPath === 'inset(50%)' || style.visibility !== 'visible')
+                return false;
+              opacity *= Number(style.opacity);
+            }
+            return (
+              opacity >= 0.95 &&
+              el.scrollHeight <= el.clientHeight + 1 &&
+              el.scrollWidth <= el.clientWidth + 1 &&
+              parseFloat(getComputedStyle(el).fontSize) >= 16
+            );
+          }),
+        { message: title + ' must be readable without another swipe' },
+      )
+      .toBe(true);
+  }
+  const action = panel.getByRole('link', { name: site.cta, exact: true });
+  await expect(action).toHaveAttribute('href', '/demo?topic=' + topics[index]);
+  await expect(action).toBeVisible();
+  await action.evaluate((el) => el.scrollIntoView({ behavior: 'instant', block: 'center' }));
+  await expect(action).toBeInViewport({ ratio: 0.99 });
+  assert.ok(
+    await action.evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      return (
+        r.width >= 44 &&
+        r.height >= 44 &&
+        el.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2))
+      );
+    }),
+    title + ' demo action must be reachable and unobstructed',
+  );
+  await expect(tab).toHaveAttribute('aria-selected', 'true');
+}
+
 try {
   for (const [width, height] of [
     [320, 568],
@@ -10,211 +160,66 @@ try {
     [390, 844],
     [768, 1000],
   ]) {
-    const context = await browser.newContext({
+    const page = await browser.newPage({
       viewport: { width, height },
-      isMobile: true,
       hasTouch: true,
+      isMobile: true,
+      reducedMotion: 'no-preference',
     });
-    const page = await context.newPage();
-    page.on('pageerror', (error) => errors.push(error.message));
-    await page.goto(process.env.PREVIEW_URL || 'http://127.0.0.1:3000', {
-      waitUntil: 'networkidle',
-    });
-    const reel = page.locator('#capabilities');
-    await expect(reel).toHaveClass(/is-mobile-reel/);
-    await expect(reel.locator('.capability-tab-rail')).toBeHidden();
-    const range = await reel.locator('.branch-scene').evaluate((scene) => {
-      const spacer = scene.parentElement;
-      return {
-        start: spacer.getBoundingClientRect().top + scrollY - 68,
-        travel: spacer.getBoundingClientRect().height - scene.getBoundingClientRect().height,
-      };
-    });
-    assert.ok(
-      range.travel > 1500,
-      'The scene has real scroll travel for all five capabilities',
-    );
-    let firstPortrait;
-    // Sample each chapter after its entrance finishes, matching the desktop reel's holds.
-    const holdTimes = [0.635, 1.45, 2.45, 3.45, 4.25];
-    for (const index of [0, 1, 2, 3, 4, 3, 2, 1, 0]) {
-      await page.evaluate(
-        (y) => scrollTo({ top: y, behavior: 'instant' }),
-        range.start + range.travel * (holdTimes[index] / 4.25),
-      );
-      await expect(reel).toHaveAttribute('data-mobile-reel-index', String(index));
-      await expect(reel.locator('.pillar-slides')).toHaveCSS('opacity', '1');
-      const panel = reel.locator('.pillar-slide[data-reel-active="true"]');
-      await expect(panel).toHaveCSS('opacity', '1');
-      await expect(panel.locator('.pillar-copy')).toHaveCSS('clip-path', 'inset(50%)');
-      await expect(panel.locator('h3')).toHaveText(pillars[index].title);
-      await expect(reel.locator('.mobile-reel-portrait .surface-metric-heading')).toHaveText(
-        ['Booked', 'Checked in', 'Paid', 'Feedback given', 'Booked'][index],
-      );
-      await expect(panel.locator('.pillar-copy > p')).toHaveText(pillars[index].description);
-      await expect(panel.locator('.pillar-agents > span')).toHaveCount(
-        pillars[index].agents.length,
-      );
-      await expect(panel.locator('.pillar-metric-label')).toHaveText(
-        pillars[index].metricLabel,
-      );
-      await expect(panel.locator('.branch-note > p')).toHaveText(pillars[index].detail);
-      assert.equal(
-        await reel.locator('.pillar-slide[inert]').count(),
-        4,
-        'Inactive content cannot receive focus',
-      );
-      const boxes = await panel.evaluate((el) => {
-        const box = (selector) => {
-          const r = el.querySelector(selector).getBoundingClientRect();
-          return {
-            x: r.x,
-            y: r.y,
-            width: r.width,
-            height: r.height,
-            bottom: r.bottom,
-            right: r.right,
-          };
-        };
-        return {
-          metric: box('.pillar-float-card'),
-          note: box('.branch-note-bottom'),
-        };
-      });
-      assert.ok(boxes.metric.bottom < boxes.note.y, 'Floating card text stays separate');
-      const portrait = await reel.locator('.mobile-reel-portrait').boundingBox();
-      const chart = await reel
-        .locator('.mobile-reel-portrait .journey-surface-metric')
-        .boundingBox();
-      assert.ok(
-        chart.y >= portrait.y + 8 &&
-          chart.y + chart.height <= portrait.y + portrait.height - 12,
-        'The entire metric and ribbon stay inside the portrait with bottom clearance',
-      );
-      assert.ok(
-        boxes.metric.bottom <= portrait.y - 8,
-        'The upper metric card stays above the portrait without covering the face',
-      );
-      assert.ok(
-        Math.abs(portrait.x + portrait.width / 2 - width / 2) < 1,
-        'The portrait stays on the section centreline',
-      );
-      assert.ok(
-        boxes.metric.x + boxes.metric.width / 2 < width / 2 &&
-          boxes.note.x + boxes.note.width / 2 > width / 2,
-        'The upper and lower cards stagger left and right like desktop',
-      );
-      for (const box of [boxes.metric, portrait, boxes.note]) {
-        assert.ok(
-          box.y >= 66 && box.y + box.height <= height - 8,
-          'All three cards fit below the header and inside the viewport',
-        );
-      }
-      const scene = await reel.locator('.branch-scene').boundingBox();
-      assert.ok(
-        Math.abs((boxes.metric.y + boxes.note.bottom) / 2 - scene.y - scene.height / 2) < 1,
-        `The whole group is centred at ${width}x${height}, chapter ${index}: top gap ${boxes.metric.y - scene.y}, bottom gap ${scene.y + scene.height - boxes.note.bottom}`,
-      );
-      await expect(reel.locator('.branch-image')).toBeVisible();
-      assert.ok(
-        boxes.note.y >= portrait.y + portrait.height + 8,
-        `Notification stays clear of the entire portrait chart at ${width}px`,
-      );
-      if (!firstPortrait) firstPortrait = portrait;
-      assert.ok(
-        Math.abs(portrait.y - firstPortrait.y) < 2,
-        'Portrait remains pinned while the content changes',
-      );
-      assert.ok(
-        await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
-        'No horizontal page overflow',
-      );
-      if (index === 2)
-        await page.screenshot({ path: `/tmp/firstpass-mobile-scroll-reel-${width}.png` });
+    const section = await load(page);
+    const list = section.getByRole('tablist', { name: 'Platform capabilities' });
+    await checkFlow(section);
+    for (const [i, pillar] of pillars.entries()) {
+      await alignRail(list);
+      const tab = list.getByRole('tab', { name: phoneWorkflows[i].label, exact: true });
+      await tapVisibleTab(page, section, tab);
+      await checkPanel(section, i);
     }
-    await page.evaluate((y) => scrollTo(0, y), range.start + (range.travel * 0.37) / 4.25);
-    for (const card of await reel
-      .locator('.pillar-slide')
-      .first()
-      .locator('.pillar-float-card, .branch-note-bottom')
-      .all()) {
-      await expect
-        .poll(async () =>
-          Math.abs(Number(await card.evaluate((el) => getComputedStyle(el).opacity)) - 0.875),
-        )
-        .toBeLessThan(0.025);
-      await expect
-        .poll(async () =>
-          Math.abs(
-            (await card.evaluate(
-              (el) => new DOMMatrixReadOnly(getComputedStyle(el).transform).m42,
-            )) - 1,
-          ),
-        )
-        .toBeLessThan(0.2);
+    await alignRail(list);
+    const tabs = list.getByRole('tab');
+    await tabs.last().focus();
+    for (const [key, i] of [
+      ['Home', 0],
+      ['ArrowRight', 1],
+      ['End', 4],
+      ['ArrowLeft', 3],
+    ]) {
+      await page.keyboard.press(key);
+      await expect(tabs.nth(i)).toBeFocused();
+      await expect(tabs.nth(i)).toHaveAttribute('aria-selected', 'true');
+      await expect(tabs.nth(i)).toBeInViewport({ ratio: 0.98 });
     }
-    // Stop halfway through an entrance: the card must keep the same partial pose,
-    // rather than complete a time-based fade after scrolling has stopped.
-    for (const time of [1.075, 1.025, 1.075]) {
-      await page.evaluate((y) => scrollTo(0, y), range.start + (range.travel * time) / 4.25);
-      const panel = reel.locator('.pillar-slide').nth(1);
-      const fraction = (time - 0.9) / 0.35;
-      const expectedOpacity = 1 - (1 - fraction) ** 2;
-      await expect
-        .poll(async () =>
-          Math.abs(
-            Number(await panel.evaluate((el) => getComputedStyle(el).opacity)) -
-              expectedOpacity,
-          ),
-        )
-        .toBeLessThan(0.025);
-      await page.waitForTimeout(800);
-      const pose = await panel.evaluate((el) => ({
-        opacity: Number(getComputedStyle(el).opacity),
-        y: new DOMMatrixReadOnly(getComputedStyle(el).transform).m42,
-      }));
-      assert.ok(
-        Math.abs(pose.opacity - expectedOpacity) < 0.025,
-        'Both cards hold their scroll-driven partial fade when scrolling stops',
-      );
-      assert.ok(
-        Math.abs(pose.y - 8 * (1 - expectedOpacity)) < 0.3,
-        'The lift follows the desktop easing with travel fitted to mobile gaps',
-      );
-    }
-    await page.evaluate(
-      (y) => scrollTo(0, y),
-      range.start + (range.travel * holdTimes[0]) / 4.25,
-    );
-    await expect(reel).toHaveAttribute('data-mobile-reel-index', '0');
-    await expect(reel.locator('.pillar-slide').first()).toHaveCSS('opacity', '1');
-    // Native touch continues to drive the scroll chapter without visible navigation.
-    const client = await context.newCDPSession(page);
-    await client.send('Input.synthesizeScrollGesture', {
-      x: width / 2,
-      y: height * 0.7,
-      yDistance: -range.travel * 0.2,
-      speed: 1200,
-      gestureSourceType: 'touch',
-    });
-    await expect(reel).toHaveAttribute('data-mobile-reel-index', '1');
-    await expect(reel.locator('.mobile-reel-navigation')).toHaveCount(0);
-    // A hardware keyboard can reveal the same controls without a permanent touch overlay.
-    await reel.locator('[role="tab"][aria-selected="true"]').focus();
-    await expect(reel.locator('.capability-tab-rail')).toBeVisible();
-    await page.keyboard.press('End');
-    await expect(reel).toHaveAttribute('data-mobile-reel-index', '4');
-    await page.keyboard.press('Tab');
-    await expect(reel.locator('#pillar-4 .pillar-metric-action')).toBeFocused();
-    await expect(reel.locator('.capability-tab-rail')).toBeHidden();
+    // A change in browser chrome or a motion preference must not discard the choice.
+    await page.setViewportSize({ width, height: height - 72 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await expect(reel).not.toHaveClass(/is-mobile-reel/);
-    await expect(reel.getByRole('tablist')).toBeVisible();
-    await context.close();
+    await checkFlow(section);
+    await expect(tabs.nth(3)).toHaveAttribute('aria-selected', 'true');
+    await alignRail(list);
+    await tabs.nth(3).focus();
+    await page.keyboard.press('Home');
+    await checkPanel(section, 0);
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await checkFlow(section);
+    await page.close();
   }
+
+  // Resize the same mounted page so stale animation styles and pin spacers are detected.
+  const desktop = { width: 1440, height: 900 };
+  const page = await browser.newPage({ viewport: desktop, reducedMotion: 'no-preference' });
+  const section = await load(page);
+  await expect(section).toHaveClass(/is-desktop-reel/);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await checkFlow(section);
+  await alignRail(section.getByRole('tablist'));
+  await checkPanel(section, 0);
+  await page.setViewportSize(desktop);
+  await expect(section).toHaveClass(/is-desktop-reel/);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await checkFlow(section);
+  await page.close();
   assert.deepEqual(errors, []);
   console.log(
-    'Passed: desktop-matched scroll-scrubbed entrances, held partial card poses and reversal, five mobile chapters, fixed portrait, preserved source content/metrics, native touch, text separation, short-screen fit, reduced-motion cleanup and no overflow at 320/390/768px.',
+    'Passed mobile capability selection, readable copy, demo destinations, touch, keyboard, reduced motion and desktop resize.',
   );
 } finally {
   await browser.close();

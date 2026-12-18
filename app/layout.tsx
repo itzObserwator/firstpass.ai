@@ -18,10 +18,7 @@ import './styles/readability.css';
 import './styles/section-labels.css';
 import './styles/readiness-cards.css';
 import './styles/mobile-hospital-scroll.css';
-import './styles/mobile-journey-cards.css';
-import './styles/mobile-journey-handoff.css';
 import './styles/mobile-intelligence-network.css';
-import './styles/mobile-capabilities.css';
 import './styles/mobile-footer.css';
 import './styles/demo-form.css';
 import './styles/interactions.css';
@@ -32,6 +29,8 @@ import './styles/page-text-reveals.css';
 import './styles/story-navigation.css';
 import './styles/comparison-layout.css';
 import './styles/agent-library.css';
+import './styles/phone-connections.css';
+import './styles/phone-journey.css';
 
 // Preload one self-hosted, variable Latin face and use a metric-adjusted
 // fallback while it loads. The package is pinned by package-lock.json.

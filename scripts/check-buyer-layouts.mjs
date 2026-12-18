@@ -13,6 +13,7 @@ const portrait = [
   [412, 915],
   [414, 896],
   [430, 932],
+  [440, 956],
 ];
 const screens = [...portrait, ...portrait.map(([w, h]) => [h, w]), [800, 390], [801, 390]];
 const routes = [
@@ -75,12 +76,26 @@ try {
           failures.push('header demo button ' + JSON.stringify(demo));
         const intro = document.querySelector('.hospital-intro');
         if (intro) {
-          const top = document.querySelector('h1').getBoundingClientRect();
-          if (
-            top.height >
-            parseFloat(getComputedStyle(document.querySelector('h1')).lineHeight) * 2 + 1
-          )
-            failures.push('hero title exceeds two lines');
+          const title = document.querySelector('#hero-title');
+          const top = title.getBoundingClientRect();
+          // Measure the painted text. In a small landscape viewport Chrome can
+          // round a 25px line box to 26px, even for a single line of text.
+          const lines = [...title.querySelectorAll(':scope > span')];
+          if (lines.length !== 2) failures.push('missing hero title line');
+          for (const line of lines) {
+            const range = document.createRange();
+            range.selectNodeContents(line);
+            const rects = [...range.getClientRects()].filter((r) => r.width && r.height);
+            const box = line.getBoundingClientRect();
+            if (
+              !rects.length ||
+              rects.some(
+                (r) =>
+                  r.top >= box.top + box.height / 2 || r.left < -1 || r.right > innerWidth + 1,
+              )
+            )
+              failures.push('clipped or wrapped hero title: ' + line.textContent);
+          }
           const copy = intro.getBoundingClientRect();
           const caption = document.querySelector('.hospital-caption').getBoundingClientRect();
           if (innerHeight > 370 && !copy.height) failures.push('missing hospital summary');

@@ -1,3 +1,4 @@
+import { phoneWorkflows, phoneStages } from '../content/buyer-journey.ts';
 import { chromium, expect } from '@playwright/test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -19,10 +20,15 @@ try {
   const capabilityTabs = page.getByRole('tablist', { name: 'Platform capabilities' });
   await expect(stageTabs).toBeVisible();
   await expect(capabilityTabs).toBeVisible();
-  for (const stage of journey.stages) {
+  for (const [index, stage] of journey.stages.entries()) {
     await stageTabs.getByRole('tab', { name: stage.title, exact: true }).click();
     await expect(page.locator('.journey-column:visible')).toHaveCount(1);
-    await expect(page.locator('.journey-column:visible h3')).toHaveText(stage.title);
+    await expect(page.locator('.journey-column:visible h3')).toHaveText(
+      phoneStages[index].title,
+      {
+        useInnerText: true,
+      },
+    );
     await expect(page.locator('.journey-column:visible .journey-metric-card')).toHaveAttribute(
       'aria-label',
       `${stage.title} metrics preview`,
@@ -30,10 +36,18 @@ try {
   }
   const suggestedTopics = ['access', 'communication', 'payments', 'feedback', 'recall'];
   for (const [index, pillar] of pillars.entries()) {
-    await capabilityTabs.getByRole('tab', { name: pillar.title, exact: true }).click();
+    await capabilityTabs
+      .getByRole('tab', { name: phoneWorkflows[index].label, exact: true })
+      .click();
     await expect(page.locator('.pillar-slide:visible')).toHaveCount(1);
-    await expect(page.locator('.pillar-slide:visible h3')).toHaveText(pillar.title);
-    const trigger = capabilityTabs.getByRole('tab', { name: pillar.title, exact: true });
+    await expect(page.locator('.pillar-slide:visible h3')).toHaveText(
+      phoneWorkflows[index].title,
+      { useInnerText: true },
+    );
+    const trigger = capabilityTabs.getByRole('tab', {
+      name: phoneWorkflows[index].label,
+      exact: true,
+    });
     const panelId = await trigger.getAttribute('aria-controls');
     const panel = page.locator(`[id="${panelId}"]`);
     await expect(panel).toHaveCount(1);
