@@ -154,6 +154,14 @@ async function run([id, engine, profile]) {
     await check('platform', () => visit('/platform', 'platform'));
     await check('agents', async () => {
       await shot('agents', '#agents');
+      // A translucent scrolled header can show page copy through the logo,
+      // especially on WebKit while the compositor suspends backdrop blur.
+      await expect(page.locator('.site-header')).toHaveCSS(
+        'background-color',
+        'rgb(252, 252, 254)',
+      );
+      await expect(page.locator('#agents h2').first()).toHaveCSS('filter', 'none');
+
       const tabs = page.getByRole('tablist', { name: 'AI agent library' }).getByRole('tab');
       await expect(tabs).toHaveCount(8);
       await select(tabs.nth(3));

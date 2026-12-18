@@ -31,62 +31,65 @@ export function PatientJourney({
   useGSAP(
     () => {
       const media = gsap.matchMedia();
-      media.add('(min-width: 801px) and (prefers-reduced-motion: no-preference)', () => {
-        const timeline = gsap.timeline({
-          onUpdate: () => {
-            root.current?.dispatchEvent(
-              new Event('journey-surface-update', { bubbles: true }),
+      media.add(
+        '(min-width: 801px) and (pointer: fine) and (prefers-reduced-motion: no-preference)',
+        () => {
+          const timeline = gsap.timeline({
+            onUpdate: () => {
+              root.current?.dispatchEvent(
+                new Event('journey-surface-update', { bubbles: true }),
+              );
+            },
+            scrollTrigger: {
+              trigger: root.current!.querySelector('.journey-grid'),
+              start: 'top 88%',
+              toggleActions: 'play none none none',
+            },
+          });
+          timeline
+            .fromTo(
+              '.journey-column-heading',
+              { y: 18, autoAlpha: 0, filter: 'blur(5px)' },
+              {
+                y: 0,
+                autoAlpha: 1,
+                filter: 'blur(0px)',
+                duration: 0.75,
+                stagger: 0.1,
+                ease: 'power3.out',
+              },
+              0,
+            )
+            .fromTo(
+              '.journey-art-background',
+              { y: 55, scale: 0.96, autoAlpha: 0, filter: 'blur(12px)' },
+              {
+                y: 0,
+                scale: 1,
+                autoAlpha: 1,
+                filter: 'blur(0px)',
+                duration: 1,
+                stagger: 0.13,
+                ease: 'power3.out',
+              },
+              0.12,
+            )
+            .fromTo(
+              '.journey-glass',
+              { y: 105, rotateX: -9, autoAlpha: 0, filter: 'blur(8px)' },
+              {
+                y: 0,
+                rotateX: 0,
+                autoAlpha: 1,
+                filter: 'blur(0px)',
+                duration: 1.2,
+                stagger: 0.14,
+                ease: 'power3.out',
+              },
+              0.3,
             );
-          },
-          scrollTrigger: {
-            trigger: root.current!.querySelector('.journey-grid'),
-            start: 'top 88%',
-            toggleActions: 'play none none none',
-          },
-        });
-        timeline
-          .fromTo(
-            '.journey-column-heading',
-            { y: 18, autoAlpha: 0, filter: 'blur(5px)' },
-            {
-              y: 0,
-              autoAlpha: 1,
-              filter: 'blur(0px)',
-              duration: 0.75,
-              stagger: 0.1,
-              ease: 'power3.out',
-            },
-            0,
-          )
-          .fromTo(
-            '.journey-art-background',
-            { y: 55, scale: 0.96, autoAlpha: 0, filter: 'blur(12px)' },
-            {
-              y: 0,
-              scale: 1,
-              autoAlpha: 1,
-              filter: 'blur(0px)',
-              duration: 1,
-              stagger: 0.13,
-              ease: 'power3.out',
-            },
-            0.12,
-          )
-          .fromTo(
-            '.journey-glass',
-            { y: 105, rotateX: -9, autoAlpha: 0, filter: 'blur(8px)' },
-            {
-              y: 0,
-              rotateX: 0,
-              autoAlpha: 1,
-              filter: 'blur(0px)',
-              duration: 1.2,
-              stagger: 0.14,
-              ease: 'power3.out',
-            },
-            0.3,
-          );
-      });
+        },
+      );
       return () => media.revert();
     },
     { scope: root },

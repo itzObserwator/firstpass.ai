@@ -16,7 +16,7 @@ export function Reveal({
     const node = root.current;
     if (!node) return;
     const desktop = matchMedia(
-      '(min-width: 801px) and (prefers-reduced-motion: no-preference)',
+      '(min-width: 801px) and (pointer: fine) and (prefers-reduced-motion: no-preference)',
     );
     let animation: Animation | undefined;
     let observer: IntersectionObserver | undefined;

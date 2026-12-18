@@ -2,7 +2,7 @@
    disables backdrop filtering during a swipe. */
 @media (max-width: 800px), (pointer: coarse) {
   body:has(.hospital-hero) .site-header,
-  body .secondary-page-header .site-header,
+  body .site-header.is-scrolled,
   body header.site-header {
     background: #fcfcfe;
     -webkit-backdrop-filter: none;
